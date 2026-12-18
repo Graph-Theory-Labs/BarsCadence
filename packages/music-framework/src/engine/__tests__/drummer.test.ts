@@ -5,6 +5,7 @@ import { buildScore } from "../Engine";
 import { ENERGY } from "../form/expression";
 import { NoteEvent } from "../score/Score";
 import { fillIntensityInto } from "../techniques/groove";
+import { FLAM_TICKS } from "../rhythm/fillBuilder";
 import { DRUMS_ID, intent, makeComposition } from "../testing/fixtures";
 import { parseTimeSignature } from "../timeline/Meter";
 
@@ -129,6 +130,34 @@ test("a played drummer's fill into a stronger section is bigger, into a quieter 
     const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
     expect(sum(intoChorus)).toBeGreaterThan(sum(programmed));
     expect(sum(intoBreakdown)).toBeLessThanOrEqual(sum(programmed));
+});
+
+test("a played funk drummer pushes the open hat with the closed one", () => {
+    let open = 0;
+    for (const seed of [1, 2, 3, 4, 5, 6]) {
+        const events = drums({ genre: "funk", drummer: "played", complexity: 6 }, seed);
+        for (const hat of at(events, OPEN_HI_HAT).filter((e) => (e.tick + 4) % METER.barTicks !== 0)) {
+            expect(offGrid(hat.tick)).toBe(METER.stepTicks - 4);
+            open++;
+        }
+    }
+    expect(open).toBeGreaterThan(0);
+});
+
+test("a played drummer keeps a flam's grace hit a flam before its accent, whatever the pocket leans", () => {
+    let flams = 0;
+    for (const genre of ["rock", "pop", "funk", "hip-hop", "latin", "metal"]) {
+        for (const seed of [1, 2, 3]) {
+            const events = drums({ genre, drummer: "played", fills: "section", fillsFrom: "built", intensity: 9, complexity: 8 }, seed);
+            for (const grace of events.filter((e) => e.durationTicks === FLAM_TICKS)) {
+                const accent = events.find((e) => e.pitch === grace.pitch && e.tick > grace.tick && e.durationTicks !== FLAM_TICKS);
+                expect(accent).toBeDefined();
+                expect(accent!.tick - grace.tick).toBe(FLAM_TICKS);
+                flams++;
+            }
+        }
+    }
+    expect(flams).toBeGreaterThan(5);
 });
 
 test("a played drummer renders the same every time", () => {

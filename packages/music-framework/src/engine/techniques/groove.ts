@@ -75,6 +75,8 @@ export const groove: Technique = {
         const bars = groupByBar(steps);
         const events: NoteEvent[] = [];
         const ghosts = new Set<NoteEvent>();
+        // Each flam's grace hit, and the accent it leads into.
+        const graces = new Map<NoteEvent, NoteEvent>();
         let crashNextBar = context.startTick === 0 && form.opensWithCrash;
         // The kick sits out whole bars at the start of a section that asks it to. A metal
         // breakdown is the heaviest part of the song rather than a stripped one, so it keeps its kick.
@@ -135,7 +137,7 @@ export const groove: Technique = {
                         const grace = { tick: step.tick - FLAM_TICKS, durationTicks: FLAM_TICKS, pitch: hit.component,
                             velocity: Math.min(1, 0.45 * loudness) };
                         events.push(grace);
-                        ghosts.add(grace);
+                        graces.set(grace, event);
                     }
                 }
                 if (step.stepInBar === 0 && crashHere) {
@@ -145,7 +147,7 @@ export const groove: Technique = {
             crashNextBar = fill !== null;
         }
 
-        const felt = played ? applyPocket(events, ghosts, genre, meter, context.startTick, context.endTick) : events;
+        const felt = played ? applyPocket(events, ghosts, genre, meter, context.startTick, context.endTick, graces) : events;
         return shouldHumanize ? humanize(felt, meter, rng.child("humanize")) : felt;
     },
 };
