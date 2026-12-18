@@ -3,6 +3,7 @@
     "version": "1.0.0",
     "private": true,
     "description": "Bars Cadence: intent-based music composition web app",
+    "license": "MIT",
     "workspaces": [
         "packages/data-models",
         "packages/music-framework",

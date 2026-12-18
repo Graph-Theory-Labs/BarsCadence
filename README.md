@@ -76,3 +76,7 @@ Each technique's controls (sliders and selects) are declared once in `data-model
 The portal's templates (Latin, Rock, Pop, Metal, Rap, Classical, Jazz) are short songs generated from scripts under `apps/web/tools/templates/`, one per genre, by `npm run templates -w apps/web`. Sections carry a type (intro, verse, chorus, bridge, breakdown, outro) that reaches every technique.
 
 The engine ran only in a server-side API until December 2026, to keep the generation logic off the client. It now ships to the browser as part of the client, which is what lets the radio write songs without a round trip each, and the API is gone. Its calls keep the request and response shapes the API had: render returns MIDI, a track map, a preview per block, and the engine version; export renders the model again and emits the part asked for.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
