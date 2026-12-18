@@ -33,7 +33,14 @@ export function createTemplate(templateName, { timeSignature = "4/4", drummer, f
     /** A length of whole bars, in the eighth notes blocks are measured in. */
     const bars = (count) => count * beats * 8 / unit;
 
+    // Ids and seeds come from names, so two things given one name would share an id and a seed; a script that
+    // does that stops here rather than writing a template where they do.
+    const named = new Set();
     const uuidFor = (name) => {
+        if (named.has(name)) {
+            throw new Error(`the ${templateName} template names two things "${name}": ids and seeds come from names, so each needs its own`);
+        }
+        named.add(name);
         const h = crypto.createHash("sha256").update(`${templateName}:${name}`).digest("hex");
         return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`;
     };
