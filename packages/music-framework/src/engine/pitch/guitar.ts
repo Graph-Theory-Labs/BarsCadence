@@ -11,6 +11,9 @@ const HIGHEST_POSITION = 9;
 /** How many frets a hand spans from its position. */
 const SPAN = 3;
 
+/** The highest note a shape can hold before it is fitted to an instrument: the top string at the top of the highest position's reach. */
+export const HIGHEST_SHAPE_NOTE = STRINGS[STRINGS.length - 1] + HIGHEST_POSITION + SPAN;
+
 /**
  * A chord as a guitarist frets it: for each position up the neck, every
  * string takes the lowest fret within the hand's reach that sounds one of

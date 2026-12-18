@@ -5,7 +5,7 @@ import { Rng } from "../random/Rng";
 import { NoteEvent } from "../score/Score";
 import { centerOf, Gamut, pitchesOfClass } from "../pitch/register";
 import { voiceChord } from "../pitch/voicing";
-import { guitarVoicing } from "../pitch/guitar";
+import { guitarVoicing, HIGHEST_SHAPE_NOTE } from "../pitch/guitar";
 import { legatoFactor, velocityFor } from "../rhythm/articulate";
 import { clampLevel } from "../rhythm/onsets";
 import { closingBars } from "../melody/phrasing";
@@ -194,19 +194,23 @@ function playerFor(style: AccompanimentStyle, gamut: Gamut, offset: number, mete
     }
 }
 
-/** A guitar's shapes for each chord, led from the last, an octave up for a high register where the instrument has it. */
+/**
+ * A guitar's shapes for each chord, each led from the shape before it as the neck has it. A high register plays
+ * every shape an octave up, on an instrument with room for any shape an octave up. On one without that room, such
+ * as a guitar's own range, the shapes stay where the neck puts them, rather than some chords going up an octave
+ * and others not.
+ */
 function shapes(gamut: Gamut, offset: number) {
+    const raise = offset > 0 && HIGHEST_SHAPE_NOTE + 12 <= gamut.high ? 12 : 0;
     let previous: number[] | null = null;
     const cache = new Map<number, number[]>();
     return (harmony: HarmonicContext): number[] => {
         let shape = cache.get(harmony.index);
         if (!shape) {
-            shape = guitarVoicing(harmony.chord.pitchClasses, harmony.chord.bassPitchClass, previous, gamut);
-            if (offset > 0 && shape[shape.length - 1] + 12 <= gamut.high) {
-                shape = shape.map((pitch) => pitch + 12);
-            }
+            const fretted = guitarVoicing(harmony.chord.pitchClasses, harmony.chord.bassPitchClass, previous, gamut);
+            previous = fretted;
+            shape = raise ? fretted.map((pitch) => pitch + raise) : fretted;
             cache.set(harmony.index, shape);
-            previous = shape;
         }
         return shape;
     };

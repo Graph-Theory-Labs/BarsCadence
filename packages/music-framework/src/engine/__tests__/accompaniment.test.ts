@@ -82,6 +82,33 @@ describe.each(STYLES)("%s", (style) => {
     });
 });
 
+describe("a guitar style in a high register", () => {
+    // Pop's verse chords, as its colour harmony reads them; and the same block on an instrument with a guitar's range.
+    const chords = [{ tonicNote: "C", chordType: "add9", duration: ["1"], rootNote: "" }, { tonicNote: "G", chordType: "7", duration: ["1"], rootNote: "" },
+        { tonicNote: "A", chordType: "madd9", duration: ["1"], rootNote: "" }, { tonicNote: "F", chordType: "maj7", duration: ["1"], rootNote: "" }] as ChordModel[];
+    function played(style: string, register: string, gamut?: { lowerBound: string; upperBound: string }): NoteEvent[] {
+        const model = soloComposition([{ instrumentId: PIANO_ID,
+            intent: intent(MusicIntent.RHYTHM, RhythmTechnique.ACCOMPANIMENT, 0, 64, 7, "accompaniment", { style, register }) }]);
+        model.chordProgressions = [progression("p-verse", "C", "major", chords)];
+        model.songBlocks[0].progressionIds = [model.chordProgressions[0].chordProgressionId, model.chordProgressions[0].chordProgressionId];
+        if (gamut) {
+            model.instruments = model.instruments.map((instrument) =>
+                instrument.instrumentId === PIANO_ID ? { ...instrument, gamutDefinition: gamut } as typeof instrument : instrument);
+        }
+        return buildScore(model).sections[0].intents[0].events;
+    }
+
+    test.each(["strum", "fingerpick"])("%s plays the mid register's shapes an octave up, each led from the last as the neck has it", (style) => {
+        const mid = played(style, "mid");
+        expect(played(style, "high")).toEqual(mid.map((event) => ({ ...event, pitch: event.pitch + 12 })));
+    });
+
+    test.each(["strum", "fingerpick"])("%s stays where the neck puts it on an instrument with no octave above every shape", (style) => {
+        const guitar = { lowerBound: "E2", upperBound: "E5" };
+        expect(played(style, "high", guitar)).toEqual(played(style, "mid", guitar));
+    });
+});
+
 test("a strum sweeps the strings: down low to high, up high to low over the top strings", () => {
     const events = play({ style: "strum", activity: 6 });
     const downbeat = at(events, 0, 40).sort((a, b) => a.tick - b.tick);

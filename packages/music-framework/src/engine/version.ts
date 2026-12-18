@@ -5,4 +5,4 @@
  * The client keeps the version it heard and compares it to the version it
  * exports from, because the two are only guaranteed to match when equal.
  */
-export const ENGINE_VERSION = "2.24.2";
+export const ENGINE_VERSION = "2.24.3";
