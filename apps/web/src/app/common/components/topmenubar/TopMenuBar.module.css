@@ -1,0 +1,283 @@
+@import "../../styles/typography.module.css";
+
+.topMenuContainer {
+    user-select: none;
+    width: 100%;
+    max-width: 100%;
+    border-bottom: 1px solid var(--neutral-775, #2F2F2F);
+    background-color: var(--color-neutral-850);
+    box-shadow: var(--medium-box-shadow);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    transition: all 0.2s ease-out;
+    height: 64px;
+
+    --menu-item-top-padding: 16px;
+}
+
+.leftMenuSection {
+    flex: 3;
+    display: flex;
+    align-items: center;
+    flex-grow: 0;
+    flex-basis: auto;
+    min-width: 100px;
+    width: fit-content;
+    flex-shrink: 1;
+    z-index: 1;
+}
+
+.innerLeftMenuSection {
+    flex-basis: 100%;
+    flex-grow: 0;
+    flex-shrink: 0;
+    display: flex;
+    height: fit-content;
+    gap: 20px;
+    align-items: center;
+    padding-left: 40px;
+}
+
+.draggingZoneSection {
+    -webkit-app-region: drag;
+    flex: 3;
+    flex-basis: auto;
+    align-items: center;
+    display: flex;
+    flex-grow: 1;
+    flex-shrink: 0;
+    justify-content: center;
+}
+
+.rightMenuSection {
+    flex: 3;
+    display: flex;
+    flex-basis: auto;
+    flex-grow: 0;
+    gap: 20px;
+    justify-content: right;
+    flex-shrink: 1;
+    padding-right: 40px;
+    z-index: 1;
+    transition: all 0.1s ease-out;
+}
+
+.topMenuContainer .rightMenuSection {
+    /* padding-bottom: 20px;
+    align-items: flex-end; */
+    align-items: flex-start;
+    padding-top: var(--menu-item-top-padding);
+}
+
+/* On a phone, the buttons at either end are centred on the header's height, and as far in from the screen's edges
+   as the section rail's chips and buttons under them and the transport along the bottom. */
+:global(html[data-phone]) .innerLeftMenuSection {
+    padding-left: 16px;
+}
+
+:global(html[data-phone]) .topMenuContainer .rightMenuSection {
+    align-items: center;
+    padding-top: 0;
+    padding-right: 16px;
+}
+
+.rightMenuSection :global(.ant-btn) {
+    border-radius: 6px;
+}
+
+.absoluteCenterSection {
+    left: 0;
+    right: 0;
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    padding-top: 10px;
+}
+
+.absoluteCenterSectionInner {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    row-gap: 8px;
+}
+
+.compositionDisplayName {
+    font-size: var(--regular-text-size);
+    font-weight: var(--medium-text-weight);
+    align-items: center;
+    display: flex;
+    color: var(--color-neutral-000);
+}
+
+.fileIcon {
+    height: 15px;
+    padding-right: 5px;
+    color: var(--color-neutral-000);
+}
+
+.backLink {
+    white-space: nowrap;
+}
+
+.buttonChevron {
+    padding-left: 5px;
+}
+
+.headerLogoContainer {
+    display: inline-flex;
+    padding: 10px;
+    align-items: flex-start;
+    gap: 10px;
+    transition: all 0.3s ease-out;
+}
+
+.modal {
+    position: absolute;
+    top: 25%;
+    transform: translate3d(0, 0, 0);;
+    width: 400px;
+    background: var(--color-neutral-850);
+    box-shadow: var(--medium-box-shadow);
+    border-radius: 20px;
+    padding: 24px 0px;
+    justify-content: center;
+    align-items: center;
+    border-top: 1px solid #3f3f3f;
+    border-left: 1px solid #383637;
+    border-right: 1px solid #383637;
+    border-bottom: 1px solid #323031;
+    color: var(--color-neutral-000);
+    display: flex;
+    flex-direction: column;
+}
+
+.userModal {
+    max-width: 80vw;
+    min-width: 80vw;
+    width: 80vw;
+    max-height: 80vh;
+    min-height: 80vh;
+    height: 80vh;
+    top: 10vh;
+    overflow: hidden;
+    padding: 24px 10px;
+}
+
+.billingModal {
+    width: fit-content;
+    height: fit-content;
+    top: unset;
+    max-height: 700px;
+    overflow: hidden;
+    padding: 0;
+}
+
+.billingModalContents {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    position: relative;
+    max-height: 100%;
+    width: 100%;
+    max-width: 1000px;
+    min-height: 100%;
+}
+
+.userModalContents {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 10px;
+    justify-content: center;
+    position: relative;
+    max-height: 100%;
+    padding-bottom: 10px;
+    gap: 10px;
+    min-width: 600px;
+    width: 100%;
+    max-width: 1000px;
+    min-height: 100%;
+}
+
+.userModalControls {
+    display: flex;
+    /* height: 32px; */
+    /* max-height: 32px; */
+    /* min-height: 32px; */
+    width: 100%;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    flex-grow: 0;
+    /* flex: 1; */
+    padding: 24px 20px;
+    flex-shrink: 1;
+}
+
+.userModalControls > button {
+    flex: unset;
+    height: 32px;
+}
+
+.modalContents {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    gap: 24px;
+    flex: 1 0 0;
+}
+
+.modalInfoSection {
+    display: flex;
+    padding: 0px 24px;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    align-self: stretch;
+}
+
+.modalButtonSeperator {
+    height: 1px;
+    width: 100%;
+    background: var(--color-neutral-775);
+}
+
+.modalButtonRow {
+    display: flex;
+    padding: 0px 24px;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    align-self: stretch;
+}
+
+.modalButton {
+    flex: 1;
+}
+
+.modalTextHeader {
+    font-size: var(--xlarge-text-size);
+    font-weight: var(--semi-bold-text-weight);
+}
+
+.modalTextMessage {
+    font-size: var(--regular-text-size);
+    font-weight: var(--regular-text-weight);
+    text-align: center;
+}
+
+.menuLink {
+    color: white;
+    text-decoration: none;
+    gap: 10px;
+    display: flex;
+    flex-direction: row;
+    font-size: var(--small-text-size);
+    font-weight: var(--regular-text-weight);
+    stroke: var(--color-neutral-375);
+    color: var(--color-neutral-100);
+    align-items: center;
+}

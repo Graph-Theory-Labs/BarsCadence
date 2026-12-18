@@ -1,0 +1,71 @@
+@import '../../../../common/styles/typography.module.css';
+
+.blockContainer {
+    display: flex;
+    flex-direction: row;
+    height: 48px;
+    max-height: 48px;
+    border-bottom: 1px solid var(--color-neutral-725);
+    background: var(--color-neutral-800);
+    transition: all 0.1s ease-in-out;
+    padding: 0px 16px 0px 20px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: relative;
+}
+
+.blockContainer.active {
+    background: var(--color-neutral-775);
+}
+
+/* Lit and showing its buttons under a pointer that hovers. A finger's tap would leave a row hovered, and so
+   looking chosen, until another was tapped; a touch screen shows the buttons always, below. */
+@media (hover: hover) {
+    .blockContainer:hover {
+        background: var(--color-neutral-775);
+    }
+
+    .blockContainer:hover .sectionListItemOptions {
+        opacity: 1;
+    }
+}
+
+.sectionListItemOptions {
+    opacity: 0;
+    transition: all 0.1s ease-in-out;
+    height: 100%;
+    padding-left: 30px;
+    padding-right: 16px;
+    background: linear-gradient(270deg, #2F2F2F 82.81%, rgba(47, 47, 47, 0.00) 100%);
+    position: absolute;
+    right: 0px;
+}
+
+/* A touch screen has no hover to reveal a section's buttons, and a tap on one it cannot see would still press
+   it, so they are always shown: beside the name rather than over it, each the size of a fingertip. */
+@media (hover: none) {
+    .sectionListItemOptions {
+        opacity: 1;
+        position: static;
+        flex-shrink: 0;
+        height: auto;
+        padding: 0;
+        background: none;
+    }
+
+    .blockContainer .sectionListItemOptions > button {
+        height: 44px;
+        min-width: 44px;
+    }
+}
+
+.songBlockTitle {
+    font-size: var(--regular-text-size);
+    font-weight: var(--medium-text-weight);
+    margin: 0px;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow:hidden;
+    text-overflow: ellipsis;
+}

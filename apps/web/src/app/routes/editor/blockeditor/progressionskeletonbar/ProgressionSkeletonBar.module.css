@@ -1,0 +1,93 @@
+@import '../../../../common/styles/typography.module.css';
+
+.skeletonBar {
+    min-width: 100%;
+    z-index: auto;
+    position: relative;
+    display: grid;
+    grid-column-gap: 0px;
+    grid-template-rows: 21px;
+    height: 100%;
+}
+
+.progressionBarElementContainer {
+    background-color: var(--color-neutral-850);
+    display: grid;
+    position: relative;
+    cursor: grab;
+    grid-column-gap: 0px;
+    overflow: hidden;
+    max-width: 100%;
+    max-height: calc(100% - 2px);
+}
+
+.progressionBarElementContainer.active .chordName {
+    background-color: var(--color-neutral-675);
+}
+
+/* as lit when a pointer is over it as when it is chosen; a finger's tap would leave it lit, as though chosen */
+@media (hover: hover) {
+    .progressionBarElementContainer:hover .chordName {
+        background-color: var(--color-neutral-675);
+    }
+}
+
+
+.progressionBarElementContainer:focus-visible {
+    outline: none;
+}
+
+.progressionBarElementContainer > .progressionBarElementChord:first-child {
+    border-radius: 2px 2px 2px 4px;
+}
+
+.progressionBarElementContainer > .progressionBarElementChord:last-child {
+    border-radius: 2px 2px 4px 2px;
+}
+
+.progressionBarElementChord {
+    height: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0px 1px 0px 1px;
+    max-height: 100%;
+}
+
+.chordName {
+    border-radius: 2px 2px 2px 2px;
+    padding: 0px 6px 0px 6px;
+    background-color: var(--color-neutral-775);
+    overflow: hidden;
+    text-align: center;
+    font-size: var(--small-text-size);
+    font-weight: var(--regular-text-weight);
+    color: var(--color-neutral-325);
+    min-height: 100%;
+    max-height: 100%;
+    width: 100%;
+    transition: background-color 0.1s ease-in-out;
+    line-height: 18px;
+    height: 18px;
+}
+
+.ellipses {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.progressionMarker {
+    height: 100%;
+    content: '';
+    grid-area: row;
+    padding-bottom: 1px;
+}
+
+.tutorialDot {
+    top: -3px;
+    right: 0px;
+    position: absolute;
+    z-index: 1;
+}

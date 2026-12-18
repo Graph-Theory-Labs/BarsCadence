@@ -1,0 +1,16 @@
+@import '../../../common/styles/typography.module.css';
+
+.openFile {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.fileInput {
+    display: none;
+}
+
+.error {
+    color: var(--color-red-500);
+    text-align: center;
+}

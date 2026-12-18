@@ -1,0 +1,29 @@
+{
+    "name": "@barscadence/barsmusicframework",
+    "version": "1.0.26",
+    "private": true,
+    "description": "The generation engine: turns a composition model into MIDI, deterministically, from each intent's seed",
+    "main": "./dist/src/index.js",
+    "types": "./dist/src/index.d.ts",
+    "scripts": {
+        "build": "npm run clean && tsc",
+        "test": "jest",
+        "clean": "rm -rf dist"
+    },
+    "license": "ISC",
+    "devDependencies": {
+        "@tsconfig/node18": "^18.2.2",
+        "@types/jest": "^29.5.13",
+        "@types/node": "^22.7.4",
+        "@types/uuid": "^10.0.0",
+        "jest": "^29.6.2",
+        "ts-jest": "^29.2.5",
+        "typescript": "5.7.2"
+    },
+    "dependencies": {
+        "@barscadence/barsdatamodels": "*",
+        "@tonaljs/tonal": "^4.10.0",
+        "@tonejs/midi": "^2.0.28",
+        "uuid": "^10.0.0"
+    }
+}

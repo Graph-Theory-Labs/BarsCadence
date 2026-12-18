@@ -1,0 +1,87 @@
+.dotContainer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    cursor: pointer;
+}
+
+.dot {
+    content:"";
+    position: relative;
+    height: 10px;
+    width: 10px;
+    border-radius: 50%;
+    background:  var(--color-accent-100);
+}
+
+.dot:hover {
+    background:  var(--color-accent-225);
+}
+
+.dot:active {
+    background:  var(--color-accent-275);
+}
+
+.dot:after {
+    content:"";
+    position: relative;
+    height: 10px;
+    width: 10px;
+    border-radius: 50%;
+    background: rgba(5, 242, 198, 0.60);
+    display:block;
+    animation: innerPulse 1.5s linear 0s infinite;
+}
+
+.dot:hover:after {
+    background: rgba(5, 242, 198, 0.80);
+}
+
+.dot:before {
+    content:"";
+    position: absolute;
+    height: 10px;
+    width: 10px;
+    border-radius: 50%;
+    background: rgba(5, 242, 198, 0.20);
+    display:block;
+    animation: outerPulse 1.5s linear 0s infinite;
+}
+
+.dot:hover:before {
+    background: rgba(5, 242, 198, 0.40);
+}
+
+@keyframes innerPulse {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    33% {
+        opacity: 0.3;
+        transform: scale(1.5);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(2.5);
+    }
+}
+  
+@keyframes outerPulse {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    66% {
+        opacity: 0.3;
+        transform: scale(2.5);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(3);
+    }
+}
+  

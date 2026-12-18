@@ -1,0 +1,152 @@
+/*
+ * Global styles: colour and layout variables, fonts, and overrides for
+ * third-party widgets. A plain stylesheet on purpose: the bundler drops a
+ * CSS module whose exported classes nothing reads, and nothing reads these.
+ */
+@import "./common/styles/colors.module.pcss";
+@import "./common/styles/globals.module.pcss";
+@import "./common/styles/boxShadows.module.css";
+@import "./common/styles/borderRadius.module.css";
+@import "./common/styles/contextMenu.css";
+@import "./common/styles/gradients.module.css";
+
+/* Regular (usually 400) */
+@font-face {
+  font-family: 'Roobert';
+  src: url('../assets/fonts/roobert/Roobert-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roobert';
+  src: url('../assets/fonts/roobert/Roobert-RegularItalic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Medium (500) */
+@font-face {
+  font-family: 'Roobert';
+  src: url('../assets/fonts/roobert/Roobert-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roobert';
+  src: url('../assets/fonts/roobert/Roobert-MediumItalic.woff2') format('woff2');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* SemiBold (600) */
+@font-face {
+  font-family: 'Roobert';
+  src: url('../assets/fonts/roobert/Roobert-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roobert';
+  src: url('../assets/fonts/roobert/Roobert-SemiBoldItalic.woff2') format('woff2');
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Bold (700) */
+@font-face {
+  font-family: 'Roobert';
+  src: url('../assets/fonts/roobert/Roobert-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roobert';
+  src: url('../assets/fonts/roobert/Roobert-BoldItalic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Light (300) */
+@font-face {
+  font-family: 'Roobert';
+  src: url('../assets/fonts/roobert/Roobert-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roobert';
+  src: url('../assets/fonts/roobert/Roobert-LightItalic.woff2') format('woff2');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Heavy (likely 800 or 900, but this is a guess) */
+@font-face {
+  font-family: 'Roobert';
+  src: url('../assets/fonts/roobert/Roobert-Heavy.woff2') format('woff2');
+  font-weight: 800; /* Assuming Heavy is equivalent to 800 weight */
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roobert';
+  src: url('../assets/fonts/roobert/Roobert-HeavyItalic.woff2') format('woff2');
+  font-weight: 800; /* Assuming Heavy is equivalent to 800 weight */
+  font-style: italic;
+  font-display: swap;
+}
+
+html, body {
+    font-family: Roobert, system-ui, -apple-system, BlinkMacSystemFont, avenir next, 'Segoe UI', 'Helvetica Neue', helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif;
+    margin: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    overscroll-behavior-x: none;
+}
+
+html {
+    overflow: hidden;
+    user-select: none;
+}
+
+/* width */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: var(--color-neutral-725);
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-neutral-450);
+  border-radius: 10px;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background:var(--color-neutral-375);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--color-neutral-725);
+}

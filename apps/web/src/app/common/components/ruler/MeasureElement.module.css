@@ -1,0 +1,58 @@
+@import '../../styles/typography.module.css';
+
+.measureElement {
+    border-right: 0px;
+    border-left: 0px;
+    display: flex;
+    align-items: flex-end;
+    height: 100%;
+}
+
+.measureElementNumbers {
+    flex: 1;
+    padding-left: 10px;
+}
+
+.measureElementLines {
+    flex: 1;
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+.beatMarker {
+    flex: 1;
+    border-left: 1px solid var(--color-neutral-625);
+    content: '';
+    height: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.smallBeatMarker {
+    flex: 1;
+    border-left: 1px solid var(--color-neutral-625);
+    content: '';
+    height: 50%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.measureDisplayNumber {
+    font-size: 9px;
+    font-weight: var(--regular-text-weight);
+    flex: 1;
+    justify-content: flex-start;
+    padding-left: 4px;
+    padding-bottom: 1px;
+    display: flex;
+}
+
+/* On a phone the playhead's marker, at the start of the section shown, stands just right of its bar line, and
+   the bar's number starts clear of it. */
+:global([data-input='coarse']) .measureDisplayNumber {
+    padding-left: 8px;
+}

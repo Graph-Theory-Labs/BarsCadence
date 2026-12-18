@@ -1,0 +1,136 @@
+.drumProfileBuilderContainer {
+    height: 100%;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+}
+
+.drumProfileBuilderHeader {
+    display: flex;
+    padding: 24px 20px;
+    align-items: center;
+    gap: 24px;
+    align-self: stretch;
+    color: var(--color-neutral-000);
+    font-size: 18px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--color-neutral-775);
+}
+
+.drumProfileBuilderBody {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+    gap: 6px;
+    padding: 24px;
+}
+
+.drumProfileFieldsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+    align-self: stretch;
+}
+
+.drumKitFieldsHeader {
+    color: var(--color-neutral-000);
+    font-size: var(--regular-text-size);
+    font-weight: var(--medium-text-weight);
+}
+
+.drumProfileBuilderFooter {
+    border-top: 1px solid var(--color-neutral-775);
+    display: flex;
+    padding: 24px;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    align-self: stretch;
+}
+
+.builderFooterButton {
+    flex: 1;
+}
+
+.drumKitFieldsTable {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: stretch;
+    border-radius: 10px;
+    border-top: 1px solid #3f3f3f;
+    border-left: 1px solid #383637;
+    border-right: 1px solid #383637;
+    border-bottom: 1px solid #323031;
+    min-height: 200px;
+    height: 200px;
+    max-height: 200px;
+    overflow: hidden;
+}
+
+.drumKitFieldsTableHeader {
+    display: flex;
+    height: 40px;
+    align-items: center;
+    align-self: stretch;
+    border-bottom: 1px solid var(--color-neutral-775);
+    background: var(--color-neutral-850, #212121);
+}
+
+
+
+.tableHeaderCell {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-neutral-550);
+    font-size: var(--regular-text-size);
+    font-weight: var(--regular-text-weight);
+}
+
+.drumKitFieldBody {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+    overflow: hidden;
+    max-height: 500px;
+}
+
+.drumKitFieldRow {
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    width: 100%;
+    height: 40px;
+    background: var(--color-neutral-800, #272727);
+}
+
+.drumKitFieldRowBorderBottom {
+    border-bottom: 1px solid var(--color-neutral-775);
+}
+
+.drumKitFieldCell {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--regular-text-size);
+    font-weight: var(--regular-text-weight);
+}
+
+.drumKitFieldLeftAligned {
+    justify-content: flex-start;
+    padding-left: 16px;
+}
+
+.drumKitFieldNumeral {
+    font-size: var(--small-text-size);
+    font-weight: var(--medium-text-weight);
+    color: var(--color-neutral-375);
+}

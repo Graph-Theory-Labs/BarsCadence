@@ -1,0 +1,348 @@
+@import '../../styles/typography.module.css';
+
+.instrumentList {
+    display: flex;
+    width: var(--editor-track-head-width);
+    flex-direction: column;
+    position: sticky;
+    left: 0;
+    background-color: var(--color-neutral-850);
+    box-shadow: var(--medium-box-shadow);
+    min-width: var(--editor-track-head-width);
+    z-index: 15;
+    flex-grow: 0;
+    flex-shrink: 1;
+    border-right: 1px solid var(--color-neutral-775);
+}
+
+.instrumentListOptionsContainer {
+    border-right: 0;
+    border-left: 0;
+    border-top: 0;
+    height: 64px;
+    /* Always as tall as the lanes' header beside it, or every track head sits a little above its lane. Stacked on
+       a phone, what it holds is shorter than that, and the column, short of room, would shrink it to fit. */
+    flex-shrink: 0;
+    position: sticky;
+    background-color: var(--color-neutral-850); 
+    border-bottom: 1px solid var(--color-neutral-775);
+    left: 0;
+    display: flex;
+    top: 0;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 3;
+    padding: 16px;
+    width: 100%;
+}
+
+.instrumentListOptionsMetaContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.instrumentListOptionsTitle {
+    font-size: var(--regular-text-size);
+    font-weight: var(--medium-text-weight);
+    color: var(--color-neutral-000);
+}
+
+.instrumentListOptionsSubtitle {
+    color: var(--color-neutral-375);
+    font-size: var(--xsmall-text-size);
+    font-weight: var(--regular-text-weight);
+}
+
+.instrumentContainer {
+    height: var(--editor-row-height);
+    border-left: 0;
+    border-top: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-neutral-775);
+    background-color: var(--color-neutral-800);
+    color: var(--color-neutral-100);
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+    cursor: pointer;
+    display: flex;
+}
+
+.instrumentContainer:has(+ .instrumentContainerSelected) {
+    border-bottom: 1px solid var(--color-neutral-725);
+  }
+  
+/* Element immediately before a hovered element; hovered, that is, by a pointer that hovers, since a finger's
+   tap would leave a row hovered until another was tapped */
+@media (hover: hover) {
+    .instrumentContainer:has(+ .instrumentContainer:hover) {
+        border-bottom: 1px solid var(--color-neutral-725);
+    }
+}
+
+
+.instrumentContainer:focus {
+    outline: none; /* Remove default outline */
+}
+
+/* .instrumentContainer:focus-visible {
+    background-color: var(--color-neutral-725);
+    outline: 0;
+} */
+
+@media (hover: hover) {
+    .instrumentContainer:hover {
+        outline: 0;
+        border-bottom: 1px solid var(--color-neutral-725);
+    }
+}
+
+.instrumentContainerSelected {
+    outline: 0;
+    background-color: var(--color-neutral-775);
+    border-bottom: 1px solid var(--color-neutral-725);
+}
+
+.instrumentName {
+    margin: 0;
+    font-size: var(--regular-text-size);
+    font-weight: var(--medium-text-weight);
+    color: var(--color-neutral-100);
+}
+
+.instrumentOptions {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+}
+
+.instrumentsWrapper {
+    /* overflow: hidden; */
+    height: 100%;
+    transition: height 0.3s ease-in-out;
+}
+
+.instrumentsWrapper::-webkit-scrollbar {
+    display: none;
+}
+
+.noInstrumentsUpArrow {
+    height: 40px;
+    margin-bottom: 20px;
+}
+
+.instrumentListControlOptions {
+    transition: all 0.1s ease-in-out;
+}
+
+.instrumentNameContainer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex: 1;
+    justify-content: space-between;
+    padding: 0 16px 0 12px;
+    gap: 10px;
+    /* overflow: hidden; */
+}
+
+.instrumentNumberContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 34px;
+    max-width: 34px;
+    border-right: 1px solid var(--color-neutral-775);
+}
+
+.instrumentMuteContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 34px;
+    max-width: 34px;
+    border-right: 1px solid var(--color-neutral-775);
+}
+
+.instrumentContainerSelected .instrumentNumberContainer,
+.instrumentContainerSelected .instrumentMuteContainer {
+    border-right: 1px solid var(--color-neutral-725);
+}
+
+@media (hover: hover) {
+    .instrumentContainer:hover .instrumentNumberContainer,
+    .instrumentContainer:hover .instrumentMuteContainer {
+        border-right: 1px solid var(--color-neutral-725);
+    }
+}
+
+.instrumentNumber {
+    font-size: var(--small-text-size);
+    font-weight: var(--medium-text-weight);
+    color: var(--color-neutral-375);
+}
+
+.instrumentIconContainer {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    overflow: hidden;
+    max-width: 150px;
+    align-items: center;
+    flex: 1;
+    justify-content: left;
+    stroke: var(--color-neutral-550);
+}
+
+.instrumentMuteSymbol {
+    width: 6px;
+    height: 6px;
+    content: '';
+    background-color: var(--color-accent-100);
+    border-radius: 50px;
+    border: 1px solid #B1FFF1;
+    filter: drop-shadow(0px 0px 4px rgba(5, 242, 198, 0.40));
+    transition: all 0.3s ease-in-out;
+}
+
+.instrumentMuted {
+    background-color: var(--color-neutral-675);
+    border: 1px solid var(--color-neutral-675);
+    filter: drop-shadow(0px 0px 4px rgba(115, 115, 115, 0.25));
+}
+
+.instrumentIconWrapper {
+    height: 14px;
+    width: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.noInstrumentsContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 120px;
+}
+
+.noInstrumentIcon {
+    height: 100px;
+    width: 100px;
+    stroke: var(--color-neutral-500);
+}
+
+.noInstrumentInformation {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.noInstrumentsTitle {
+    font-size: var(--large-text-size);
+    font-weight: var(--medium-text-weight);
+    color: var(--color-neutral-000);
+}
+
+.noInstrumentsSubtitle {
+    font-size: var(--regular-text-size);
+    font-weight: var(--regular-text-weight);
+    color: var(--color-neutral-375);
+}
+
+.textLink {
+    cursor: pointer;
+}
+
+@media (hover: hover) {
+    .textLink:hover {
+        color: var(--color-neutral-100);
+    }
+}
+
+.textLink:focus-visible {
+    outline: var(--color-primary-375);
+    outline-style: solid;
+    outline-width: 1px;
+    outline-offset: 2px;
+    color: var(--color-neutral-100);
+    border-radius: var(--small-border-radius);
+}
+
+.batchContainer {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    align-items: center;
+}
+
+.tutorialContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    height: 100%;
+    flex-grow: 1;
+    flex-shrink: 0;
+}
+
+.tutorialDot {
+    top: -4px;
+}
+/* A compact head: the name alone, with the room it has given up, cut short where it is longer. */
+.instrumentListOptionsContainer.compact,
+.instrumentNameContainer.compact {
+    padding-left: 10px;
+    padding-right: 10px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* Too narrow for the count and Unselect side by side, and for the batch buttons at all: they stack, and the
+   sheet holds what the buttons did. */
+.instrumentListOptionsContainer.compact {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+}
+
+.instrumentListOptionsContainer.compact .batchContainer {
+    gap: 0;
+}
+
+/* the phone has no tours, so the dot's slot is empty; stacked, it would still push the rest up */
+.instrumentListOptionsContainer.compact .tutorialContainer {
+    display: none;
+}
+
+.instrumentNameContainer.compact .instrumentIconContainer {
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* A compact head's row has the height for a name over two lines, so 'Rhythm Guitar' is not cut to 'Rhythm G…',
+   losing the word that tells it from the other guitar; only a longer one is cut short, at the end of the second. */
+.instrumentNameContainer.compact .instrumentName {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    white-space: normal;
+    overflow-wrap: break-word;
+    line-height: 17px;
+}
+
+/* Pressed by a finger, a track's head darkens at once, before the sheet it brings up has had time to show. */
+:global([data-input='coarse']) .instrumentContainer {
+    transition: background-color 80ms ease-out;
+}
+
+:global([data-input='coarse']) .instrumentContainer:active {
+    background-color: var(--color-neutral-850);
+}

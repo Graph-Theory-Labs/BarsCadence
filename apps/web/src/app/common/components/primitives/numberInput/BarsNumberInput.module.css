@@ -1,0 +1,167 @@
+@import "../../../../common/styles/typography.module.css";
+
+.textInputBlock {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: stretch;
+    gap: 8px;
+}
+
+.textInputField {
+    border-radius: 0;
+    background-color: rgba(39, 39, 39, 0.70);
+    box-shadow: var(--small-box-shadow);
+    border-top: 1px solid #3f3f3f;
+    border-left: 1px solid #383637;
+    border-right: 1px solid #383637;
+    border-bottom: 1px solid #323031;
+}
+
+.textInputField input {
+    padding-top: unset;
+    padding-right: unset;
+    padding-bottom: unset;
+    padding-left: unset;
+    padding: 9px 16px;
+    color: var(--color-neutral-000);
+    border-radius: var(--large-border-radius) !important;
+
+    font-family: 'Roobert', sans-serif;
+    font-size: var(--regular-text-size);
+    font-weight: var(--regular-text-weight);
+    line-height: normal;
+    text-align: center;
+    max-height: 20px;
+}
+
+/* For WebKit (like Chrome and Safari) */
+.textInputField input[type="number"]::-webkit-inner-spin-button,
+.textInputField input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* For Firefox */
+.textInputField input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+.textInputField input[type="text"]::placeholder {
+    color: var(--color-neutral-450);
+}
+
+.errorModifier {
+    outline: 1px solid var(--color-red-500);
+    outline-offset: 1px;
+}
+
+.errorModifier input {
+}
+
+.errorModifier input:focus {
+    outline: none !important;
+}
+
+.inputLabel {
+    font-size: var(--regular-text-size);
+    font-weight: var(--medium-text-weight);
+    color: var(--color-neutral-000);
+    align-items: center;
+    display: flex;
+}
+
+.secondaryText {
+    margin-left: 5px;
+    color: var(--color-neutral-450);
+}
+
+.helperText {
+    font-size: var(--xsmall-text-size);
+    font-weight: var(--regular-text-weight);
+    color: var(--color-neutral-450);
+    min-height: 14px;
+}
+
+.errorHelperText {
+    font-size: var(--xsmall-text-size);
+    font-weight: var(--regular-text-weight);
+    color: var(--color-red-500);
+    min-height: 14px;
+}
+
+.infoCirclePopper {
+    max-width: 200px;
+}
+
+.infoCircleContainer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    margin-left: 8px;
+}
+
+.infoCircleContainer svg {
+    stroke: var(--color-neutral-625);
+    height: 14px;
+    width: 14px;
+}
+
+.numberInputContainer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    width: 100%;
+}
+
+.numberInputContainer:focus-within {
+    outline: 1px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: var(--large-border-radius);
+}
+
+.controlButton {
+    background-color: rgba(39, 39, 39, 0.70);
+    box-shadow: var(--small-box-shadow);
+    stroke: var(--color-neutral-200);
+    display: flex;
+    height: 40px;
+    padding: 12px 16px;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+}
+
+.controlButton:hover {
+    background-color: rgba(39, 39, 39, 0.40);
+}
+
+.controlButton:active {
+    background-color: rgba(33, 33, 33, 0.5);
+}
+
+.subtractButton {
+    border-radius: 10px 0px 0px 10px;
+    border-top: 1px solid #3f3f3f;
+    border-left: 1px solid #383637;
+    border-bottom: 1px solid #323031;
+}
+
+.addButton {
+    border-radius: 0px 10px 10px 0px;
+    border-top: 1px solid #3f3f3f;
+    border-right: 1px solid #383637;
+    border-bottom: 1px solid #323031;
+}
+
+.disabledButton,.disabledButton:hover,.disabledButton:active {
+    background: var(--color-neutral-850);
+    cursor: not-allowed;
+}
+
+.disabledButton svg {
+    stroke: var(--color-neutral-725);
+}

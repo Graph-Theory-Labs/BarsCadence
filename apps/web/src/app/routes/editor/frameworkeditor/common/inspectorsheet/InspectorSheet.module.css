@@ -1,0 +1,268 @@
+/* Above the grid and the docked transport's top edge, under menus and popovers. */
+.inspectorSheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 65px;
+    z-index: 1100;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-neutral-850);
+    border-top: 1px solid var(--color-neutral-725);
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+    /* It comes up from below the screen's edge, slowing as it arrives, on the curve the grid is scrolled on to
+       keep what it shows in view above it (useSheetRoom's easeOut), so the two move as one. */
+    animation: sheetIn 0.25s cubic-bezier(0.33, 1, 0.68, 1);
+    /* Where it comes in from and goes back to: below the screen, or, as a panel, past its right edge. The one
+       slide reads it, so the sheet turned into a panel with the phone is not slid in again. */
+    --inspector-sheet-away: translateY(100%);
+    transition: height 0.2s ease, transform 0.2s ease;
+    /* The inspector inside sizes itself to this; docked, it is a fixed-width column. */
+    --editor-inspector-width: 100%;
+    /* Up to the header, and never taller, though a finger drags it further: let go, it is from there that it
+       settles. */
+    --inspector-sheet-full-height: calc(100% - 64px - 65px);
+    max-height: var(--inspector-sheet-full-height);
+}
+
+.inspectorSheet.half {
+    height: 50%;
+}
+
+.inspectorSheet.full {
+    height: var(--inspector-sheet-full-height);
+}
+
+/* And goes back down, gathering speed, kept there until it is gone, on the curve the grid is scrolled back on
+   (useSheetRoom's easeIn); a tap meanwhile is for what is under it. */
+.inspectorSheet.leaving {
+    animation: sheetOut 0.2s cubic-bezier(0.32, 0, 0.67, 0) forwards;
+    pointer-events: none;
+}
+
+/* held by its bar, it follows the finger */
+.inspectorSheet.dragging {
+    transition: none;
+}
+
+@keyframes sheetIn {
+    from {
+        transform: var(--inspector-sheet-away);
+    }
+}
+
+@keyframes sheetOut {
+    to {
+        transform: var(--inspector-sheet-away);
+    }
+}
+
+@keyframes sheetFadeIn {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes sheetFadeOut {
+    to {
+        opacity: 0;
+    }
+}
+
+/* Asked for less motion, it fades in and out where it stands instead, and changes height at once. */
+@media (prefers-reduced-motion: reduce) {
+    .inspectorSheet {
+        animation: sheetFadeIn 0.15s ease-out;
+        transition: none;
+    }
+
+    .inspectorSheet.leaving {
+        animation: sheetFadeOut 0.15s ease-in forwards;
+    }
+}
+
+/* the sheet's handle, its grabber and the room either side; a finger dragging it moves the sheet, not the page */
+.sheetBar {
+    flex-shrink: 0;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    height: 28px;
+    touch-action: none;
+}
+
+/* The grabber's line is small; the button around it is the thumb-sized target. */
+.grabber {
+    width: 88px;
+    height: 44px;
+    margin-top: -8px;
+    border: 0;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.grabberLine {
+    width: 40px;
+    height: 4px;
+    border-radius: 2px;
+    background-color: var(--color-neutral-550);
+    transition: background-color 80ms ease-out;
+}
+
+/* held, or the sheet dragged by its bar, its line lights up */
+.grabber:active .grabberLine,
+.inspectorSheet.dragging .grabberLine {
+    background-color: var(--color-neutral-375);
+}
+
+/* centred on the grabber's line, as the grabber is */
+.closeButton {
+    position: absolute;
+    right: 4px;
+    top: -8px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.closeButton svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--color-neutral-375);
+}
+
+/* Pressed, a button drawn as an icon or words alone dims under the finger at once. */
+.closeButton,
+.selectionAction {
+    transition: opacity 80ms ease-out;
+}
+
+.closeButton:active,
+.selectionAction:active {
+    opacity: 0.6;
+}
+
+/* The inspector inside lifts itself over the grid beside it, as the desktop docks it; on the sheet it is kept
+   under the sheet's close button, which reaches over the top of its tab row. */
+.sheetBody {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    isolation: isolate;
+}
+
+.sheetBody > * {
+    flex: 1;
+}
+
+/* What the docked inspector has to set it off from the grid beside it, and the scrollbar a mouse drags, are
+   not wanted on a sheet a finger scrolls. */
+.inspectorSheet .sheetBody > * {
+    border-left: 0;
+    box-shadow: none;
+}
+
+.inspectorSheet .sheetBody :global(.ScrollbarsCustom-Track) {
+    display: none;
+}
+
+/* The docked inspector's 64 px tab row would leave the half sheet room for one field under it; the tabs keep a
+   fingertip's height, and the row is no taller than that. */
+.inspectorSheet .sheetBody :global(.MuiTabs-root) {
+    height: 48px;
+    min-height: 48px;
+    max-height: 48px;
+    padding: 0 16px;
+}
+
+.inspectorSheet .sheetBody :global(.MuiTab-root) {
+    min-height: 44px;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+/* side by side, so a second action costs the form above it no height */
+.selectionActions {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: row;
+    gap: 24px;
+    padding: 4px 16px 8px 16px;
+    border-top: 1px solid var(--color-neutral-775);
+}
+
+.selectionAction {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 48px;
+    padding: 0 4px;
+    border: 0;
+    background: transparent;
+    color: var(--color-neutral-000);
+    font-family: inherit;
+    font-size: var(--regular-text-size);
+    cursor: pointer;
+    text-align: left;
+}
+
+.selectionAction svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+}
+
+.selectionAction.destructive {
+    color: var(--color-red-400, #ff8a8a);
+}
+
+/* On its side the screen is too short for a sheet over the grid to leave any of it in view, and wide enough to
+   spare half of it. The sheet is a panel there instead, down the height under the header, left of the
+   transport, with the grid narrowed to the rest (FrameworkEditor.module.css), so what it shows stays in view
+   beside it, grips and all. It slides in from the right, and back out, as the sheet comes up and goes down. */
+@media (orientation: landscape) and (max-height: 500px) {
+    .inspectorSheet {
+        top: 64px;
+        bottom: 0;
+        left: auto;
+        right: 84px;
+        /* set on the editor's root, which the grid stops short of by as much */
+        width: var(--inspector-panel-width);
+        max-height: none;
+        border-top: 0;
+        border-left: 1px solid var(--color-neutral-725);
+        border-radius: 0;
+        box-shadow: -8px 0 24px rgba(0, 0, 0, 0.4);
+        --inspector-sheet-away: translateX(100%);
+    }
+
+    .inspectorSheet.half,
+    .inspectorSheet.full {
+        height: auto;
+    }
+
+    /* One height, so nothing to switch between or drag: the grabber goes, and its bar's height with it, and the
+       close button sits at the end of the tab row instead. */
+    .sheetBar {
+        height: 0;
+    }
+
+    .grabber {
+        visibility: hidden;
+    }
+
+    .closeButton {
+        top: 2px;
+    }
+}

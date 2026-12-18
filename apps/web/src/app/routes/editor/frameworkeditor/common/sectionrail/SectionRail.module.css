@@ -1,0 +1,126 @@
+@import '../../../../../common/styles/typography.module.css';
+
+.sectionRail {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--color-neutral-775);
+    background-color: var(--color-neutral-850);
+}
+
+/* The first chip's pill starts 16px in, the gutter the header and the transport keep too. */
+.chips {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    gap: 4px;
+    padding: 0 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* a chip scrolled into view is brought clear of the fade at the edge */
+    scroll-padding: 0 32px;
+}
+
+/* Where there are more chips than fit, the row fades out at the side they are on, so it reads as one that
+   scrolls rather than one that ends there. */
+.chips[data-more='after'] {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
+}
+
+.chips[data-more='before'] {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 32px);
+    mask-image: linear-gradient(to right, transparent, #000 32px);
+}
+
+.chips[data-more='both'] {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+}
+
+.chips::-webkit-scrollbar {
+    display: none;
+}
+
+/* The button is the 44px target; the pill drawn inside it is smaller. */
+.chipButton {
+    flex-shrink: 0;
+    height: 52px;
+    padding: 0 2px;
+    border: 0;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.chip {
+    display: flex;
+    align-items: center;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 17px;
+    border: 1px solid var(--color-neutral-725);
+    color: var(--color-neutral-375);
+    font-size: var(--small-text-size);
+    font-weight: var(--medium-text-weight);
+    white-space: nowrap;
+}
+
+.chip.focused {
+    border-color: transparent;
+    background: var(--color-primary-500);
+    color: var(--color-neutral-1000);
+}
+
+.chipButton:focus-visible {
+    outline: none;
+}
+
+.chipButton:focus-visible .chip {
+    outline: 1px solid var(--color-neutral-000);
+    outline-offset: 2px;
+}
+
+.songButton {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    margin-right: 6px;
+    margin-left: 2px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--color-neutral-775);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.songButton svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--color-neutral-100);
+}
+
+/* the last button as far in from the screen's edge as the first chip */
+.songButton:last-child {
+    margin-right: 16px;
+}
+
+/* Pressed, a chip or button gives a little under the finger at once, before the section or settings it brings
+   up have had time to show. */
+.chip,
+.songButton {
+    transition: transform 80ms ease-out, filter 80ms ease-out, background-color 80ms ease-out;
+}
+
+.chipButton:active .chip,
+.songButton:active {
+    transform: scale(0.96);
+    filter: brightness(0.8);
+}
+
+.chipButton:active .chip:not(.focused) {
+    background-color: var(--color-neutral-775);
+}

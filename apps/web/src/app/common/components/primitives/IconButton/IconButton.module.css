@@ -1,0 +1,27 @@
+.iconButton {
+    display: flex;
+    padding: 10px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 100px;
+}
+
+.iconButton svg {
+    stroke: var(--color-neutral-000);
+}
+
+.iconButton.danger {
+    background: var(--linear-red-500);
+    border-top: 1px solid var(--color-neutral-000); /* TODO: change color to match design */
+}
+
+.iconButton.primary {
+    background: var(--linear-primary-500);
+    border-top: 1px solid var(--color-neutral-000); /* TODO: change color to match design */
+}
+
+.iconButton.secondary {
+    background: var(--linear-secondary-500);
+    border-top: 1px solid var(--color-neutral-000); /* TODO: change color to match design */
+}

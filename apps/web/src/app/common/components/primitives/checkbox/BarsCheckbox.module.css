@@ -1,0 +1,46 @@
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.barsCheckbox {
+    padding: 1px;
+    color: unset !important;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    box-shadow: var(--small-box-shadow);
+    transition: all 0.15s ease-in-out;
+}
+
+.barsCheckbox > input:focus-visible {
+    outline: 1px solid var(--color-primary-375);
+    outline-offset: 1px;
+}
+
+.barsCheckbox > svg {
+    animation: fadeIn 0.15s ease-in-out forwards;
+}
+
+.barsCheckbox input:focus {
+    outline: var(--color-primary-375);
+    outline-style: solid;
+    outline-width: 1px;
+    outline-offset: 1px;
+    border-radius: 6px;
+}
+
+.errorModifier {
+    outline: var(--color-red-500);
+    outline-style: solid;
+    outline-width: 1px;
+    outline-offset: 1px;
+    border-radius: 6px;
+}

@@ -1,0 +1,192 @@
+.progressionCreatorContainer {
+    height: 100%;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+}
+
+.progressionCreatorHeader {
+    display: flex;
+    padding: 24px 20px;
+    align-items: center;
+    gap: 24px;
+    align-self: stretch;
+    color: var(--color-neutral-000);
+    font-size: 18px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--color-neutral-775);
+
+}
+
+.progressionCreatorBody {
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+    overflow: hidden;
+}
+
+.progressionCreatorLeftPane {
+    border-right: 1px solid var(--color-neutral-775);
+    width: 280px;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+}
+
+.progressionViewerFormWrapper {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    flex: 1;
+}
+
+.progressionCreatorRightPane {
+    flex: 4;
+    height: 100%;
+    display: flex;
+    overflow: hidden;
+    flex-direction: column;
+}
+
+.progressionCreatorFooter {
+    border-top: 1px solid var(--color-neutral-775);
+    display: flex;
+    padding: 24px;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    align-self: stretch;
+}
+
+.progressionFormSection {
+    flex-grow: 1;
+    flex-shrink: 0;
+    flex-basis: auto;
+}
+
+.editorSection {
+    border-bottom: 0;
+}
+
+.controllerSection {
+    border-bottom: 0;
+    padding-bottom: 20px;
+}
+
+.controllerSectionBody {
+    align-items: flex-start;
+    height: 100%;
+}
+
+.progressionFormGenerateSection {
+    display: flex;
+    padding: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    flex-shrink: 1;
+    flex-grow: 0;
+    flex-basis: auto;
+    align-self: stretch;
+    border-top: 1px solid var(--color-neutral-775);
+}
+
+.progressionViewerTopSection {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    border-bottom: 1px solid var(--color-neutral-775);
+}
+
+.progressionViewerEditorSection {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    align-self: stretch;
+    flex: 1;
+}
+
+.chordProgressionEditorContainer {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    padding-bottom: 20px;
+    gap: 20px;
+    min-height: 100%;
+}
+
+.progressionViewerBottomSection {
+    border-top: 1px solid var(--color-neutral-775);
+}
+
+.progressionButton {
+    min-width: 120px;
+}
+
+.generateButton {
+    min-width: 100%;
+}
+
+.volumeControlContainer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 212px;
+    height: 40px;
+    padding: 12px 16px;
+    gap: 16px;
+    border-radius: var(--large-border-radius);
+    border-top: 1px solid #474747;
+    border-left: 1px solid #3d3d3d;
+    border-right: 1px solid #3d3d3d;
+    border-bottom: 1px solid #333333;
+    background: rgba(39, 39, 39, 0.70);
+    box-shadow: var(--small-box-shadow);
+}
+
+.volumeMuteButton {
+    width: 14px;
+    height: 14px;
+    stroke: var(--color-neutral-000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.volumeMuteButton svg {
+    width: 14px;
+    height: 100%;
+}
+
+.volumeMuteButton:hover {
+    stroke: var(--color-neutral-100);
+}
+
+.volumeMuteButton:active {
+    stroke: var(--color-neutral-200);
+}
+
+.volumeSlider {
+    padding-bottom: 0px !important;
+    gap: 0px !important;
+}
+
+.volumePercentage {
+    font-family: JetBrains Mono, monospace;
+    font-size: var(--regular-text-size);
+    font-weight: var(--bold-text-weight);
+    min-width: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.instrumentSelect {
+    padding: 9px 16px !important;
+}

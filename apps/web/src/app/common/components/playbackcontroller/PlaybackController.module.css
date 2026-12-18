@@ -1,0 +1,404 @@
+@import "../../styles/typography.module.css";
+
+.playbackControllerContainer {
+    --controller-height: 32px;
+
+    display: flex;
+    position: fixed;
+    top: calc(16px + (var(--controller-height) / 2));
+    left: 50%;
+    height: var(--controller-height);
+    justify-content: center;
+    align-items: center;
+    column-gap: 16px;
+    transition: all 0.2s ease;
+    z-index: 1210;
+    transform: translate(-50%, -50%);
+    -webkit-app-region: no-drag;
+}
+
+.disableInteractivity {
+    pointer-events: none;
+}
+
+.metricsSection {
+    border-radius: 10px;
+    
+    display: flex;
+    flex-direction: row;
+    background: rgba(39, 39, 39, 0.70);
+    border-radius: var(--large-border-radius);
+    flex-direction: row;
+    padding: 10px;
+    gap: 16px;
+    min-width: 125px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    -webkit-app-region: no-drag;
+    height: var(--controller-height);
+    border-top: 1px solid #474747;
+    border-left: 1px solid #3d3d3d;
+    border-right: 1px solid #3d3d3d;
+    border-bottom: 1px solid #333333;
+    box-shadow: var(--small-box-shadow);
+}
+
+.metricsStack {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    column-gap: 20px;
+    align-items: flex-end;
+}
+
+.verticalNumberDisplay {
+    display: flex;
+    flex-direction: row;
+    text-transform: uppercase;
+    align-items: center;
+    gap: 10px;
+}
+
+.timestampDisplayText {
+    color: var(--color-primary-100);
+    font-weight: 500;
+    font-size: 1.4em;
+}
+
+.bpmDisplayText {
+    color: var(--color-primary-325);
+    font-weight: 500;
+    font-size: 0.7em;
+}
+
+.displayText {
+    color: var(--color-primary-325);
+    font-weight: var(--medium-text-weight);
+    font-size: var(--regular-text-size);
+}
+
+.controlsContainer {
+    --controller-height: 32px;
+
+    display: flex;
+    position: fixed;
+    top: calc(16px + (var(--controller-height) / 2));
+    min-width: 100vw;
+    justify-content: center;
+    align-items: center;
+    z-index: 1210;
+}
+
+.controlButton {
+    background-color: unset;
+    border: unset;
+    color: var(--color-neutral-725);
+    cursor: pointer;
+    padding: 7px;
+    min-width: 40px;
+    max-width: 40x;
+}
+
+.controlButton:active {
+    color: var(--color-neutral-900) !important;
+}
+
+.disabledButton {
+    cursor: not-allowed;
+}
+
+.playingButton {
+    color: var(--color-neutral-100);
+    background-color: #1f7a24;
+    border-radius: 12px;
+}
+
+.playingButton:active {
+    background-color: #1b6a33 !important;
+}
+
+/* hover styles only where a pointer hovers; a tap on a touch screen would leave them on */
+@media (hover: hover) {
+    .playingButton:hover {
+        color: var(--color-neutral-275) !important;
+    }
+
+    .controlButton:hover {
+        color: var(--color-neutral-800);
+    }
+}
+
+.controlsButtonIcon {
+    font-size: 1.5em;
+}
+
+.disabledControlButton {
+    cursor: not-allowed;
+    color: var(--color-neutral-550);
+}
+
+@media (hover: hover) {
+    .disabledControlButton:hover {
+        color: var(--color-neutral-550);
+    }
+}
+
+.buttonSizeRestrictor {
+    width: 32px !important;
+    height: 32px !important;
+}
+
+.volumeControlContainer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 212px;
+    height: var(--controller-height);
+    padding: 12px 16px;
+    gap: 16px;
+    border-radius: var(--large-border-radius);
+    border-top: 1px solid #474747;
+    border-left: 1px solid #3d3d3d;
+    border-right: 1px solid #3d3d3d;
+    border-bottom: 1px solid #333333;
+    background: rgba(39, 39, 39, 0.70);
+    box-shadow: var(--small-box-shadow);
+}
+
+.volumeSlider {
+    padding-bottom: 0px;
+    gap: 0px;
+}
+
+.volumePercentage {
+    font-family: JetBrains Mono, monospace;
+    font-size: var(--regular-text-size);
+    font-weight: var(--bold-text-weight);
+    min-width: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.volumeMuteButton {
+    width: 14px;
+    height: 14px;
+    stroke: var(--color-neutral-000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.volumeMuteButton svg {
+    width: 14px;
+    height: 100%;
+}
+
+@media (hover: hover) {
+    .volumeMuteButton:hover {
+        stroke: var(--color-neutral-100);
+    }
+}
+
+.volumeMuteButton:active {
+    stroke: var(--color-neutral-200);
+}
+
+.rightControlSection {
+    --controller-height: 32px;
+
+    display: flex;
+    position: fixed;
+    top: calc(16px + (var(--controller-height) / 2));
+    right: 88px;
+    height: var(--controller-height);
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease;
+    z-index: 1210;
+    transform: translateY(-50%);
+    -webkit-app-region: no-drag;
+}
+
+.playerToggleButton {
+    height: 32px !important;
+    width: 32px !important;
+}
+
+.volumeControlContainerShrunk {
+    width: 100px;
+}
+
+.generateButtonContainer {
+    position: relative;
+    width: fit-content;
+    height: fit-content;
+}
+
+.tutorialContainer {
+    position: absolute;
+    top: -11px;
+    left: 22px;
+    z-index: 10;
+}
+/* Along the bottom of the screen, under the thumb, with every control a fingertip wide. */
+.playbackControllerContainer.docked {
+    --controller-height: 44px;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    transform: none;
+    height: auto;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    /* play and loop at one end, Generate at the other, and where the song is in the middle of the screen, however
+       wide the two ends are */
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    column-gap: 8px;
+    background-color: var(--color-neutral-850);
+    border-top: 1px solid var(--color-neutral-775);
+    /* taps in quick succession on the transport never zoom the page */
+    touch-action: manipulation;
+    /* It fades in with the grid; turned with the phone, it moves to its new edge at once, as the grid does. */
+    transition: opacity 0.2s ease;
+}
+
+.docked .transportButtons {
+    justify-self: start;
+}
+
+.docked .generateButtonContainer {
+    justify-self: end;
+}
+
+.docked .buttonSizeRestrictor {
+    width: 44px !important;
+    height: 44px !important;
+    transition: transform 80ms ease-out, filter 80ms ease-out;
+}
+
+/* Pressed, a button gives a little under the finger at once, as the rail's and the header's do, before what it
+   does has had time to show. */
+.docked .buttonSizeRestrictor:active:not(:disabled) {
+    transform: scale(0.96);
+    filter: brightness(0.8);
+}
+
+.docked .metricsSection {
+    min-width: 0;
+    padding: 8px 10px;
+    gap: 10px;
+}
+
+/* A phone on its side: the transport stands down the right edge, leaving the short screen's height to the rows. */
+@media (orientation: landscape) and (max-height: 500px) {
+    .playbackControllerContainer.docked {
+        top: 64px;
+        bottom: 0;
+        left: auto;
+        right: 0;
+        width: 84px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        row-gap: 12px;
+        padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+        border-top: 0;
+        border-left: 1px solid var(--color-neutral-775);
+    }
+
+    .docked .transportButtons {
+        flex-direction: column;
+    }
+
+    /* Stacked, play and loop are joined top and bottom, as a pair side by side is joined left and right. */
+    .docked .transportButtons > button:first-of-type,
+    .docked .transportButtons > button:first-of-type:disabled {
+        border-radius: var(--large-border-radius) var(--large-border-radius) 0 0;
+    }
+
+    .docked .transportButtons > button:last-of-type,
+    .docked .transportButtons > button:last-of-type:disabled {
+        border-radius: 0 0 var(--large-border-radius) var(--large-border-radius);
+        border-top: 0;
+        border-left: 1px solid var(--color-neutral-675);
+    }
+
+    .docked .transportButtons > button:last-of-type:disabled {
+        border-left-color: #282828;
+    }
+
+    .docked .metricsSection {
+        flex-direction: column;
+        height: auto;
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .docked .verticalNumberDisplay {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+/* Asked for less motion, the docked transport is there at once rather than fading in. */
+@media (prefers-reduced-motion: reduce) {
+    .playbackControllerContainer.docked {
+        transition: none;
+    }
+}
+
+/* New take: its name under its icon, in a button as tall as the others and only as wide as the name needs, as wide
+   as the counter on the rail on its side. Small, the name is semi-bold, white on the pink as any primary button's
+   is. */
+.docked .buttonSizeRestrictor.newTakeButton {
+    width: auto !important;
+    padding: 0 6px;
+}
+
+.newTakeButton > span {
+    gap: 3px;
+}
+
+.newTakeButton > span > span:last-child {
+    font-size: var(--xsmall-text-size);
+    font-weight: var(--semi-bold-text-weight);
+    white-space: nowrap;
+}
+
+/* What a new take did, with its Undo: above the docked transport, in the middle of the screen, over the sheet if it
+   is up and under menus, and solid enough that the sheet's words do not read through it. */
+.newTakeMessage {
+    --snackbar-background: rgba(33, 33, 33, 0.96);
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: calc(65px + 16px + env(safe-area-inset-bottom));
+    width: fit-content;
+    margin: 0 auto;
+    z-index: 1200;
+}
+
+/* With the sheet up it stands on the sheet instead, above the row of actions at its foot, 61 px with its rule
+   (InspectorSheet.module.css's selectionActions), so their Delete is neither covered nor read through it, and a
+   tap meant for the one never lands on the other. The sheet stands on the transport, 65 px up. */
+.newTakeMessage.overSheet {
+    bottom: calc(65px + 61px + 12px);
+}
+
+/* On its side, along the foot of the screen, in the middle of what the rail leaves; with the panel up, in the
+   middle of the panel, above the actions at its foot, rather than across the panel's edge and the grid's. */
+@media (orientation: landscape) and (max-height: 500px) {
+    .newTakeMessage {
+        left: calc(16px + env(safe-area-inset-left));
+        right: calc(84px + 16px);
+        bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+
+    .newTakeMessage.overSheet {
+        left: calc(100% - 84px - var(--inspector-panel-width) + 16px);
+        bottom: calc(61px + 12px);
+    }
+}

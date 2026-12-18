@@ -1,0 +1,147 @@
+body.dragging, body.dragging body, body.dragging div, body.dragging span, .dragging {
+    cursor: grabbing !important;
+}
+
+.blockElementContainer {
+    height: 40px;
+    position: relative;
+    padding: 1px;
+    grid-area: row;
+}
+
+.intentContainer {
+    display: flex;
+    min-height: 100%;
+    flex-direction: row;
+    align-items: center;
+    border-radius: 4px;
+    overflow: hidden;
+    padding: 2px 1px;
+    justify-content: center;
+    background-color: var(--color-primary-450);
+    transition: all 0.1s ease-in-out;
+}
+
+.intentContainer.selected {
+    background-color: var(--color-primary-325);
+    opacity: 1;
+}
+
+.handleElementContainer {
+    min-height: 100%;
+    flex: 1;
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2px;
+    cursor: ew-resize;
+    flex-grow: 0;
+    flex-shrink: 1;
+}
+
+.handleElement {
+    width: 2px;
+    height: 18px;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.75);
+}
+
+.intentContentsContainer {
+    display: flex;
+    align-self: stretch;
+    flex: 2;
+    flex-grow: 1;
+    flex-shrink: 0;
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-radius: 4px;
+    background-color: var(--color-primary-625);
+    cursor: pointer;
+}
+
+.intentContainer.selected .intentContentsContainer {
+    background-color: var(--color-primary-500);
+}
+
+.intentTypeDisplayContainer {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    z-index: 1;
+    text-overflow: ellipsis;
+    text-align: center;
+    font-size: var(--small-text-size);
+    font-weight: var(--medium-text-weight);
+    padding: 4px 6px;
+}
+
+.intentContainer.selected .handleElement {
+    background: rgba(255, 255, 255, 1);
+}
+
+.blockElementContainer.empty .intentContainer {
+    background-color: var(--color-neutral-775);
+}
+
+.blockElementContainer.empty .intentContentsContainer {
+    background-color: var(--color-neutral-625);
+}
+
+.blockElementContainer.empty .intentTypeDisplayContainer {
+    color: var(--color-neutral-325);
+}
+
+.blockElementContainer.empty .intentContainer.selected {
+    background-color: var(--color-neutral-725);
+}
+
+.blockElementContainer.empty .intentContainer.selected .intentContentsContainer {
+    background-color: var(--color-neutral-625);
+}
+
+.blockElementContainer.empty .intentContainer.selected .intentTypeDisplayContainer {
+    color: var(--color-neutral-000);
+}
+
+
+.blockElementContainer.empty .intentContainer .handleElement {
+    background: var(--color-neutral-625);
+}
+
+.blockElementContainer.empty .intentContainer.selected .handleElement {
+    background: var(--color-neutral-325);
+}
+
+.placeholderGridBlockBackground {
+    position: absolute;
+    width: 100%;
+    min-width: 200px;
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(125deg, rgba(28, 28, 28, 0.40) 0%, rgba(39, 39, 39, 0.40) 0%, rgba(39, 39, 39, 0.40) 4.83%, rgba(28, 28, 28, 0.40) 4.83%, rgba(28, 28, 28, 0.40) 9.67%, rgba(39, 39, 39, 0.40) 9.67%, rgba(39, 39, 39, 0.40) 14.5%, rgba(28, 28, 28, 0.40) 14.5%, rgba(28, 28, 28, 0.40) 19.34%, rgba(39, 39, 39, 0.40) 19.34%, rgba(39, 39, 39, 0.40) 24.17%, rgba(28, 28, 28, 0.40) 24.17%, rgba(28, 28, 28, 0.40) 29.01%, rgba(39, 39, 39, 0.40) 29.01%, rgba(39, 39, 39, 0.40) 33.84%, rgba(28, 28, 28, 0.40) 33.84%, rgba(28, 28, 28, 0.40) 38.68%, rgba(39, 39, 39, 0.40) 38.68%, rgba(39, 39, 39, 0.40) 43.51%, rgba(28, 28, 28, 0.40) 43.51%, rgba(28, 28, 28, 0.40) 48.35%, rgba(39, 39, 39, 0.40) 48.35%, rgba(39, 39, 39, 0.40) 53.18%, rgba(28, 28, 28, 0.40) 53.18%, rgba(28, 28, 28, 0.40) 58.02%, rgba(39, 39, 39, 0.40) 58.02%, rgba(39, 39, 39, 0.40) 62.85%, rgba(28, 28, 28, 0.40) 62.85%, rgba(28, 28, 28, 0.40) 67.69%, rgba(39, 39, 39, 0.40) 67.69%, rgba(39, 39, 39, 0.40) 72.52%, rgba(28, 28, 28, 0.40) 72.52%, rgba(28, 28, 28, 0.40) 77.36%, rgba(39, 39, 39, 0.40) 77.36%, rgba(39, 39, 39, 0.40) 82.19%, rgba(28, 28, 28, 0.40) 82.19%, rgba(28, 28, 28, 0.40) 87.03%, rgba(39, 39, 39, 0.40) 87.03%, rgba(39, 39, 39, 0.40) 91.86%, rgba(28, 28, 28, 0.40) 91.86%, rgba(28, 28, 28, 0.40) 96.7%, rgba(39, 39, 39, 0.40) 96.7%);
+}
+
+.selectedOverlay {
+    position: absolute;
+    z-index: 2;
+    transform: translateY(90%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    transition: all 0.2s ease-in-out;
+}
+
+.hiddenOverlay {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.buttonSizeRestrictor {
+    width: 32px !important;
+    height: 32px !important;
+}

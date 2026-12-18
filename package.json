@@ -1,0 +1,23 @@
+{
+    "name": "barscadence",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Bars Cadence: intent-based music composition web app",
+    "workspaces": [
+        "packages/data-models",
+        "packages/music-framework",
+        "apps/web"
+    ],
+    "engines": {
+        "node": ">=22"
+    },
+    "scripts": {
+        "build": "npm run build:packages && npm run build -w apps/web",
+        "build:packages": "npm run build -w packages/data-models && npm run build -w packages/music-framework",
+        "typecheck": "npm run typecheck -w apps/web",
+        "test": "npm test -w packages/data-models -w packages/music-framework -w apps/web",
+        "dev:web": "npm start -w apps/web",
+        "clean": "rm -rf node_modules apps/*/node_modules packages/*/node_modules apps/*/dist packages/*/dist",
+        "build:web": "npm run build:packages && npm run build -w apps/web"
+    }
+}

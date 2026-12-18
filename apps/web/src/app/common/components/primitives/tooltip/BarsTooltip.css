@@ -1,0 +1,29 @@
+.MuiTooltip-popper> div:first-child {
+    background-color: var(--color-neutral-100);
+    border-radius: var(--medium-border-radius);
+    color: var(--color-neutral-900);
+    font-family: Roobert;
+    font-size: var(--small-text-size);
+    font-weight: var(--medium-text-weight);
+    line-height: normal;
+    padding: 6px 10px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.MuiTooltip-arrow {
+    color: var(--color-neutral-100);
+}
+
+[data-popper-placement*="top"] .MuiTooltip-arrow {
+    bottom: 1px !important;
+}
+
+[data-popper-placement*="bottom"] .MuiTooltip-arrow {
+    top: 1px !important;
+}
+
+.MuiTooltip-arrow::before {
+    border-radius: 2px;
+}

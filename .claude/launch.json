@@ -1,0 +1,61 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev:web"
+      ],
+      "port": 9000,
+      "url": "https://localhost:9000"
+    },
+    {
+      "name": "web-http",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "start:http",
+        "-w",
+        "apps/web",
+        "--",
+        "--port",
+        "9001"
+      ],
+      "port": 9001
+    },
+    {
+      "name": "web-preview",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "preview:http",
+        "-w",
+        "apps/web",
+        "--",
+        "--port",
+        "9002",
+        "--mode",
+        "development",
+        "--outDir",
+        "dist-dev"
+      ],
+      "port": 9002
+    },
+    {
+      "name": "web-http-check",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "start:http",
+        "-w",
+        "apps/web",
+        "--",
+        "--port",
+        "9003"
+      ],
+      "port": 9003
+    }
+  ]
+}

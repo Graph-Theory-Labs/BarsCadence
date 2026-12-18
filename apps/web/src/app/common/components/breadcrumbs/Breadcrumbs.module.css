@@ -1,0 +1,152 @@
+.breadcrumbs {
+}
+
+.breadcrumbs :global(.ant-btn) {
+    border-radius: 6px;
+}
+
+/* On a phone, a fingertip-sized tile like the header's other buttons, the editor's Undo among them, and pressed as
+   they are. */
+:global(html[data-phone]) .breadcrumbs button.backButton {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: var(--color-neutral-775);
+    box-shadow: none;
+    transition: transform 80ms ease-out, filter 80ms ease-out;
+}
+
+:global(html[data-phone]) .breadcrumbs button.backButton svg {
+    width: 16px;
+    height: 16px;
+}
+
+:global(html[data-phone]) .breadcrumbs button.backButton:active {
+    background: var(--color-neutral-775);
+    transform: scale(0.96);
+    filter: brightness(0.8);
+}
+
+.breadcrumbsElement {
+    padding: 0 10px 0 10px;
+    border-right: 1px solid var(--color-neutral-375);
+    background-color: var(--color-neutral-550);
+    color: var(--color-neutral-000);
+    height: 100%;
+    line-height: 48px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: center;
+    overflow: hidden;
+    max-width: 300px;
+}
+
+a:link.breadcrumbsElement {
+    text-decoration: none;
+}
+
+a:visited.breadcrumbsElement {
+    text-decoration: none;
+}
+
+a:hover.breadcrumbsElement {
+    text-decoration: none;
+}
+
+a:active.breadcrumbsElement {
+    text-decoration: none;
+}
+
+.breadcrumbsElement:hover {
+    background-color: var(--color-neutral-450);
+    color: var(--color-neutral-900);
+}
+
+.buttonChevron {
+    padding-left: 5px;
+}
+
+.modal {
+    position: absolute;
+    top: 25%;
+    transform: translate3d(0, 0, 0);;
+    width: 400px;
+    background: var(--color-neutral-850);
+    box-shadow: var(--medium-box-shadow);
+    border-radius: 20px;
+    padding: 24px 0px;
+    justify-content: center;
+    align-items: center;
+    border-top: 1px solid #3f3f3f;
+    border-left: 1px solid #383637;
+    border-right: 1px solid #383637;
+    border-bottom: 1px solid #323031;
+    color: var(--color-neutral-000);
+    display: flex;
+    flex-direction: column;
+}
+
+.modalContents {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    gap: 24px;
+    flex: 1 0 0;
+}
+
+.modalInfoSection {
+    display: flex;
+    padding: 0px 24px;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    align-self: stretch;
+}
+
+.modalButtonSeperator {
+    height: 1px;
+    width: 100%;
+    background: var(--color-neutral-775);
+}
+
+.modalButtonRow {
+    display: flex;
+    padding: 0px 24px;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    align-self: stretch;
+}
+
+.modalButton {
+    flex: 1;
+}
+
+.modalTextHeader {
+    font-size: var(--xlarge-text-size);
+    font-weight: var(--semi-bold-text-weight);
+}
+
+.modalTextMessage {
+    font-size: var(--regular-text-size);
+    font-weight: var(--regular-text-weight);
+    text-align: center;
+}
+
+.signInLink {
+    color: var(--color-primary-150);
+    cursor: pointer;
+}
+
+.signInLink:hover {
+    color: var(--color-primary-200);
+}
+
+.signInLink:active {
+    color: var(--color-primary-225);
+}

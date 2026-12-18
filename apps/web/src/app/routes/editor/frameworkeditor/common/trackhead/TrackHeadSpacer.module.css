@@ -1,0 +1,17 @@
+.trackHeadSpacerContainer {
+    width: 4px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 0;
+}
+
+.trackHeadSpacerFalseHeader {
+    width: 100%;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 11;
+    border-bottom: 1px solid var(--color-neutral-775);
+    background-color: var(--color-neutral-850);
+}

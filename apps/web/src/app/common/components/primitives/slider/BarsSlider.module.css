@@ -1,0 +1,126 @@
+@import '../../../../common/styles/typography.module.css';
+
+.sliderContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: stretch;
+    justify-content: center;
+    gap: 8px;
+    padding-bottom: 20px;
+    width: 100%;
+}
+
+.sliderLabel {
+    font-size: var(--regular-text-size);
+    font-weight: var(--medium-text-weight);
+    color: var(--color-neutral-000);
+    align-items: center;
+    display: flex;
+    gap: 10px;
+}
+
+.secondaryText {
+    margin-left: 5px;
+    color: var(--color-neutral-450);
+}
+
+.helperText {
+    font-size: var(--xsmall-text-size);
+    font-weight: var(--regular-text-weight);
+    color: var(--color-neutral-450);
+    min-height: 14px;
+}
+
+.errorHelperText {
+    font-size: var(--xsmall-text-size);
+    font-weight: var(--regular-text-weight);
+    color: var(--color-red-500);
+    min-height: 14px;
+}
+
+.track {
+    background: var(--linear-primary-500);
+    border: 0;
+}
+
+:global(.Mui-disabled) .track {
+    background: var(--linear-primary-200);
+}
+
+.rail {
+    background-color: var(--color-neutral-625);
+}
+
+:global(.Mui-disabled) .rail {
+    background-color: var(--color-neutral-450);
+}
+
+.thumb {
+    background-color: var(--color-primary-325);
+    width: 14px;
+    height: 14px;
+    border: 0;
+}
+
+:global(.Mui-disabled) .thumb {
+    background-color: var(--color-primary-100);
+}
+
+.thumb:hover,
+.active,
+.focusVisible {
+    box-shadow: unset !important;
+}
+
+/* In an editor laid out for a finger, only the thumb takes one. A finger that lands anywhere else on the slider,
+   most likely to scroll the form it sits in, scrolls it, rather than setting the value to wherever it landed; to
+   change the value, the thumb is dragged. It is drawn bigger, and the hit area around it is 44 px. */
+:global([data-input='coarse']) .slider:global(.MuiSlider-root) {
+    pointer-events: none;
+    touch-action: pan-y;
+}
+
+:global([data-input='coarse']) .slider .thumb {
+    pointer-events: auto;
+    touch-action: none;
+    width: 22px;
+    height: 22px;
+}
+
+:global([data-input='coarse']) .slider .thumb::after {
+    width: 44px;
+    height: 44px;
+}
+
+.infoCircleContainer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.infoCircleContainer svg {
+    stroke: var(--color-neutral-625);
+    height: 14px;
+    width: 14px;
+}
+
+.infoCircleContainer:hover svg {
+    stroke: var(--color-neutral-450);
+}
+
+.infoCirclePopper {
+    max-width: 200px;
+}
+
+.valueLabel {
+    font-size: var(--small-text-size);
+    font-weight: var(--medium-text-weight);
+    color: var(--color-neutral-900);
+    background-color: var(--color-neutral-100);
+    padding: 6px 10px;
+    border-radius: var(--small-border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

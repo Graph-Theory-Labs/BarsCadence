@@ -1,0 +1,158 @@
+@import '../../common/styles/typography.module.css';
+
+.portalGatewayContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    width: 100%;
+}
+
+.portalSectionContainer {
+    flex: 9;
+    display: flex;
+    z-index: 1;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+}
+
+.portalSection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.routeWrapper {
+    height: fit-content;
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 1;
+    margin-top: -10vh;
+}
+
+/* On a phone the card is not lifted towards the header, where a tall one went under it. It sits below the header,
+   centred while it fits, and the portal scrolls when it does not, as it must in landscape: the page itself does
+   not scroll, so without this the bottom of a card was out of reach. */
+/* no taller than the room under the header, however tall the card */
+:global(html[data-phone]) .portalGatewayContainer {
+    min-height: 0;
+}
+
+:global(html[data-phone]) .portalSectionContainer {
+    align-self: stretch;
+    min-height: 0;
+    overflow-y: auto;
+    justify-content: flex-start;
+    padding: 16px 0;
+}
+
+/* auto margins centre it and, unlike centring the column, give way once it is taller than the screen, so its top
+   cannot be scrolled out of reach above */
+:global(html[data-phone]) .portalSection {
+    margin: auto 0;
+}
+
+:global(html[data-phone]) .routeWrapper {
+    margin-top: 0;
+}
+
+.portalGatewayFooter {
+    flex: 1;
+    flex-grow: 0;
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.portalGatewayFooterText {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    color: var(--color-neutral-550);
+    stroke: var(--color-neutral-550);
+    text-decoration: none;
+    border-radius: var(--small-border-radius);
+}
+
+.portalGatewayFooterText:hover {
+    color: var(--color-neutral-100);
+    stroke: var(--color-neutral-100);
+}
+
+.portalGatewayFooterText:focus-visible {
+    outline: var(--color-neutral-000);
+    outline-offset: 2px;
+    outline-style: solid;
+    outline-width: 1px;
+    color: var(--color-neutral-100);
+    stroke: var(--color-neutral-100);
+}
+
+.ellipses {
+    width: 382px;
+    height: 380px;
+    position: absolute;
+    flex-shrink: 0;
+    bottom: 25vh;
+    border-radius: 382px;
+    opacity: 0.4;
+    z-index: 0;
+    background: var(--color-primary-325);
+    filter: blur(125px);
+    background-size: cover;
+    transform: translate3d(0, 0, 0);
+}
+
+.babyEllipses {
+    width: 230px;
+    height: 50px;
+    position: absolute;
+    flex-shrink: 0;
+    border-radius: 230px;
+    opacity: 0.7;
+    z-index: 0;
+    top: 38vh;
+    background: var(--primary-325, #F677B3);
+    filter: blur(125px);
+}
+
+.loadingText {
+    font-size: var(--large-text-size);
+    font-weight: var(--regular-text-weight);
+}
+
+.loadingContainer {
+    display: flex;
+    width: 320px;
+    padding: 20px;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    border-radius: 20px;
+    background: rgba(33, 33, 33, 0.80);
+    box-shadow: var(--medium-box-shadow);
+    backdrop-filter: blur(5px);
+    border-top: 1px solid #3f3f3f;
+    border-left: 1px solid #383637;
+    border-right: 1px solid #383637;
+    border-bottom: 1px solid #323031;
+}
+
+.loadingBar {
+    width: 280px;
+    background-color: var(--color-neutral-775);
+    border-radius: 10px;
+}
+
+.loadingBar span {
+    background: var(--linear-primary-500);
+}

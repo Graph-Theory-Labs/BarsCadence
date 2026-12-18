@@ -1,0 +1,348 @@
+@import '../../../common/styles/typography.module.css';
+
+.compositionListContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    flex: 1 0 0;
+    width: 500px;
+    max-width: calc(100vw - 32px);
+    padding: 20px;
+    position: relative;
+    border-radius: 20px;
+    background: rgba(33, 33, 33, 0.80);
+    box-shadow: var(--medium-box-shadow);
+    backdrop-filter: blur(5px);
+    border-top: 1px solid #3f3f3f;
+    border-left: 1px solid #383637;
+    border-right: 1px solid #383637;
+    border-bottom: 1px solid #323031;
+    min-height: 60vh;
+    max-height: 60vh;
+}
+
+/* On a phone the list fills the screen under the header (64px and its border) and the portal's margins, and keeps
+   room for a few songs where the screen is shorter than that, the portal scrolling to show the rest of the card,
+   rather than showing a single song between the search and the buttons. */
+:global(html[data-phone]) .compositionListContainer {
+    flex: none;
+    box-sizing: border-box;
+    min-height: 0;
+    max-height: none;
+    height: max(320px, calc(100vh - 65px - 32px));
+    height: max(320px, calc(100dvh - 65px - 32px));
+}
+
+.searchInputSection {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    align-self: stretch;
+    position: relative;
+}
+
+.searchInputField {
+    border-radius: var(--large-border-radius);
+    background-color: rgba(39, 39, 39, 0.70);
+    box-shadow: var(--small-box-shadow);
+    border-top: 1px solid #3f3f3f;
+    border-left: 1px solid #383637;
+    border-right: 1px solid #383637;
+    border-bottom: 1px solid #323031;
+}
+
+.searchInputField input {
+    padding-top: unset;
+    padding-right: unset;
+    padding-bottom: unset;
+    padding-left: unset;
+    padding: 12px 16px;
+    color: var(--color-neutral-000);
+    border-radius: var(--large-border-radius);
+}
+
+.searchInputField input:focus {
+    outline: 1px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.searchInputField input[type="text"]::placeholder {
+    color: var(--color-neutral-450);
+}
+
+.compositionListSection {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: stretch;
+    position: relative;
+    flex: 1;
+}
+
+.compositionList {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    align-self: stretch;
+    position: relative;
+    margin-bottom: 21px;
+    margin-top: 10px;
+    padding-right: 1px;
+}
+
+.compositionListItem {
+    display: flex;
+    cursor: pointer;
+    padding: 18px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    align-self: stretch;
+    border-radius: var(--large-border-radius);
+    box-shadow: var(--small-box-shadow);
+    background: rgba(39, 39, 39, 0.70);
+    border-top: 1px solid #3f3f3f;
+    border-left: 1px solid #383637;
+    border-right: 1px solid #383637;
+    border-bottom: 1px solid #323031;
+    transition: all 0.1s ease;
+}
+
+.compositionListItem:focus-within {
+    border-top: 1px solid var(--color-primary);
+    border-left: 1px solid var(--color-primary);
+    border-right: 1px solid var(--color-primary);
+    border-bottom: 1px solid var(--color-primary);
+
+    outline: none;
+}
+
+.compositionListItem:hover {
+    border-top: 1px solid var(--color-primary);
+    border-left: 1px solid var(--color-primary);
+    border-right: 1px solid var(--color-primary);
+    border-bottom: 1px solid var(--color-primary);
+}
+
+.compositionListItem:hover .compositionListItemDelete {
+    opacity: 1;
+}
+
+.compositionListItemHeading {
+    color: var(--color-neutral-000);
+    font-size: var(--regular-text-size);
+    font-weight: var(--medium-text-weight);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+}
+
+.deleteTextHeader {
+    font-size: var(--xlarge-text-size);
+    font-weight: var(--semi-bold-text-weight);
+}
+
+.deleteTextMessage {
+    font-size: var(--regular-text-size);
+    font-weight: var(--regular-text-weight);
+    text-align: center;
+}
+
+.deleteTextCompositionName {
+    font-size: var(--regular-text-size);
+    font-weight: var(--semi-bold-text-weight);
+}
+
+.compositionListItemDetails {
+    color: var(--color-neutral-375);
+    display: flex;
+    flex-direction: row;
+    align-self: stretch;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.compositionListItemDelete {
+    opacity: 0;
+    stroke: var(--color-neutral-450);
+    transition: all 0.2s ease;
+}
+
+.compositionListItemDelete:hover {
+    stroke: var(--color-red-500);
+    box-shadow: var(--small-box-shadow);
+}
+
+.gradientBg {
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(180deg, rgba(33, 33, 33, 0.00) 0%, #212121 100%);
+    position: absolute;
+    bottom: 0px;
+    left: 0;
+    pointer-events: none;
+
+}
+
+.upsidedownGradientBg {
+    width: 100%;
+    height: 10px;
+    background: linear-gradient(0deg, rgba(33, 33, 33, 0.00) 0%, #212121 100%);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.compositionListContainer :global(.ScrollbarsCustom.trackYVisible .ScrollbarsCustom-Track.ScrollbarsCustom-TrackY) {
+    right: -14px !important;
+}
+
+.deleteCompositionModal {
+    position: absolute;
+    top: 25%;
+    transform: translate3d(0, 0, 0);;
+    width: 400px;
+    background: var(--color-neutral-850);
+    box-shadow: var(--medium-box-shadow);
+    border-radius: 20px;
+    width: 471px;
+    max-width: calc(100vw - 32px);
+    padding: 24px 0px;
+    justify-content: center;
+    align-items: center;
+    border-top: 1px solid #3f3f3f;
+    border-left: 1px solid #383637;
+    border-right: 1px solid #383637;
+    border-bottom: 1px solid #323031;
+    color: var(--color-neutral-000);
+    display: flex;
+    flex-direction: column;
+}
+
+.deleteCompositionModalContents {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    flex: 1 0 0;
+}
+
+.deleteModalButtonRow {
+    display: flex;
+    padding: 0px 24px;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    align-self: stretch;
+}
+
+.deleteModalButtonSeperator {
+    height: 1px;
+    width: 100%;
+    background: var(--color-neutral-775);
+}
+
+.deleteModalInfoSection {
+    display: flex;
+    padding: 0px 24px;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    align-self: stretch;
+}
+
+.deleteModalButton {
+ flex: 1;
+}
+
+.deleteModalButton {
+ flex: 1;
+}
+
+.compositionDescriptionDisplay {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    text-align: start;
+}
+
+.lastEditedDisplay {
+    white-space: nowrap;
+}
+
+/* The Undo toast (BarsSnackbar) at the foot of the list, coming up 5vh as it shows. */
+.undoDeleteTooltip {
+    position: absolute;
+    bottom: 10vh;
+    --snackbar-rise: 5vh;
+}
+
+/* On a phone the list's buttons reach down to the foot of the screen, so the toast comes up above them rather than
+   over them, and is held to the screen while the portal scrolls. */
+:global(html[data-phone]) .undoDeleteTooltip {
+    position: fixed;
+    bottom: 104px;
+    --snackbar-rise: 24px;
+}
+
+.listActions {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+    gap: 10px;
+    align-self: stretch;
+}
+
+/* the radio's button runs under the other two, the width of both */
+.radioButton {
+    grid-column: 1 / -1;
+    width: 100%;
+}
+
+.compositionListItemActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.compositionListItemSave {
+    opacity: 0;
+    stroke: var(--color-neutral-450);
+    transition: all 0.2s ease;
+}
+
+.compositionListItem:hover .compositionListItemSave,
+.compositionListItemSave.visible {
+    opacity: 1;
+}
+
+.compositionListItemSave:hover {
+    stroke: var(--color-neutral-000);
+}
+
+.expiryWarning {
+    color: var(--color-orange-400);
+    align-self: stretch;
+    text-align: left;
+}
+
+/* A touch screen has no hover to reveal a song's actions, and a fingertip needs a bigger target than the icon. */
+@media (hover: none) {
+    .compositionListItemDelete,
+    .compositionListItemSave {
+        opacity: 1;
+        padding: 15px;
+        margin: -15px;
+        box-sizing: content-box;
+    }
+
+    .compositionListItemActions {
+        gap: 30px;
+    }
+}

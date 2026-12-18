@@ -1,0 +1,18 @@
+@import "../../styles/typography.module.css";
+
+.styledNumber {
+    font-weight: var(--semi-bold-text-weight);
+    font-size: var(--regular-text-size);
+    font-family: 'JetBrains Mono', monospace;
+    white-space: nowrap;
+}
+
+.realValue {
+    color: var(--color-neutral-000);
+    text-align: center;
+}
+
+.zeroValue {
+    color: var(--color-neutral-450);
+    text-align: center;
+}

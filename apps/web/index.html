@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" style="background-color: #1c1c1c;height: 100%;width: 100%;">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta http-equiv="Content-Security-Policy" content="
+            default-src 'self' blob:;
+            worker-src 'self' blob:;
+            img-src 'self' data: gap: blob:;
+            font-src 'self' data: gap: 'unsafe-inline';
+            style-src 'self' data: gap: 'unsafe-inline';
+            script-src-elem 'self' blob: data: gap: 'unsafe-inline';
+            script-src 'self' blob: gap: 'unsafe-inline';
+            connect-src 'self' blob: data: gap:;
+            frame-src 'self';
+            object-src 'none';
+        " />
+        <link rel="icon" type="image/x-icon" href="%BASE_URL%favicon.ico">
+        <link rel="preload" href="/src/assets/fonts/roobert/Roobert-Regular.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="/src/assets/fonts/roobert/Roobert-Medium.woff2" as="font" type="font/woff2" crossorigin>
+        <title>Bars Cadence</title>
+        <meta name="robots" content="noindex,nofollow">
+    </head>
+    <body>
+        <div id="root" style="background-color: var(--color-neutral-900);height: inherit;width: inherit;"></div>
+        <script type="module" src="/src/app/index.tsx"></script>
+    </body>
+</html>

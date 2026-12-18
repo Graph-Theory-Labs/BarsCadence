@@ -1,0 +1,635 @@
+{
+    "songFramework": {
+        "songFrameworkShortName": "Jazz",
+        "songDescription": "",
+        "instrumentIds": [
+            "6f3f04b3-f89f-4182-ae8c-7a09d586a599",
+            "3d2bb54f-a536-453b-a78b-0c0eafd67825",
+            "361412d1-7f65-4e89-a7b5-418eddbbb375",
+            "1d3c9cff-d472-41c9-a7ed-6126babd7b30",
+            "145083dc-7816-49a3-a449-118351ec1de9"
+        ],
+        "songBlockIds": [
+            "ab4bd944-297d-45c8-a834-0d990b5289d4",
+            "ef67110a-5a0a-4fdc-a4b5-cba9ec42e0a9",
+            "628d7126-a146-4c1d-a22f-f5feb3cb454d",
+            "ef67110a-5a0a-4fdc-a4b5-cba9ec42e0a9",
+            "bbc16ea3-6010-472f-a587-be7fa621f896",
+            "fb0bf452-0ac0-4e55-a235-6639151a7f78",
+            "ef67110a-5a0a-4fdc-a4b5-cba9ec42e0a9"
+        ],
+        "chordProgressions": [
+            "2c0bd867-693d-4ed6-a79c-4cda681249be",
+            "0451480a-618d-4a15-afcf-0a2f80b5fbb6"
+        ],
+        "songFrameworkMetadata": {
+            "bpm": 132,
+            "timeSignature": "4/4",
+            "tonicNote": "F",
+            "scale": "major",
+            "feel": "swing",
+            "expression": 7,
+            "harmony": "jazz"
+        },
+        "drumKitMaps": {}
+    },
+    "instruments": [
+        {
+            "uiData": {
+                "samplerDeviceOptions": {
+                    "samplerDeviceId": "alto_sax",
+                    "volumePercentage": 60,
+                    "deviceName": "",
+                    "synthDeviceId": ""
+                }
+            },
+            "instrumentType": "INSTRUMENT",
+            "gamutDefinition": {
+                "lowerBound": "D3",
+                "upperBound": "A5"
+            },
+            "instrumentShortName": "Sax",
+            "instrumentId": "6f3f04b3-f89f-4182-ae8c-7a09d586a599"
+        },
+        {
+            "uiData": {
+                "samplerDeviceOptions": {
+                    "samplerDeviceId": "trumpet",
+                    "volumePercentage": 50,
+                    "deviceName": "",
+                    "synthDeviceId": ""
+                }
+            },
+            "instrumentType": "INSTRUMENT",
+            "gamutDefinition": {
+                "lowerBound": "E3",
+                "upperBound": "C6"
+            },
+            "instrumentShortName": "Trumpet",
+            "instrumentId": "3d2bb54f-a536-453b-a78b-0c0eafd67825"
+        },
+        {
+            "uiData": {
+                "samplerDeviceOptions": {
+                    "samplerDeviceId": "acoustic_grand_piano",
+                    "volumePercentage": 50,
+                    "deviceName": "",
+                    "synthDeviceId": ""
+                }
+            },
+            "instrumentType": "INSTRUMENT",
+            "gamutDefinition": {
+                "lowerBound": "C2",
+                "upperBound": "C7"
+            },
+            "instrumentShortName": "Piano",
+            "instrumentId": "361412d1-7f65-4e89-a7b5-418eddbbb375"
+        },
+        {
+            "uiData": {
+                "samplerDeviceOptions": {
+                    "samplerDeviceId": "acoustic_bass",
+                    "volumePercentage": 65,
+                    "deviceName": "",
+                    "synthDeviceId": ""
+                }
+            },
+            "instrumentType": "INSTRUMENT",
+            "gamutDefinition": {
+                "lowerBound": "E1",
+                "upperBound": "G3"
+            },
+            "instrumentShortName": "Bass",
+            "instrumentId": "1d3c9cff-d472-41c9-a7ed-6126babd7b30"
+        },
+        {
+            "uiData": {
+                "samplerDeviceOptions": {
+                    "samplerDeviceId": "drumkit_v6",
+                    "volumePercentage": 55,
+                    "deviceName": "",
+                    "synthDeviceId": ""
+                }
+            },
+            "instrumentType": "DRUM_KIT",
+            "drumKitMapId": "GENERAL_MIDI",
+            "instrumentShortName": "Drums",
+            "instrumentId": "145083dc-7816-49a3-a449-118351ec1de9"
+        }
+    ],
+    "chordProgressions": [
+        {
+            "chordProgressionId": "2c0bd867-693d-4ed6-a79c-4cda681249be",
+            "chordProgressionMetadata": {
+                "tonic": "F",
+                "scale": "major",
+                "shortName": "Head"
+            },
+            "chordSequence": [
+                {
+                    "tonicNote": "D",
+                    "chordType": "m7",
+                    "duration": [
+                        "1"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "G",
+                    "chordType": "m7",
+                    "duration": [
+                        "1"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "C",
+                    "chordType": "7",
+                    "duration": [
+                        "1"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "F",
+                    "chordType": "M7",
+                    "duration": [
+                        "1"
+                    ],
+                    "rootNote": ""
+                }
+            ]
+        },
+        {
+            "chordProgressionId": "0451480a-618d-4a15-afcf-0a2f80b5fbb6",
+            "chordProgressionMetadata": {
+                "tonic": "F",
+                "scale": "major",
+                "shortName": "Bridge"
+            },
+            "chordSequence": [
+                {
+                    "tonicNote": "A",
+                    "chordType": "m7",
+                    "duration": [
+                        "1"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "D",
+                    "chordType": "7",
+                    "duration": [
+                        "1"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "G",
+                    "chordType": "m7",
+                    "duration": [
+                        "1"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "C",
+                    "chordType": "7",
+                    "duration": [
+                        "1"
+                    ],
+                    "rootNote": ""
+                }
+            ]
+        }
+    ],
+    "songBlocks": [
+        {
+            "songBlockId": "ab4bd944-297d-45c8-a834-0d990b5289d4",
+            "songBlockShortName": "Intro",
+            "sectionType": "intro",
+            "progressionIds": [
+                "2c0bd867-693d-4ed6-a79c-4cda681249be"
+            ],
+            "instrumentTracks": {
+                "145083dc-7816-49a3-a449-118351ec1de9": [
+                    {
+                        "intentBlockId": "9b3ed0c9-c0df-450c-a881-0ec44067fb9e",
+                        "type": "DRUM_KIT",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 32,
+                        "algorithmType": "groove",
+                        "algorithmOptions": {
+                            "seed": 963483694,
+                            "genre": "jazz",
+                            "intensity": 2,
+                            "complexity": 3,
+                            "fills": "none",
+                            "humanize": "on",
+                            "drummer": "played",
+                            "pattern": "jazz brushes"
+                        }
+                    }
+                ],
+                "1d3c9cff-d472-41c9-a7ed-6126babd7b30": [
+                    {
+                        "intentBlockId": "656a67c1-eed6-4e5f-aa35-94504fc4ceed",
+                        "type": "RHYTHM",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 32,
+                        "algorithmType": "bass-line",
+                        "algorithmOptions": {
+                            "seed": 890840928,
+                            "style": "walking",
+                            "lockToKick": "off",
+                            "complexity": 5,
+                            "legato": 8,
+                            "dynamics": 4
+                        }
+                    }
+                ],
+                "361412d1-7f65-4e89-a7b5-418eddbbb375": [
+                    {
+                        "intentBlockId": "95515d8a-3306-4e84-a3c9-22fc5903d998",
+                        "type": "RHYTHM",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 32,
+                        "algorithmType": "accompaniment",
+                        "algorithmOptions": {
+                            "seed": 95086467,
+                            "style": "jazz",
+                            "activity": 5,
+                            "legato": 4,
+                            "dynamics": 5,
+                            "register": "mid"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "songBlockId": "ef67110a-5a0a-4fdc-a4b5-cba9ec42e0a9",
+            "songBlockShortName": "Head",
+            "sectionType": "verse",
+            "progressionIds": [
+                "2c0bd867-693d-4ed6-a79c-4cda681249be",
+                "2c0bd867-693d-4ed6-a79c-4cda681249be"
+            ],
+            "instrumentTracks": {
+                "145083dc-7816-49a3-a449-118351ec1de9": [
+                    {
+                        "intentBlockId": "f1230aa6-3c9a-41c9-a68e-44cb5fe1d0d3",
+                        "type": "DRUM_KIT",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 64,
+                        "algorithmType": "groove",
+                        "algorithmOptions": {
+                            "seed": 1281840165,
+                            "genre": "jazz",
+                            "intensity": 4,
+                            "complexity": 5,
+                            "fills": "phrase",
+                            "humanize": "on",
+                            "drummer": "played",
+                            "pattern": "jazz ride"
+                        }
+                    }
+                ],
+                "1d3c9cff-d472-41c9-a7ed-6126babd7b30": [
+                    {
+                        "intentBlockId": "51c6dfd5-6229-4927-ab63-e0ac51f27f27",
+                        "type": "RHYTHM",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 64,
+                        "algorithmType": "bass-line",
+                        "algorithmOptions": {
+                            "seed": 140093539,
+                            "style": "walking",
+                            "lockToKick": "off",
+                            "complexity": 5,
+                            "legato": 8,
+                            "dynamics": 5
+                        }
+                    }
+                ],
+                "361412d1-7f65-4e89-a7b5-418eddbbb375": [
+                    {
+                        "intentBlockId": "8da869b7-6725-4680-ad3a-2af04e39e571",
+                        "type": "RHYTHM",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 64,
+                        "algorithmType": "accompaniment",
+                        "algorithmOptions": {
+                            "seed": 1767782958,
+                            "style": "jazz",
+                            "activity": 6,
+                            "legato": 4,
+                            "dynamics": 5,
+                            "register": "mid"
+                        }
+                    }
+                ],
+                "6f3f04b3-f89f-4182-ae8c-7a09d586a599": [
+                    {
+                        "intentBlockId": "78edd85d-f10a-48b1-a886-b8df9c89e774",
+                        "type": "LEAD",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 64,
+                        "algorithmType": "melody",
+                        "algorithmOptions": {
+                            "seed": 193998040,
+                            "speed": 5,
+                            "syncopation": 6,
+                            "complexity": 6,
+                            "repeatability": 7,
+                            "range": 6,
+                            "legato": 7,
+                            "dynamics": 6,
+                            "bends": "bends",
+                            "ornaments": "slides",
+                            "idiom": "bebop"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "songBlockId": "628d7126-a146-4c1d-a22f-f5feb3cb454d",
+            "songBlockShortName": "Bridge",
+            "sectionType": "bridge",
+            "progressionIds": [
+                "0451480a-618d-4a15-afcf-0a2f80b5fbb6",
+                "0451480a-618d-4a15-afcf-0a2f80b5fbb6"
+            ],
+            "instrumentTracks": {
+                "145083dc-7816-49a3-a449-118351ec1de9": [
+                    {
+                        "intentBlockId": "05451d8a-ced0-4c0f-a280-ac68456bc437",
+                        "type": "DRUM_KIT",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 64,
+                        "algorithmType": "groove",
+                        "algorithmOptions": {
+                            "seed": 1357529620,
+                            "genre": "jazz",
+                            "intensity": 4,
+                            "complexity": 4,
+                            "fills": "phrase",
+                            "humanize": "on",
+                            "drummer": "played",
+                            "pattern": "jazz bossa"
+                        }
+                    }
+                ],
+                "1d3c9cff-d472-41c9-a7ed-6126babd7b30": [
+                    {
+                        "intentBlockId": "6ae75259-80a6-41ec-abe1-d1344b64267f",
+                        "type": "RHYTHM",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 64,
+                        "algorithmType": "bass-line",
+                        "algorithmOptions": {
+                            "seed": 1708703824,
+                            "style": "root-fifth",
+                            "lockToKick": "off",
+                            "complexity": 3,
+                            "legato": 8,
+                            "dynamics": 5
+                        }
+                    }
+                ],
+                "361412d1-7f65-4e89-a7b5-418eddbbb375": [
+                    {
+                        "intentBlockId": "9dec6aa7-410d-49c7-a186-9054acb22df8",
+                        "type": "RHYTHM",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 64,
+                        "algorithmType": "chords",
+                        "algorithmOptions": {
+                            "seed": 1951095032,
+                            "density": 5,
+                            "syncopation": 6,
+                            "legato": 5,
+                            "dynamics": 5,
+                            "register": "mid"
+                        }
+                    }
+                ],
+                "3d2bb54f-a536-453b-a78b-0c0eafd67825": [
+                    {
+                        "intentBlockId": "3637e60c-0cb0-49e1-ae64-8c32efe4e0ce",
+                        "type": "LEAD",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 64,
+                        "algorithmType": "melody",
+                        "algorithmOptions": {
+                            "seed": 438397236,
+                            "speed": 4,
+                            "syncopation": 6,
+                            "complexity": 6,
+                            "repeatability": 8,
+                            "range": 6,
+                            "legato": 8,
+                            "dynamics": 6,
+                            "bends": "bends",
+                            "ornaments": "slides",
+                            "idiom": "bebop"
+                        }
+                    }
+                ],
+                "6f3f04b3-f89f-4182-ae8c-7a09d586a599": [
+                    {
+                        "intentBlockId": "4853ca25-2506-4be4-a82e-22d613013f26",
+                        "type": "LEAD",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 64,
+                        "algorithmType": "counter-melody",
+                        "algorithmOptions": {
+                            "seed": 1002417203,
+                            "speed": 4,
+                            "independence": 8,
+                            "complexity": 5,
+                            "range": 4,
+                            "legato": 8,
+                            "dynamics": 5,
+                            "idiom": "bebop"
+                        }
+                    }
+                ]
+            },
+            "feel": "straight"
+        },
+        {
+            "songBlockId": "bbc16ea3-6010-472f-a587-be7fa621f896",
+            "songBlockShortName": "Sax Solo",
+            "sectionType": "chorus",
+            "progressionIds": [
+                "2c0bd867-693d-4ed6-a79c-4cda681249be",
+                "2c0bd867-693d-4ed6-a79c-4cda681249be"
+            ],
+            "instrumentTracks": {
+                "145083dc-7816-49a3-a449-118351ec1de9": [
+                    {
+                        "intentBlockId": "4c1417b9-7044-47f4-a3b8-8cc7af521466",
+                        "type": "DRUM_KIT",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 64,
+                        "algorithmType": "groove",
+                        "algorithmOptions": {
+                            "seed": 270267146,
+                            "genre": "jazz",
+                            "intensity": 6,
+                            "complexity": 7,
+                            "fills": "phrase",
+                            "humanize": "on",
+                            "drummer": "played",
+                            "pattern": "auto"
+                        }
+                    }
+                ],
+                "1d3c9cff-d472-41c9-a7ed-6126babd7b30": [
+                    {
+                        "intentBlockId": "e97a7d92-c42b-4386-a808-41c5682092e7",
+                        "type": "RHYTHM",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 64,
+                        "algorithmType": "bass-line",
+                        "algorithmOptions": {
+                            "seed": 698705751,
+                            "style": "walking",
+                            "lockToKick": "off",
+                            "complexity": 5,
+                            "legato": 8,
+                            "dynamics": 6
+                        }
+                    }
+                ],
+                "361412d1-7f65-4e89-a7b5-418eddbbb375": [
+                    {
+                        "intentBlockId": "5eab8b0e-4ba1-4506-a47f-e39c37c302f6",
+                        "type": "RHYTHM",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 64,
+                        "algorithmType": "accompaniment",
+                        "algorithmOptions": {
+                            "seed": 343292864,
+                            "style": "jazz",
+                            "activity": 5,
+                            "legato": 4,
+                            "dynamics": 5,
+                            "register": "mid"
+                        }
+                    }
+                ],
+                "6f3f04b3-f89f-4182-ae8c-7a09d586a599": [
+                    {
+                        "intentBlockId": "a336e049-47e2-42f5-a285-5e8529f3bbae",
+                        "type": "LEAD",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 64,
+                        "algorithmType": "melody",
+                        "algorithmOptions": {
+                            "seed": 572115358,
+                            "speed": 7,
+                            "syncopation": 7,
+                            "complexity": 8,
+                            "repeatability": 3,
+                            "range": 8,
+                            "legato": 6,
+                            "dynamics": 7,
+                            "bends": "bends",
+                            "ornaments": "slides",
+                            "idiom": "bebop"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "songBlockId": "fb0bf452-0ac0-4e55-a235-6639151a7f78",
+            "songBlockShortName": "Trumpet Solo",
+            "sectionType": "chorus",
+            "progressionIds": [
+                "2c0bd867-693d-4ed6-a79c-4cda681249be",
+                "2c0bd867-693d-4ed6-a79c-4cda681249be"
+            ],
+            "instrumentTracks": {
+                "145083dc-7816-49a3-a449-118351ec1de9": [
+                    {
+                        "intentBlockId": "f20b1fc3-f6d1-4d7a-a376-fcb0993151db",
+                        "type": "DRUM_KIT",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 64,
+                        "algorithmType": "groove",
+                        "algorithmOptions": {
+                            "seed": 1108919707,
+                            "genre": "jazz",
+                            "intensity": 7,
+                            "complexity": 7,
+                            "fills": "phrase",
+                            "humanize": "on",
+                            "drummer": "played",
+                            "pattern": "jazz driving"
+                        }
+                    }
+                ],
+                "1d3c9cff-d472-41c9-a7ed-6126babd7b30": [
+                    {
+                        "intentBlockId": "5eab3b96-d9d7-49f2-af39-d6063d279689",
+                        "type": "RHYTHM",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 64,
+                        "algorithmType": "bass-line",
+                        "algorithmOptions": {
+                            "seed": 457404346,
+                            "style": "walking",
+                            "lockToKick": "off",
+                            "complexity": 5,
+                            "legato": 8,
+                            "dynamics": 7
+                        }
+                    }
+                ],
+                "361412d1-7f65-4e89-a7b5-418eddbbb375": [
+                    {
+                        "intentBlockId": "bad98cff-15bc-4c46-a5f5-213303ed0658",
+                        "type": "RHYTHM",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 64,
+                        "algorithmType": "accompaniment",
+                        "algorithmOptions": {
+                            "seed": 588731601,
+                            "style": "jazz",
+                            "activity": 6,
+                            "legato": 4,
+                            "dynamics": 5,
+                            "register": "mid"
+                        }
+                    }
+                ],
+                "3d2bb54f-a536-453b-a78b-0c0eafd67825": [
+                    {
+                        "intentBlockId": "242ad51c-6bdd-46b3-aaa1-3cb71297c983",
+                        "type": "LEAD",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 64,
+                        "algorithmType": "melody",
+                        "algorithmOptions": {
+                            "seed": 1264822887,
+                            "speed": 7,
+                            "syncopation": 7,
+                            "complexity": 8,
+                            "repeatability": 3,
+                            "range": 7,
+                            "legato": 6,
+                            "dynamics": 8,
+                            "bends": "bends",
+                            "ornaments": "slides",
+                            "idiom": "bebop"
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}

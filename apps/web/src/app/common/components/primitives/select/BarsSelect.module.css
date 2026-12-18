@@ -1,0 +1,91 @@
+@import "../../../../common/styles/typography.module.css";
+
+.selectFieldBlock {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: stretch;
+    gap: 8px;
+    flex: 1;
+}
+
+.barsSelectInputRoot {
+}
+
+.selectLabel {
+    font-size: var(--regular-text-size);
+    font-weight: var(--medium-text-weight);
+    color: var(--color-neutral-000);
+    align-items: center;
+    display: flex;
+    gap: 10px;
+}
+
+.secondaryText {
+    margin-left: 5px;
+    color: var(--color-neutral-450);
+}
+
+.helperText {
+    font-size: var(--xsmall-text-size);
+    font-weight: var(--regular-text-weight);
+    color: var(--color-neutral-450);
+    min-height: 14px;
+}
+
+.errorHelperText {
+    font-size: var(--xsmall-text-size);
+    font-weight: var(--regular-text-weight);
+    color: var(--color-red-500);
+    min-height: 14px;
+}
+
+.barsSelectInput {
+    border-radius: var(--large-border-radius);
+    background: rgba(39, 39, 39, 0.70);
+    box-shadow: var(--small-box-shadow);
+    border-top: 1px solid #3f3f3f;
+    border-left: 1px solid #383637;
+    border-right: 1px solid #383637;
+    border-bottom: 1px solid #323031;
+    color: var(--color-neutral-000);
+    font-size: var(--regular-text-size);
+    font-weight: var(--regular-text-weight);
+    line-height: normal;
+}
+
+.barsSelectInputSelector {
+    display: flex;
+    padding: 12px 16px;
+    align-items: center;
+    gap: 10px;
+    align-self: stretch;
+}
+
+.barsSelectInputIcon {
+    stroke: var(--color-neutral-200);
+    display: flex;
+    width: 14px;
+    height: 14px;
+    justify-content: center;
+    align-items: center;
+    top: unset;
+    right: 14px;
+    transition: transform 0.2s ease-in-out;
+}
+
+.infoCirclePopper {
+    max-width: 200px;
+}
+
+.infoCircleContainer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.infoCircleContainer svg {
+    stroke: var(--color-neutral-625);
+    height: 14px;
+    width: 14px;
+}

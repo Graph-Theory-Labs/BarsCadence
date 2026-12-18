@@ -1,0 +1,109 @@
+{
+    "instruments": [
+        {
+            "uiData": {
+                "samplerDeviceOptions": {
+                    "samplerDeviceId": "acoustic_grand_piano",
+                    "volumePercentage": 55,
+                    "deviceName": "",
+                    "synthDeviceId": ""
+                }
+            },
+            "instrumentType": "INSTRUMENT",
+            "gamutDefinition": {
+                "upperBound": "E6",
+                "lowerBound": "E2"
+            },
+            "instrumentShortName": "Unnamed Instrument",
+            "instrumentId": "6ca9ee0e-ff23-4310-80dd-3c7e3ece3a20"
+        }
+    ],
+    "chordProgressions": [
+        {
+            "chordProgressionMetadata": {
+                "shortName": "Basic Progression",
+                "scale": "major",
+                "tonic": "C"
+            },
+            "chordProgressionId": "0980d424-550a-4b45-853b-5747254a2151",
+            "chordSequence": [
+                {
+                    "chordType": "M",
+                    "duration": [
+                        "1"
+                    ],
+                    "tonicNote": "C",
+                    "rootNote": ""
+                },
+                {
+                    "chordType": "M",
+                    "duration": [
+                        "1"
+                    ],
+                    "tonicNote": "F",
+                    "rootNote": ""
+                },
+                {
+                    "chordType": "M",
+                    "duration": [
+                        "1"
+                    ],
+                    "tonicNote": "G",
+                    "rootNote": ""
+                },
+                {
+                    "chordType": "M",
+                    "duration": [
+                        "1"
+                    ],
+                    "tonicNote": "F",
+                    "rootNote": ""
+                }
+            ]
+        }
+    ],
+    "songBlocks": [
+        {
+            "songBlockId": "57df0942-ce44-4591-9fdf-4e4ace766dbc",
+            "songBlockShortName": "Sample Section",
+            "sectionType": "other",
+            "progressionIds": [
+                "0980d424-550a-4b45-853b-5747254a2151"
+            ],
+            "instrumentTracks": {
+                "6ca9ee0e-ff23-4310-80dd-3c7e3ece3a20": [
+                    {
+                        "intentBlockId": "2cda8cca-18a4-4829-bc8e-ecc7332cd68b",
+                        "type": "RHYTHM",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 16,
+                        "algorithmType": "chords",
+                        "algorithmOptions": {
+                            "seed": 897368491
+                        }
+                    }
+                ]
+            }
+        }
+    ],
+    "songFramework": {
+        "songFrameworkMetadata": {
+            "tonicNote": "C",
+            "scale": "major",
+            "bpm": 120,
+            "timeSignature": "4/4"
+        },
+        "songFrameworkShortName": "empty",
+        "chordProgressions": [
+            "0980d424-550a-4b45-853b-5747254a2151"
+        ],
+        "songBlockIds": [
+            "57df0942-ce44-4591-9fdf-4e4ace766dbc"
+        ],
+        "instrumentIds": [
+            "6ca9ee0e-ff23-4310-80dd-3c7e3ece3a20"
+        ],
+        "drumKitMaps": {},
+        "songDescription": ""
+    }
+}

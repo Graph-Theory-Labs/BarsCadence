@@ -1,0 +1,20 @@
+.exportTypeText {
+    font-size: var(--xsmall-text-size);
+    font-weight: var(--regular-text-weight);
+    color: var(--color-neutral-450);
+    font-family: JetBrains Mono, monospace;;
+    text-transform: uppercase;
+}
+
+.exportTypeActionText {
+    color: var(--color-neutral-225);
+    cursor: pointer;
+}
+
+.exportTypeActionText:hover {
+    color: var(--color-primary-225);
+}
+
+.exportTypeActionText:active {
+    color: var(--color-primary-275);
+}

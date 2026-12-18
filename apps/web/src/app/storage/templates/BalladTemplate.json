@@ -1,0 +1,580 @@
+{
+    "songFramework": {
+        "songFrameworkShortName": "Ballad",
+        "songDescription": "A ballad in 6/8: rolling piano, a flute tune, strings that swell into the chorus",
+        "instrumentIds": [
+            "29a353a1-b793-4b96-a45a-4dc244f78029",
+            "658acdc2-f9f0-4907-aec7-c5a5955dae16",
+            "d3c1457b-3c58-4290-a3d9-1bc57765b6ad",
+            "cf432398-0f45-49b4-aba3-d369f8eff064",
+            "197d88a5-d0d2-4229-ac1d-854b211e84cc"
+        ],
+        "songBlockIds": [
+            "587cd33f-0060-41f7-a4b5-499616d0f58e",
+            "284bca9e-2826-4477-a289-2f89fa2461de",
+            "6d8b7e29-e8fc-453e-a35b-fe5342ca27f7",
+            "284bca9e-2826-4477-a289-2f89fa2461de",
+            "6d8b7e29-e8fc-453e-a35b-fe5342ca27f7",
+            "dd815415-184e-48e3-a52c-b19f9971d682"
+        ],
+        "chordProgressions": [
+            "1452c12d-a257-47be-a0c0-c58f409a11e9",
+            "a40a4423-acc4-4348-a595-9d0a47547158",
+            "c9368df5-f4f3-4a67-a99e-6f3079146f1f"
+        ],
+        "songFrameworkMetadata": {
+            "bpm": 105,
+            "timeSignature": "6/8",
+            "tonicNote": "D",
+            "scale": "major",
+            "feel": "straight",
+            "expression": 8,
+            "harmony": "passing",
+            "themes": "developed",
+            "arrangement": "energy"
+        },
+        "drumKitMaps": {}
+    },
+    "instruments": [
+        {
+            "uiData": {
+                "samplerDeviceOptions": {
+                    "samplerDeviceId": "flute",
+                    "volumePercentage": 55,
+                    "deviceName": "",
+                    "synthDeviceId": ""
+                }
+            },
+            "instrumentType": "INSTRUMENT",
+            "gamutDefinition": {
+                "lowerBound": "C4",
+                "upperBound": "C7"
+            },
+            "instrumentShortName": "Flute",
+            "instrumentId": "29a353a1-b793-4b96-a45a-4dc244f78029"
+        },
+        {
+            "uiData": {
+                "samplerDeviceOptions": {
+                    "samplerDeviceId": "synth_strings_1",
+                    "volumePercentage": 40,
+                    "deviceName": "",
+                    "synthDeviceId": ""
+                }
+            },
+            "instrumentType": "INSTRUMENT",
+            "gamutDefinition": {
+                "lowerBound": "C3",
+                "upperBound": "C6"
+            },
+            "instrumentShortName": "Strings",
+            "instrumentId": "658acdc2-f9f0-4907-aec7-c5a5955dae16"
+        },
+        {
+            "uiData": {
+                "samplerDeviceOptions": {
+                    "samplerDeviceId": "acoustic_grand_piano",
+                    "volumePercentage": 50,
+                    "deviceName": "",
+                    "synthDeviceId": ""
+                }
+            },
+            "instrumentType": "INSTRUMENT",
+            "gamutDefinition": {
+                "lowerBound": "C2",
+                "upperBound": "C7"
+            },
+            "instrumentShortName": "Piano",
+            "instrumentId": "d3c1457b-3c58-4290-a3d9-1bc57765b6ad"
+        },
+        {
+            "uiData": {
+                "samplerDeviceOptions": {
+                    "samplerDeviceId": "electric_bass_finger",
+                    "volumePercentage": 60,
+                    "deviceName": "",
+                    "synthDeviceId": ""
+                }
+            },
+            "instrumentType": "INSTRUMENT",
+            "gamutDefinition": {
+                "lowerBound": "E1",
+                "upperBound": "G3"
+            },
+            "instrumentShortName": "Bass",
+            "instrumentId": "cf432398-0f45-49b4-aba3-d369f8eff064"
+        },
+        {
+            "uiData": {
+                "samplerDeviceOptions": {
+                    "samplerDeviceId": "drumkit_v6",
+                    "volumePercentage": 50,
+                    "deviceName": "",
+                    "synthDeviceId": ""
+                }
+            },
+            "instrumentType": "DRUM_KIT",
+            "drumKitMapId": "GENERAL_MIDI",
+            "instrumentShortName": "Drums",
+            "instrumentId": "197d88a5-d0d2-4229-ac1d-854b211e84cc"
+        }
+    ],
+    "chordProgressions": [
+        {
+            "chordProgressionId": "1452c12d-a257-47be-a0c0-c58f409a11e9",
+            "chordProgressionMetadata": {
+                "tonic": "D",
+                "scale": "major",
+                "shortName": "Verse"
+            },
+            "chordSequence": [
+                {
+                    "tonicNote": "D",
+                    "chordType": "M",
+                    "duration": [
+                        "2",
+                        "4"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "B",
+                    "chordType": "m",
+                    "duration": [
+                        "2",
+                        "4"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "G",
+                    "chordType": "M",
+                    "duration": [
+                        "2",
+                        "4"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "A",
+                    "chordType": "M",
+                    "duration": [
+                        "2",
+                        "4"
+                    ],
+                    "rootNote": ""
+                }
+            ]
+        },
+        {
+            "chordProgressionId": "a40a4423-acc4-4348-a595-9d0a47547158",
+            "chordProgressionMetadata": {
+                "tonic": "D",
+                "scale": "major",
+                "shortName": "Chorus"
+            },
+            "chordSequence": [
+                {
+                    "tonicNote": "G",
+                    "chordType": "M",
+                    "duration": [
+                        "2",
+                        "4"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "D",
+                    "chordType": "M",
+                    "duration": [
+                        "2",
+                        "4"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "A",
+                    "chordType": "M",
+                    "duration": [
+                        "2",
+                        "4"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "B",
+                    "chordType": "m",
+                    "duration": [
+                        "2",
+                        "4"
+                    ],
+                    "rootNote": ""
+                }
+            ]
+        },
+        {
+            "chordProgressionId": "c9368df5-f4f3-4a67-a99e-6f3079146f1f",
+            "chordProgressionMetadata": {
+                "tonic": "D",
+                "scale": "major",
+                "shortName": "Tag"
+            },
+            "chordSequence": [
+                {
+                    "tonicNote": "G",
+                    "chordType": "M",
+                    "duration": [
+                        "2",
+                        "4"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "A",
+                    "chordType": "M",
+                    "duration": [
+                        "2",
+                        "4"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "D",
+                    "chordType": "M",
+                    "duration": [
+                        "2",
+                        "4"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "D",
+                    "chordType": "M",
+                    "duration": [
+                        "2",
+                        "4"
+                    ],
+                    "rootNote": ""
+                }
+            ]
+        }
+    ],
+    "songBlocks": [
+        {
+            "songBlockId": "587cd33f-0060-41f7-a4b5-499616d0f58e",
+            "songBlockShortName": "Intro",
+            "sectionType": "intro",
+            "progressionIds": [
+                "1452c12d-a257-47be-a0c0-c58f409a11e9"
+            ],
+            "instrumentTracks": {
+                "d3c1457b-3c58-4290-a3d9-1bc57765b6ad": [
+                    {
+                        "intentBlockId": "9ac06ba9-8b01-47b4-a5b3-19d5e1f18b53",
+                        "type": "RHYTHM",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 24,
+                        "algorithmType": "chord-arpeggio",
+                        "algorithmOptions": {
+                            "seed": 1521734233,
+                            "pulse": "eighths",
+                            "direction": "up-down",
+                            "octaves": "2",
+                            "legato": 8,
+                            "dynamics": 3,
+                            "register": "mid"
+                        }
+                    }
+                ],
+                "658acdc2-f9f0-4907-aec7-c5a5955dae16": [
+                    {
+                        "intentBlockId": "d0c44a1e-b854-49f7-aacd-1ab9ea3b51de",
+                        "type": "RHYTHM",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 24,
+                        "algorithmType": "voices",
+                        "algorithmOptions": {
+                            "seed": 316502257,
+                            "voices": "4",
+                            "motion": 3,
+                            "legato": 10,
+                            "dynamics": 2,
+                            "register": "mid"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "songBlockId": "284bca9e-2826-4477-a289-2f89fa2461de",
+            "songBlockShortName": "Verse",
+            "sectionType": "verse",
+            "progressionIds": [
+                "1452c12d-a257-47be-a0c0-c58f409a11e9",
+                "1452c12d-a257-47be-a0c0-c58f409a11e9"
+            ],
+            "instrumentTracks": {
+                "d3c1457b-3c58-4290-a3d9-1bc57765b6ad": [
+                    {
+                        "intentBlockId": "4dc682ef-41e7-474e-a88d-a364f698cf1d",
+                        "type": "RHYTHM",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 48,
+                        "algorithmType": "chord-arpeggio",
+                        "algorithmOptions": {
+                            "seed": 612616799,
+                            "pulse": "eighths",
+                            "direction": "up-down",
+                            "octaves": "2",
+                            "legato": 8,
+                            "dynamics": 4,
+                            "register": "mid"
+                        }
+                    }
+                ],
+                "cf432398-0f45-49b4-aba3-d369f8eff064": [
+                    {
+                        "intentBlockId": "7913ade6-2b53-4f73-ab0b-cd1e390ae69c",
+                        "type": "RHYTHM",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 48,
+                        "algorithmType": "bass-line",
+                        "algorithmOptions": {
+                            "seed": 1103390359,
+                            "style": "roots",
+                            "lockToKick": "off",
+                            "complexity": 3,
+                            "legato": 9,
+                            "dynamics": 5
+                        }
+                    }
+                ],
+                "197d88a5-d0d2-4229-ac1d-854b211e84cc": [
+                    {
+                        "intentBlockId": "c3ad5199-a2dd-467f-a187-3fb4f8445848",
+                        "type": "DRUM_KIT",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 48,
+                        "algorithmType": "groove",
+                        "algorithmOptions": {
+                            "seed": 411447302,
+                            "genre": "pop",
+                            "intensity": 3,
+                            "complexity": 3,
+                            "fills": "phrase",
+                            "humanize": "on",
+                            "drummer": "played",
+                            "fillsFrom": "built",
+                            "pattern": "six eight ballad"
+                        }
+                    }
+                ],
+                "29a353a1-b793-4b96-a45a-4dc244f78029": [
+                    {
+                        "intentBlockId": "ef8bc5e8-b46f-43c0-a832-5153ef09aa79",
+                        "type": "LEAD",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 48,
+                        "algorithmType": "melody",
+                        "algorithmOptions": {
+                            "seed": 612655510,
+                            "speed": 3,
+                            "syncopation": 2,
+                            "complexity": 4,
+                            "repeatability": 7,
+                            "range": 6,
+                            "legato": 9,
+                            "dynamics": 5,
+                            "bends": "vibrato"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "songBlockId": "6d8b7e29-e8fc-453e-a35b-fe5342ca27f7",
+            "songBlockShortName": "Chorus",
+            "sectionType": "chorus",
+            "progressionIds": [
+                "a40a4423-acc4-4348-a595-9d0a47547158",
+                "a40a4423-acc4-4348-a595-9d0a47547158"
+            ],
+            "instrumentTracks": {
+                "d3c1457b-3c58-4290-a3d9-1bc57765b6ad": [
+                    {
+                        "intentBlockId": "97873325-92f2-4f3e-ad6a-9a6816bae3f9",
+                        "type": "RHYTHM",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 48,
+                        "algorithmType": "chord-arpeggio",
+                        "algorithmOptions": {
+                            "seed": 113558144,
+                            "pulse": "eighths",
+                            "direction": "up-down",
+                            "octaves": "2",
+                            "legato": 8,
+                            "dynamics": 5,
+                            "register": "mid"
+                        }
+                    }
+                ],
+                "658acdc2-f9f0-4907-aec7-c5a5955dae16": [
+                    {
+                        "intentBlockId": "206fa740-63a8-4da1-aa44-3812424227c1",
+                        "type": "RHYTHM",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 48,
+                        "algorithmType": "voices",
+                        "algorithmOptions": {
+                            "seed": 1680082744,
+                            "voices": "4",
+                            "motion": 3,
+                            "legato": 10,
+                            "dynamics": 5,
+                            "register": "mid"
+                        }
+                    }
+                ],
+                "cf432398-0f45-49b4-aba3-d369f8eff064": [
+                    {
+                        "intentBlockId": "ffeb2a22-9534-4f5e-a714-89798d5e0cba",
+                        "type": "RHYTHM",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 48,
+                        "algorithmType": "bass-line",
+                        "algorithmOptions": {
+                            "seed": 1081806180,
+                            "style": "roots",
+                            "lockToKick": "off",
+                            "complexity": 3,
+                            "legato": 9,
+                            "dynamics": 6
+                        }
+                    }
+                ],
+                "197d88a5-d0d2-4229-ac1d-854b211e84cc": [
+                    {
+                        "intentBlockId": "817c0027-c67f-4ac7-a262-19c0e35cc64c",
+                        "type": "DRUM_KIT",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 48,
+                        "algorithmType": "groove",
+                        "algorithmOptions": {
+                            "seed": 1194119610,
+                            "genre": "pop",
+                            "intensity": 5,
+                            "complexity": 3,
+                            "fills": "phrase",
+                            "humanize": "on",
+                            "drummer": "played",
+                            "fillsFrom": "built",
+                            "pattern": "six eight rock"
+                        }
+                    }
+                ],
+                "29a353a1-b793-4b96-a45a-4dc244f78029": [
+                    {
+                        "intentBlockId": "02bc6c13-7a1b-43a8-a51c-d1dd96035669",
+                        "type": "LEAD",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 48,
+                        "algorithmType": "melody",
+                        "algorithmOptions": {
+                            "seed": 1306220755,
+                            "speed": 4,
+                            "syncopation": 2,
+                            "complexity": 4,
+                            "repeatability": 7,
+                            "range": 7,
+                            "legato": 9,
+                            "dynamics": 7,
+                            "bends": "vibrato"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "songBlockId": "dd815415-184e-48e3-a52c-b19f9971d682",
+            "songBlockShortName": "Tag",
+            "sectionType": "outro",
+            "progressionIds": [
+                "c9368df5-f4f3-4a67-a99e-6f3079146f1f"
+            ],
+            "instrumentTracks": {
+                "d3c1457b-3c58-4290-a3d9-1bc57765b6ad": [
+                    {
+                        "intentBlockId": "140bd306-1d8f-4c3f-a69e-d3577ac76044",
+                        "type": "RHYTHM",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 24,
+                        "algorithmType": "chord-arpeggio",
+                        "algorithmOptions": {
+                            "seed": 607198112,
+                            "pulse": "eighths",
+                            "direction": "up-down",
+                            "octaves": "2",
+                            "legato": 8,
+                            "dynamics": 3,
+                            "register": "mid"
+                        }
+                    }
+                ],
+                "658acdc2-f9f0-4907-aec7-c5a5955dae16": [
+                    {
+                        "intentBlockId": "af15ecab-80ef-4e7f-adfc-bf695cd4c50d",
+                        "type": "RHYTHM",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 24,
+                        "algorithmType": "voices",
+                        "algorithmOptions": {
+                            "seed": 1693591665,
+                            "voices": "4",
+                            "motion": 3,
+                            "legato": 10,
+                            "dynamics": 3,
+                            "register": "mid"
+                        }
+                    }
+                ],
+                "cf432398-0f45-49b4-aba3-d369f8eff064": [
+                    {
+                        "intentBlockId": "c8e41f1c-104d-4426-a457-c495b3bda90c",
+                        "type": "RHYTHM",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 24,
+                        "algorithmType": "bass-line",
+                        "algorithmOptions": {
+                            "seed": 1355634764,
+                            "style": "roots",
+                            "lockToKick": "off",
+                            "complexity": 3,
+                            "legato": 9,
+                            "dynamics": 4
+                        }
+                    }
+                ],
+                "29a353a1-b793-4b96-a45a-4dc244f78029": [
+                    {
+                        "intentBlockId": "c9efed84-90b7-4415-af38-a09b8c88cfa3",
+                        "type": "LEAD",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 24,
+                        "algorithmType": "melody",
+                        "algorithmOptions": {
+                            "seed": 1993926927,
+                            "speed": 2,
+                            "syncopation": 2,
+                            "complexity": 4,
+                            "repeatability": 7,
+                            "range": 6,
+                            "legato": 9,
+                            "dynamics": 4,
+                            "bends": "vibrato"
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}

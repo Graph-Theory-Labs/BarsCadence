@@ -1,0 +1,27 @@
+.gridRuler {
+    display: grid;
+    grid-column-gap: 0px;
+    grid-template-rows: 10px;
+    min-height: 10px;
+    min-width: 100%;
+    cursor: col-resize;
+}
+
+/* The ruler is only 10 px tall, too thin for a finger. A finger's press also seeks from the chord bar above it,
+   which does nothing for a finger, so the two make one band to tap or scrub; the ruler looks the same. A finger
+   dragged along the band scrubs it, and one dragged up or down scrolls the lanes. */
+:global([data-input='coarse']) .seekable {
+    position: relative;
+    touch-action: pan-y;
+}
+
+:global([data-input='coarse']) .seekable::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 36px;
+    z-index: 2;
+    touch-action: pan-y;
+}

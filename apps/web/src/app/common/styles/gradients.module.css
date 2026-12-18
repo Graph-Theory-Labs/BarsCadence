@@ -1,0 +1,17 @@
+:root {
+    --linear-primary-100: linear-gradient(180deg, rgba(249, 218, 230, 0.80) 0%, rgba(248, 197, 217, 0.00) 100%);
+    --linear-primary-200: linear-gradient(250deg, #f9dae6, #f9d2e1, #f9c9dc, #f9c1d7, #f9b8d2, #f9b8d2, #f9b8d2, #f9b8d2, #f9c1d7, #f9c9dc, #f9d2e1, #f9dae6);
+    --linear-primary-500: linear-gradient(250deg, #f894c0, #f885b9, #f775b2, #f664ab, #f451a4, #f44ea3, #f34aa2, #f347a1, #f455a5, #f561aa, #f56cae, #f677b3);
+    --linear-primary-600: linear-gradient(250deg, #f559a7, #f452a5, #f44ca2, #f344a0, #f23c9e, #f23c9e, #f23c9e, #f23c9e, #f344a0, #f44ca2, #f452a5, #f559a7);
+    --linear-primary-700: linear-gradient(194deg, #F1309B 0%, #C0247B 48.96%, #F1309B 100%);
+
+    --linear-red-100: linear-gradient(180deg, rgba(254, 226, 226, 0.80) 0%, rgba(254, 226, 226, 0.00) 100%);
+    --linear-red-500: linear-gradient(250deg, #f87171, #f76969, #f56160, #f45958, #f2504f, #f2504f, #f2504f, #f2504f, #f45958, #f56160, #f76969, #f87171);
+    --linear-red-600: linear-gradient(250deg, #f87171, #f46563, #ef5856, #ea4a48, #e43c3a, #e43c3a, #e43c3a, #e43c3a, #ea4a48, #ef5856, #f46563, #f87171);
+    --linear-red-700: linear-gradient(194deg, #EF4444 0%, #B91C1C 48.96%, #EF4444 100%);
+
+    --linear-neutral-400: linear-gradient(90deg, rgba(33, 33, 33, 0.70) 0%, rgba(39, 39, 39, 0.70) 100%);
+    --linear-neutral-500: linear-gradient(180deg, #2F2F2F 0%, #212121 100%);
+    --linear-neutral-600: linear-gradient(180deg, #272727 0%, #1C1C1C 100%);
+    --linear-neutral-700: linear-gradient(180deg, #212121 0%, #0F0F0F 100%);
+}

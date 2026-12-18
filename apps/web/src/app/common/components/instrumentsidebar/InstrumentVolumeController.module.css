@@ -1,0 +1,108 @@
+.volumeControllerPaddingWrapper {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.1s ease-in-out;
+}
+
+.volumeControllerContainer {
+    position: relative;
+    width: fit-content;
+    height: fit-content;
+}
+
+.instrumentMuteSymbol {
+    width: 6px;
+    height: 6px;
+    content: '';
+    background-color: var(--color-accent-100);
+    border-radius: 50px;
+    border: 1px solid #B1FFF1;
+    filter: drop-shadow(0px 0px 4px rgba(5, 242, 198, 0.40));
+    transition: all 0.3s ease-in-out;
+}
+
+.instrumentMuted {
+    background-color: var(--color-neutral-675);
+    border: 1px solid var(--color-neutral-675);
+    filter: drop-shadow(0px 0px 4px rgba(115, 115, 115, 0.25));
+}
+
+.volumeControllerMarker {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background-color: var(--color-accent-100);
+    border: 1px solid #B1FFF1;
+    box-shadow: 0px 0px 4px 0px rgba(5, 242, 198, 0.40);
+    border-radius: 50%;
+    transition: all 0.3s ease-in-out;
+    transform: translate(-50%, -50%);
+}
+
+.volumeControllerMarker.unlit {
+    background-color: var(--color-neutral-675);
+    border: 1px solid var(--color-neutral-675);
+    box-shadow: 0px 0px 4px 0px rgba(115, 115, 115, 0.25);
+}
+
+.volumeControlContainer {
+    display: flex;
+    flex-direction: row;
+    position: absolute;
+    z-index: 9999;
+    align-items: center;
+    width: 212px;
+    height: 40px;
+    padding: 12px 16px;
+    gap: 16px;
+    border-radius: var(--large-border-radius);
+    border-top: 1px solid #474747;
+    border-left: 1px solid #3d3d3d;
+    border-right: 1px solid #3d3d3d;
+    border-bottom: 1px solid #333333;
+    background: var(--color-neutral-800);
+    box-shadow: var(--small-box-shadow);
+    left: -106px;
+    top: 10px;
+}
+
+.volumeMuteButton {
+    width: 14px;
+    height: 14px;
+    stroke: var(--color-neutral-000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.volumeMuteButton svg {
+    width: 14px;
+    height: 100%;
+}
+
+.volumeMuteButton:hover {
+    stroke: var(--color-neutral-100);
+}
+
+.volumeMuteButton:active {
+    stroke: var(--color-neutral-200);
+}
+
+.volumeSlider {
+    padding-bottom: 0px !important;
+    gap: 0px !important;
+}
+
+.volumePercentage {
+    font-family: JetBrains Mono, monospace;
+    font-size: var(--regular-text-size);
+    font-weight: var(--bold-text-weight);
+    min-width: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}

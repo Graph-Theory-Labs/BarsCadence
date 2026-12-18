@@ -1,0 +1,324 @@
+{
+    "compositionModel": {
+      "instruments": [
+        {
+          "instrumentType": "INSTRUMENT",
+          "gamutDefinition": {
+            "upperBound": "E6",
+            "lowerBound": "E4"
+          },
+          "instrumentShortName": "1",
+          "instrumentId": "396a54bf-2796-41c5-a8bf-cc888a98d7aa"
+        },
+        {
+          "instrumentType": "INSTRUMENT",
+          "gamutDefinition": {
+            "upperBound": "C#5",
+            "lowerBound": "C3"
+          },
+          "instrumentShortName": "2",
+          "instrumentId": "fb2cb621-05d0-4c8a-a7d0-b0e67adbd853"
+        },
+        {
+          "instrumentType": "INSTRUMENT",
+          "gamutDefinition": {
+            "upperBound": "E6",
+            "lowerBound": "E4"
+          },
+          "instrumentShortName": "3",
+          "instrumentId": "0e506c17-447f-42e5-a6f8-e91b35c9d4c1"
+        }
+      ],
+      "chordProgressions": [
+        {
+          "chordProgressionMetadata": {
+            "shortName": "aefaefae",
+            "scale": "phrygian",
+            "tonic": "E"
+          },
+          "chordProgressionId": "4eb13159-ad47-4962-a6f0-bd90e22d6247",
+          "chordSequence": [
+            {
+              "chordType": "m7add11",
+              "tonicNote": "E",
+              "duration": [
+                "1"
+              ],
+              "rootNote": ""
+            },
+            {
+              "chordType": "4",
+              "tonicNote": "B",
+              "duration": [
+                "1"
+              ],
+              "rootNote": ""
+            },
+            {
+              "chordType": "11",
+              "tonicNote": "G",
+              "duration": [
+                "1"
+              ],
+              "rootNote": ""
+            },
+            {
+              "chordType": "sus4",
+              "tonicNote": "E",
+              "duration": [
+                "1"
+              ],
+              "rootNote": ""
+            }
+          ]
+        },
+        {
+          "chordProgressionId": "6ba70859-1134-4986-a80e-74791e132108",
+          "chordSequence": [
+            {
+              "chordType": "6",
+              "tonicNote": "C",
+              "rootNote": "",
+              "duration": [
+                "1"
+              ]
+            },
+            {
+              "chordType": "6add9",
+              "tonicNote": "F",
+              "rootNote": "",
+              "duration": [
+                "1"
+              ]
+            },
+            {
+              "chordType": "M",
+              "tonicNote": "F",
+              "rootNote": "",
+              "duration": [
+                "1"
+              ]
+            },
+            {
+              "chordType": "M",
+              "tonicNote": "C",
+              "rootNote": "",
+              "duration": [
+                "1"
+              ]
+            }
+          ],
+          "chordProgressionMetadata": {
+            "tonic": "C",
+            "scale": "major",
+            "shortName": "jjfghvhj"
+          }
+        }
+      ],
+      "progressionSkeletons": [],
+      "songBlocks": [
+        {
+          "progressionIds": [
+            "6ba70859-1134-4986-a80e-74791e132108",
+            "6ba70859-1134-4986-a80e-74791e132108"
+          ],
+          "songBlockId": "f6b2b585-f51e-4dd1-a47a-4d0cb9161091",
+          "progressionSkeletonIds": [
+            "6ba70859-1134-4986-a80e-74791e132108",
+            "6ba70859-1134-4986-a80e-74791e132108"
+          ],
+          "songBlockShortName": "A",
+          "instrumentTracks": {
+            "fb2cb621-05d0-4c8a-a7d0-b0e67adbd853": [],
+            "0e506c17-447f-42e5-a6f8-e91b35c9d4c1": [
+              {
+                "intentBlockId": "b1302dc6-3996-43dd-bc88-226253626d2d",
+                "startingEightNoteNumber": 0,
+                "durationInEightNotes": 4,
+                "musicIntent": "RHYTHM",
+                "harmonyIntent": "TRACK_PROGRESSION",
+                "speed": 5,
+                "repeatability": 5,
+                "melodicComplexity": 5
+              },
+              {
+                "intentBlockId": "5a0926a7-6293-4ce4-89a7-0e7f17ce8820",
+                "startingEightNoteNumber": 8,
+                "durationInEightNotes": 4,
+                "musicIntent": "RHYTHM",
+                "harmonyIntent": "TRACK_PROGRESSION",
+                "speed": 5,
+                "repeatability": 5,
+                "melodicComplexity": 5
+              },
+              {
+                "intentBlockId": "d961d6dc-f20b-4d5d-85db-86fbfa873a12",
+                "startingEightNoteNumber": 16,
+                "durationInEightNotes": 4,
+                "musicIntent": "RHYTHM",
+                "harmonyIntent": "TRACK_PROGRESSION",
+                "speed": 5,
+                "repeatability": 5,
+                "melodicComplexity": 5
+              },
+              {
+                "intentBlockId": "4b51cc78-96c6-41de-b76e-da4c360e31b8",
+                "startingEightNoteNumber": 24,
+                "durationInEightNotes": 4,
+                "musicIntent": "RHYTHM",
+                "harmonyIntent": "TRACK_PROGRESSION",
+                "speed": 5,
+                "repeatability": 5,
+                "melodicComplexity": 5
+              },
+              {
+                "intentBlockId": "e5b25141-3d85-4a32-b077-6c06249cac48",
+                "startingEightNoteNumber": 32,
+                "durationInEightNotes": 4,
+                "musicIntent": "RHYTHM",
+                "harmonyIntent": "TRACK_PROGRESSION",
+                "speed": 5,
+                "repeatability": 5,
+                "melodicComplexity": 5
+              },
+              {
+                "intentBlockId": "dacca583-4e8c-476c-b21e-bcf43ecaf4f3",
+                "startingEightNoteNumber": 40,
+                "durationInEightNotes": 4,
+                "musicIntent": "RHYTHM",
+                "harmonyIntent": "TRACK_PROGRESSION",
+                "speed": 5,
+                "repeatability": 5,
+                "melodicComplexity": 5
+              },
+              {
+                "intentBlockId": "f49b6a28-9e9d-47bb-97ec-5143470d8e11",
+                "startingEightNoteNumber": 48,
+                "durationInEightNotes": 4,
+                "musicIntent": "RHYTHM",
+                "harmonyIntent": "TRACK_PROGRESSION",
+                "speed": 5,
+                "repeatability": 5,
+                "melodicComplexity": 5
+              },
+              {
+                "intentBlockId": "f0081df5-053a-4882-aac0-cb6cd7824e8e",
+                "startingEightNoteNumber": 56,
+                "durationInEightNotes": 4,
+                "musicIntent": "RHYTHM",
+                "harmonyIntent": "TRACK_PROGRESSION",
+                "speed": 5,
+                "repeatability": 5,
+                "melodicComplexity": 5
+              }
+            ],
+            "396a54bf-2796-41c5-a8bf-cc888a98d7aa": [
+              {
+                "repeatability": 5,
+                "intentBlockId": "510cf5fc-789d-413f-a6b2-1d5b4c001989",
+                "musicIntent": "LEAD",
+                "melodicComplexity": 10,
+                "durationInEightNotes": 4,
+                "harmonyIntent": "TRACK_PROGRESSION",
+                "speed": 10,
+                "startingEightNoteNumber": 4
+              },
+              {
+                "repeatability": 5,
+                "intentBlockId": "9bc2685a-3a87-43fb-977a-da27845a8fec",
+                "musicIntent": "LEAD",
+                "melodicComplexity": 5,
+                "durationInEightNotes": 4,
+                "harmonyIntent": "TRACK_PROGRESSION",
+                "speed": 10,
+                "startingEightNoteNumber": 12
+              },
+              {
+                "repeatability": 5,
+                "intentBlockId": "26f9a9ab-a7f3-4a57-a831-550af8ef8717",
+                "musicIntent": "LEAD",
+                "melodicComplexity": 5,
+                "durationInEightNotes": 4,
+                "harmonyIntent": "TRACK_PROGRESSION",
+                "speed": 10,
+                "startingEightNoteNumber": 20
+              },
+              {
+                "repeatability": 5,
+                "intentBlockId": "f7fb3d08-ab67-4b01-b6ff-9d06c4a744a0",
+                "musicIntent": "LEAD",
+                "melodicComplexity": 5,
+                "durationInEightNotes": 4,
+                "harmonyIntent": "TRACK_PROGRESSION",
+                "speed": 10,
+                "startingEightNoteNumber": 28
+              },
+              {
+                "repeatability": 5,
+                "intentBlockId": "1714e28a-23dd-4236-923d-7c70b970b98d",
+                "musicIntent": "LEAD",
+                "melodicComplexity": 5,
+                "durationInEightNotes": 4,
+                "harmonyIntent": "TRACK_PROGRESSION",
+                "speed": 10,
+                "startingEightNoteNumber": 36
+              },
+              {
+                "repeatability": 5,
+                "intentBlockId": "dd32ef9d-3eee-41be-9f25-b41242e435d7",
+                "musicIntent": "LEAD",
+                "melodicComplexity": 5,
+                "durationInEightNotes": 4,
+                "harmonyIntent": "TRACK_PROGRESSION",
+                "speed": 10,
+                "startingEightNoteNumber": 44
+              },
+              {
+                "repeatability": 5,
+                "intentBlockId": "7ec93dda-8848-4882-8773-d87b9cdfcf82",
+                "musicIntent": "LEAD",
+                "melodicComplexity": 5,
+                "durationInEightNotes": 4,
+                "harmonyIntent": "TRACK_PROGRESSION",
+                "speed": 10,
+                "startingEightNoteNumber": 52
+              },
+              {
+                "repeatability": 5,
+                "intentBlockId": "4582deb4-10d6-4ce1-93b7-2777712c1f6a",
+                "musicIntent": "LEAD",
+                "melodicComplexity": 5,
+                "durationInEightNotes": 4,
+                "harmonyIntent": "TRACK_PROGRESSION",
+                "speed": 1,
+                "startingEightNoteNumber": 60
+              }
+            ]
+          }
+        }
+      ],
+      "songFramework": {
+        "songFrameworkMetadata": {
+          "bpm": 150,
+          "tonicNote": "C",
+          "scale": "major",
+          "timeSignature": "4/4"
+        },
+        "songFrameworkShortName": "harmony test",
+        "chordProgressions": [
+          "4eb13159-ad47-4962-a6f0-bd90e22d6247",
+          "6ba70859-1134-4986-a80e-74791e132108"
+        ],
+        "songBlockIds": [
+          "f6b2b585-f51e-4dd1-a47a-4d0cb9161091"
+        ],
+        "instrumentIds": [
+          "396a54bf-2796-41c5-a8bf-cc888a98d7aa",
+          "fb2cb621-05d0-4c8a-a7d0-b0e67adbd853",
+          "0e506c17-447f-42e5-a6f8-e91b35c9d4c1"
+        ],
+        "skeletonIds": []
+      }
+    },
+    "instrumentId": "all"
+  }

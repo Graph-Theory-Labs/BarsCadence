@@ -1,0 +1,99 @@
+@import "../../../styles/typography.module.css";
+
+.snackbar {
+    display: inline-flex;
+    padding: 0px 24px;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    border-radius: 10px;
+    /* see-through, unless what shows it has busier things under it */
+    background: var(--snackbar-background, rgba(33, 33, 33, 0.80));
+    box-shadow: var(--medium-box-shadow);
+    backdrop-filter: blur(5px);
+    border-top: 1px solid #3f3f3f;
+    border-left: 1px solid #383637;
+    border-right: 1px solid #383637;
+    border-bottom: 1px solid #323031;
+    /* Hidden, it waits a little below where it shows, and lets taps through to whatever is under it: once it has
+       faded out, not as it starts to, so a tap meant for it while it can still be seen lands on it and goes no
+       further. */
+    opacity: 0;
+    transform: translateY(var(--snackbar-rise, 24px));
+    visibility: hidden;
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.snackbar.open {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s;
+}
+
+/* What a screen reader hears as it shows: in the page, and out of sight. */
+.announcement {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.snackbarText {
+    font-weight: var(--regular-text-weight);
+    font-size: var(--regular-text-size);
+    color: var(--color-neutral-100);
+}
+
+.action {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+/* only for a pointer that hovers; a finger's tap would leave it lit */
+@media (hover: hover) {
+    .action:hover {
+        color: var(--color-neutral-000);
+    }
+}
+
+.divider {
+    width: 1px;
+    height: 37px;
+    background: var(--color-neutral-725);
+}
+
+/* On a phone its button is a fingertip's height, which the snackbar grows to, and wider than its word, dimming at
+   once when pressed. */
+:global(html[data-phone]) .action {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    margin: 0 -16px;
+    transition: opacity 80ms ease-out;
+}
+
+:global(html[data-phone]) .action:active {
+    opacity: 0.6;
+}
+
+/* Asked for less motion, it only fades. */
+@media (prefers-reduced-motion: reduce) {
+    .snackbar {
+        transform: none;
+        transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+    }
+
+    .snackbar.open {
+        transition: opacity 0.3s ease, visibility 0s;
+    }
+}

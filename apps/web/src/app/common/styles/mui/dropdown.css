@@ -1,0 +1,50 @@
+
+.MuiPopover-root>.MuiBackdrop-root {
+    background-color: transparent;
+    backdrop-filter: unset;
+}
+
+.MuiPopover-root>.MuiPaper-root {
+    box-shadow: var(--medium-box-shadow);
+    background-color: var(--color-neutral-800);
+    border: 1px solid var(--color-linear-stroke-300);
+    min-width: 150px;
+    color: var(--color-neutral-000);
+    margin-top: 7px;
+    border-radius: var(--small-border-radius);
+    max-height: 300px;
+}
+
+.MuiPopover-root>.MuiPaper-root .MuiList-root {
+    padding: 3px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.MuiPopover-root>.MuiPaper-root .MuiMenuItem-root {
+    font-size: var(--small-text-size);
+    font-weight: var(--regular-text-weight);
+    font-style: normal;
+    line-height: normal;
+    font-family: 'Roobert';
+    border-radius: var(--small-border-radius);
+    display: flex;
+    flex-direction: row;
+    padding: 8px;
+    gap: 10px;
+    stroke: var(--color-neutral-375);
+    color: var(--color-neutral-100);
+    align-items: center;
+    transition: background-color 0.1s ease-in-out;
+}
+
+.MuiPopover-root>.MuiPaper-root .MuiMenuItem-root.Mui-selected {
+    background-color: rgba(245, 89, 167, 0.1);
+}
+
+.MuiPopover-root>.MuiPaper-root .MuiMenuItem-root:hover {
+    background-color: var(--color-neutral-725);
+    stroke: var(--color-neutral-000);
+    color: var(--color-neutral-000);
+}

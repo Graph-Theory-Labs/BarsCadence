@@ -1,0 +1,682 @@
+{
+    "songFramework": {
+        "songFrameworkShortName": "Flamenco",
+        "songDescription": "Bulería in 12/8, E Phrygian: a guitar falseta, rasgueado, a flute for the cante, cajón and palmas on the compás",
+        "instrumentIds": [
+            "5f1f5f67-00ea-401f-acba-678429521afe",
+            "013ccfac-935d-4899-a3f3-25eb84ac1d9e",
+            "0e46b6bf-6ac1-419b-a689-78336f10ec03",
+            "1fa7ca95-b8c6-4d2e-aa07-33ea1cfe3396",
+            "ade519e7-4756-4ded-a112-8e8310376fbc"
+        ],
+        "songBlockIds": [
+            "c5b467ab-a53e-4cb9-aa87-a55216be7cdb",
+            "0d9f64ad-adc5-4cc8-aa62-d3db89bf2f19",
+            "2fb5976c-a5f1-4b25-ab2a-e263f4e6d7f7",
+            "0d9f64ad-adc5-4cc8-aa62-d3db89bf2f19",
+            "2fb5976c-a5f1-4b25-ab2a-e263f4e6d7f7",
+            "e14ee1a5-e7dc-40c4-a988-9102f4243a5e"
+        ],
+        "chordProgressions": [
+            "ac408905-72e1-45f8-ab73-9ccfc42fabbc",
+            "2c1941cc-7fce-49c8-ac64-5546ef743e20",
+            "cf4381e5-dc99-4b51-a740-9850916e6fba",
+            "19f05bd5-bb0a-4541-a5c5-92d9299eabad"
+        ],
+        "songFrameworkMetadata": {
+            "bpm": 108,
+            "timeSignature": "12/8",
+            "tonicNote": "E",
+            "scale": "phrygian",
+            "feel": "straight",
+            "expression": 7,
+            "themes": "developed",
+            "arrangement": "energy"
+        },
+        "drumKitMaps": {}
+    },
+    "instruments": [
+        {
+            "uiData": {
+                "samplerDeviceOptions": {
+                    "samplerDeviceId": "flute",
+                    "volumePercentage": 55,
+                    "deviceName": "",
+                    "synthDeviceId": ""
+                }
+            },
+            "instrumentType": "INSTRUMENT",
+            "gamutDefinition": {
+                "lowerBound": "D4",
+                "upperBound": "D6"
+            },
+            "instrumentShortName": "Flute",
+            "instrumentId": "5f1f5f67-00ea-401f-acba-678429521afe"
+        },
+        {
+            "uiData": {
+                "samplerDeviceOptions": {
+                    "samplerDeviceId": "acoustic_guitar_nylon",
+                    "volumePercentage": 62,
+                    "deviceName": "",
+                    "synthDeviceId": ""
+                }
+            },
+            "instrumentType": "INSTRUMENT",
+            "gamutDefinition": {
+                "lowerBound": "E3",
+                "upperBound": "B5"
+            },
+            "instrumentShortName": "Guitar",
+            "instrumentId": "013ccfac-935d-4899-a3f3-25eb84ac1d9e"
+        },
+        {
+            "uiData": {
+                "samplerDeviceOptions": {
+                    "samplerDeviceId": "acoustic_guitar_nylon",
+                    "volumePercentage": 52,
+                    "deviceName": "",
+                    "synthDeviceId": ""
+                }
+            },
+            "instrumentType": "INSTRUMENT",
+            "gamutDefinition": {
+                "lowerBound": "E2",
+                "upperBound": "E5"
+            },
+            "instrumentShortName": "Rasgueado",
+            "instrumentId": "0e46b6bf-6ac1-419b-a689-78336f10ec03"
+        },
+        {
+            "uiData": {
+                "samplerDeviceOptions": {
+                    "samplerDeviceId": "electric_bass_finger",
+                    "volumePercentage": 60,
+                    "deviceName": "",
+                    "synthDeviceId": ""
+                }
+            },
+            "instrumentType": "INSTRUMENT",
+            "gamutDefinition": {
+                "lowerBound": "E1",
+                "upperBound": "G3"
+            },
+            "instrumentShortName": "Bass",
+            "instrumentId": "1fa7ca95-b8c6-4d2e-aa07-33ea1cfe3396"
+        },
+        {
+            "uiData": {
+                "samplerDeviceOptions": {
+                    "samplerDeviceId": "drumkit_v6",
+                    "volumePercentage": 60,
+                    "deviceName": "",
+                    "synthDeviceId": ""
+                }
+            },
+            "instrumentType": "DRUM_KIT",
+            "drumKitMapId": "GENERAL_MIDI",
+            "instrumentShortName": "Cajón y palmas",
+            "instrumentId": "ade519e7-4756-4ded-a112-8e8310376fbc"
+        }
+    ],
+    "chordProgressions": [
+        {
+            "chordProgressionId": "ac408905-72e1-45f8-ab73-9ccfc42fabbc",
+            "chordProgressionMetadata": {
+                "tonic": "E",
+                "scale": "phrygian",
+                "shortName": "Cierre"
+            },
+            "chordSequence": [
+                {
+                    "tonicNote": "A",
+                    "chordType": "m",
+                    "duration": [
+                        "1",
+                        "2"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "G",
+                    "chordType": "M",
+                    "duration": [
+                        "1",
+                        "2"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "F",
+                    "chordType": "M",
+                    "duration": [
+                        "1",
+                        "2"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "E",
+                    "chordType": "M",
+                    "duration": [
+                        "1",
+                        "2"
+                    ],
+                    "rootNote": ""
+                }
+            ]
+        },
+        {
+            "chordProgressionId": "2c1941cc-7fce-49c8-ac64-5546ef743e20",
+            "chordProgressionMetadata": {
+                "tonic": "E",
+                "scale": "phrygian",
+                "shortName": "Cante"
+            },
+            "chordSequence": [
+                {
+                    "tonicNote": "E",
+                    "chordType": "M",
+                    "duration": [
+                        "2",
+                        "4"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "F",
+                    "chordType": "M",
+                    "duration": [
+                        "2",
+                        "4"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "E",
+                    "chordType": "M",
+                    "duration": [
+                        "2",
+                        "4"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "F",
+                    "chordType": "M",
+                    "duration": [
+                        "2",
+                        "4"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "G",
+                    "chordType": "M",
+                    "duration": [
+                        "1",
+                        "2"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "F",
+                    "chordType": "M",
+                    "duration": [
+                        "2",
+                        "4"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "E",
+                    "chordType": "M",
+                    "duration": [
+                        "2",
+                        "4"
+                    ],
+                    "rootNote": ""
+                }
+            ]
+        },
+        {
+            "chordProgressionId": "cf4381e5-dc99-4b51-a740-9850916e6fba",
+            "chordProgressionMetadata": {
+                "tonic": "C",
+                "scale": "major",
+                "shortName": "Cambio"
+            },
+            "chordSequence": [
+                {
+                    "tonicNote": "C",
+                    "chordType": "7",
+                    "duration": [
+                        "1",
+                        "2"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "F",
+                    "chordType": "M",
+                    "duration": [
+                        "1",
+                        "2"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "G",
+                    "chordType": "7",
+                    "duration": [
+                        "1",
+                        "2"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "C",
+                    "chordType": "M",
+                    "duration": [
+                        "1",
+                        "2"
+                    ],
+                    "rootNote": ""
+                }
+            ]
+        },
+        {
+            "chordProgressionId": "19f05bd5-bb0a-4541-a5c5-92d9299eabad",
+            "chordProgressionMetadata": {
+                "tonic": "E",
+                "scale": "phrygian",
+                "shortName": "Remate"
+            },
+            "chordSequence": [
+                {
+                    "tonicNote": "A",
+                    "chordType": "m",
+                    "duration": [
+                        "1",
+                        "2"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "G",
+                    "chordType": "M",
+                    "duration": [
+                        "1",
+                        "2"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "F",
+                    "chordType": "M",
+                    "duration": [
+                        "1",
+                        "2"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "E",
+                    "chordType": "M",
+                    "duration": [
+                        "1",
+                        "2"
+                    ],
+                    "rootNote": ""
+                },
+                {
+                    "tonicNote": "E",
+                    "chordType": "M",
+                    "duration": [
+                        "1",
+                        "2"
+                    ],
+                    "rootNote": ""
+                }
+            ]
+        }
+    ],
+    "songBlocks": [
+        {
+            "songBlockId": "c5b467ab-a53e-4cb9-aa87-a55216be7cdb",
+            "songBlockShortName": "Falseta",
+            "sectionType": "intro",
+            "progressionIds": [
+                "ac408905-72e1-45f8-ab73-9ccfc42fabbc"
+            ],
+            "instrumentTracks": {
+                "013ccfac-935d-4899-a3f3-25eb84ac1d9e": [
+                    {
+                        "intentBlockId": "12ad000f-5239-4773-aa5c-2b9f9eeed20e",
+                        "type": "LEAD",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 48,
+                        "algorithmType": "melody",
+                        "algorithmOptions": {
+                            "seed": 99968895,
+                            "speed": 7,
+                            "syncopation": 5,
+                            "complexity": 7,
+                            "repeatability": 5,
+                            "range": 6,
+                            "legato": 5,
+                            "dynamics": 6,
+                            "idiom": "spanish"
+                        }
+                    }
+                ],
+                "ade519e7-4756-4ded-a112-8e8310376fbc": [
+                    {
+                        "intentBlockId": "cdd765c7-e4bf-4bb6-a299-7d149c00b18a",
+                        "type": "DRUM_KIT",
+                        "startingEightNoteNumber": 24,
+                        "durationInEightNotes": 24,
+                        "algorithmType": "groove",
+                        "algorithmOptions": {
+                            "seed": 582240563,
+                            "genre": "latin",
+                            "intensity": 2,
+                            "complexity": 5,
+                            "fills": "none",
+                            "humanize": "on",
+                            "drummer": "played",
+                            "pattern": "twelve eight palmas"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "songBlockId": "0d9f64ad-adc5-4cc8-aa62-d3db89bf2f19",
+            "songBlockShortName": "Cante",
+            "sectionType": "verse",
+            "progressionIds": [
+                "2c1941cc-7fce-49c8-ac64-5546ef743e20",
+                "ac408905-72e1-45f8-ab73-9ccfc42fabbc"
+            ],
+            "instrumentTracks": {
+                "ade519e7-4756-4ded-a112-8e8310376fbc": [
+                    {
+                        "intentBlockId": "dc9a5c25-8b29-46bb-a87e-e177aa2f88f7",
+                        "type": "DRUM_KIT",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 96,
+                        "algorithmType": "groove",
+                        "algorithmOptions": {
+                            "seed": 1618247134,
+                            "genre": "latin",
+                            "intensity": 4,
+                            "complexity": 5,
+                            "fills": "phrase",
+                            "humanize": "on",
+                            "drummer": "played",
+                            "pattern": "twelve eight palmas"
+                        }
+                    }
+                ],
+                "1fa7ca95-b8c6-4d2e-aa07-33ea1cfe3396": [
+                    {
+                        "intentBlockId": "eabaa229-39b4-466c-a837-cf9ada5815d7",
+                        "type": "RHYTHM",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 96,
+                        "algorithmType": "bass-line",
+                        "algorithmOptions": {
+                            "seed": 786991173,
+                            "style": "roots",
+                            "lockToKick": "off",
+                            "complexity": 3,
+                            "legato": 6,
+                            "dynamics": 4
+                        }
+                    }
+                ],
+                "0e46b6bf-6ac1-419b-a689-78336f10ec03": [
+                    {
+                        "intentBlockId": "de32de4a-4ab4-439a-a8f8-d558d63d523f",
+                        "type": "RHYTHM",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 96,
+                        "algorithmType": "chords",
+                        "algorithmOptions": {
+                            "seed": 1954725,
+                            "density": 6,
+                            "syncopation": 6,
+                            "legato": 2,
+                            "dynamics": 5,
+                            "register": "mid"
+                        }
+                    }
+                ],
+                "013ccfac-935d-4899-a3f3-25eb84ac1d9e": [
+                    {
+                        "intentBlockId": "9e230dc9-5dba-43fe-a5bb-8d7d4506447c",
+                        "type": "LEAD",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 96,
+                        "algorithmType": "counter-melody",
+                        "algorithmOptions": {
+                            "seed": 819040068,
+                            "speed": 3,
+                            "independence": 7,
+                            "complexity": 5,
+                            "range": 4,
+                            "legato": 6,
+                            "dynamics": 4,
+                            "idiom": "spanish"
+                        }
+                    }
+                ],
+                "5f1f5f67-00ea-401f-acba-678429521afe": [
+                    {
+                        "intentBlockId": "7a1b19d9-3f94-453a-a07a-8a9c0335c13b",
+                        "type": "LEAD",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 96,
+                        "algorithmType": "melody",
+                        "algorithmOptions": {
+                            "seed": 2115137727,
+                            "speed": 4,
+                            "syncopation": 5,
+                            "complexity": 6,
+                            "repeatability": 6,
+                            "range": 5,
+                            "legato": 8,
+                            "dynamics": 6,
+                            "idiom": "spanish"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "songBlockId": "2fb5976c-a5f1-4b25-ab2a-e263f4e6d7f7",
+            "songBlockShortName": "Cambio",
+            "sectionType": "chorus",
+            "progressionIds": [
+                "cf4381e5-dc99-4b51-a740-9850916e6fba",
+                "ac408905-72e1-45f8-ab73-9ccfc42fabbc"
+            ],
+            "instrumentTracks": {
+                "ade519e7-4756-4ded-a112-8e8310376fbc": [
+                    {
+                        "intentBlockId": "1d0ccf9f-f1de-4d92-ac5c-7832af0305f8",
+                        "type": "DRUM_KIT",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 96,
+                        "algorithmType": "groove",
+                        "algorithmOptions": {
+                            "seed": 183548505,
+                            "genre": "latin",
+                            "intensity": 7,
+                            "complexity": 5,
+                            "fills": "phrase",
+                            "humanize": "on",
+                            "drummer": "played",
+                            "pattern": "twelve eight compas"
+                        }
+                    }
+                ],
+                "1fa7ca95-b8c6-4d2e-aa07-33ea1cfe3396": [
+                    {
+                        "intentBlockId": "81f7e3aa-4624-4bcc-aca9-542a3ee6d314",
+                        "type": "RHYTHM",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 96,
+                        "algorithmType": "bass-line",
+                        "algorithmOptions": {
+                            "seed": 1812082292,
+                            "style": "root-fifth",
+                            "lockToKick": "off",
+                            "complexity": 3,
+                            "legato": 6,
+                            "dynamics": 6
+                        }
+                    }
+                ],
+                "0e46b6bf-6ac1-419b-a689-78336f10ec03": [
+                    {
+                        "intentBlockId": "2b855ac4-b3a4-45b9-ad73-ed576e0e5b78",
+                        "type": "RHYTHM",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 96,
+                        "algorithmType": "chords",
+                        "algorithmOptions": {
+                            "seed": 1763008564,
+                            "density": 8,
+                            "syncopation": 6,
+                            "legato": 2,
+                            "dynamics": 7,
+                            "register": "mid"
+                        }
+                    }
+                ],
+                "013ccfac-935d-4899-a3f3-25eb84ac1d9e": [
+                    {
+                        "intentBlockId": "5088bea7-7cd0-4f9a-af76-d8df08313856",
+                        "type": "LEAD",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 96,
+                        "algorithmType": "arpeggio",
+                        "algorithmOptions": {
+                            "seed": 953971184,
+                            "pulse": "sixteenths",
+                            "direction": "up-down",
+                            "octaves": "2",
+                            "legato": 3,
+                            "dynamics": 6
+                        }
+                    }
+                ],
+                "5f1f5f67-00ea-401f-acba-678429521afe": [
+                    {
+                        "intentBlockId": "5c008e21-48d0-4fca-a1d1-f31f4cc52461",
+                        "type": "LEAD",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 96,
+                        "algorithmType": "melody",
+                        "algorithmOptions": {
+                            "seed": 1532910823,
+                            "speed": 5,
+                            "syncopation": 5,
+                            "complexity": 6,
+                            "repeatability": 6,
+                            "range": 7,
+                            "legato": 8,
+                            "dynamics": 8,
+                            "idiom": "spanish"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "songBlockId": "e14ee1a5-e7dc-40c4-a988-9102f4243a5e",
+            "songBlockShortName": "Remate",
+            "sectionType": "outro",
+            "progressionIds": [
+                "19f05bd5-bb0a-4541-a5c5-92d9299eabad"
+            ],
+            "instrumentTracks": {
+                "ade519e7-4756-4ded-a112-8e8310376fbc": [
+                    {
+                        "intentBlockId": "1bdeae73-b3ad-45f4-a2e6-8e9409f78c51",
+                        "type": "DRUM_KIT",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 60,
+                        "algorithmType": "groove",
+                        "algorithmOptions": {
+                            "seed": 1994944105,
+                            "genre": "latin",
+                            "intensity": 5,
+                            "complexity": 5,
+                            "fills": "none",
+                            "humanize": "on",
+                            "drummer": "played",
+                            "pattern": "twelve eight compas"
+                        }
+                    }
+                ],
+                "1fa7ca95-b8c6-4d2e-aa07-33ea1cfe3396": [
+                    {
+                        "intentBlockId": "298242eb-7651-40b6-a6f8-5ebfc05d77d9",
+                        "type": "RHYTHM",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 60,
+                        "algorithmType": "bass-line",
+                        "algorithmOptions": {
+                            "seed": 715622293,
+                            "style": "roots",
+                            "lockToKick": "off",
+                            "complexity": 3,
+                            "legato": 6,
+                            "dynamics": 5
+                        }
+                    }
+                ],
+                "0e46b6bf-6ac1-419b-a689-78336f10ec03": [
+                    {
+                        "intentBlockId": "0740f4ad-a27e-4b80-aa05-319fec0e769b",
+                        "type": "RHYTHM",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 60,
+                        "algorithmType": "chords",
+                        "algorithmOptions": {
+                            "seed": 936395265,
+                            "density": 7,
+                            "syncopation": 6,
+                            "legato": 2,
+                            "dynamics": 6,
+                            "register": "mid"
+                        }
+                    }
+                ],
+                "013ccfac-935d-4899-a3f3-25eb84ac1d9e": [
+                    {
+                        "intentBlockId": "b330f64a-073f-41f0-ab5e-f98bf17fe158",
+                        "type": "LEAD",
+                        "startingEightNoteNumber": 0,
+                        "durationInEightNotes": 60,
+                        "algorithmType": "melody",
+                        "algorithmOptions": {
+                            "seed": 1752624810,
+                            "speed": 6,
+                            "syncopation": 5,
+                            "complexity": 7,
+                            "repeatability": 7,
+                            "range": 6,
+                            "legato": 5,
+                            "dynamics": 6,
+                            "idiom": "spanish"
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}

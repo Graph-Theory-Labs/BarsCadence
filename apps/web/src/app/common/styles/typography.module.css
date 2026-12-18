@@ -1,0 +1,53 @@
+body, html, .barsText {
+    font-style: normal;
+    line-height: normal;
+    font-family: 'Roobert', sans-serif;
+}
+
+.regularWeightText {
+    font-weight: 400;
+}
+
+.mediumWeightText {
+    font-weight: 500;
+}
+
+.semiBoldWeightText {
+    font-weight: 600;
+}
+
+.boldWeightText {
+    font-weight: 700;
+}
+
+.xsmallText {
+    font-size: 11px;
+}
+
+.smallText {
+    font-size: 13px;
+}
+
+.regularText {
+    font-size: 14px;
+}
+
+.largeText {
+    font-size: 16px;
+}
+
+.xlargeText {
+    font-size: 18px;
+}
+
+.xxlargeText {
+    font-size: 20px;
+}
+
+.xxxlargeText {
+    font-size: 24px;
+}
+
+.xxxxlargeText {
+    font-size: 30px;
+}

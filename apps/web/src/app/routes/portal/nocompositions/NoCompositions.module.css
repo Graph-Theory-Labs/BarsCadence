@@ -1,0 +1,46 @@
+@import '../../../common/styles/typography.module.css';
+
+.noCompositionsContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 38px;
+    flex: 1 0 0;
+    width: 416px;
+    max-width: calc(100vw - 32px);
+    padding: 20px;
+    position: relative;
+    border-radius: 20px;
+    background: rgba(33, 33, 33, 0.80);
+    box-shadow: var(--medium-box-shadow);
+    backdrop-filter: blur(5px);
+    border-top: 1px solid #3f3f3f;
+    border-left: 1px solid #383637;
+    border-right: 1px solid #383637;
+    border-bottom: 1px solid #323031;
+}
+
+.topSection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.topSection > svg {
+    stroke: var(--color-neutral-000);
+    width: 100px;
+    height: 100px;
+}
+
+.textSection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.noCompositionSubText {
+    color: var(--color-neutral-375);
+    text-align: center;
+}

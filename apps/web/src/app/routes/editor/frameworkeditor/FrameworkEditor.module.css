@@ -1,0 +1,174 @@
+.editorWrapper {
+    flex: 8;
+    height: 100%;
+    display: flex;
+    /* min-height: 100%; */
+    flex-direction: row;
+    overflow: hidden;
+    opacity: 0;
+    /* It fades in, and nothing else of it moves: turning a phone changes the room the transport leaves it, and
+       eased, that would re-fit the grid to every width in between. */
+    transition: opacity 0.2s ease-in-out;
+}
+
+.editorWrapper.show {
+    opacity: 1;
+}
+
+.frameworkEditorContainer {
+    flex: 8;
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+    overflow: hidden;
+}
+
+.frameworkView {
+    flex: 10;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.frameworkViewContainer {
+    flex: 8;
+    display: flex;
+    flex-direction: row;
+    z-index: auto;
+    position: relative;
+}
+
+.frameworkTrackGridView {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    flex: 1;
+}
+
+.frameworkTrackGrid {
+    width: fit-content;
+    height: fit-content;
+    display: flex;
+    flex-direction: row;
+    position: relative;
+    min-height:100%;
+    /* While a sheet is up over the grid, room under the last track as tall as the sheet, so any track can be
+       scrolled up clear of it. Set by useSheetRoom; there is none otherwise. */
+    padding-bottom: var(--inspector-sheet-room, 0px);
+}
+
+.frameworkTrackGridView :global(.ScrollbarsCustom-Scroller) {
+    margin-bottom: -20px !important;
+}
+
+.frameworkTrackGridView :global(.ScrollbarsCustom .ScrollbarsCustom-Track.ScrollbarsCustom-TrackY) {
+    height: calc(100% - 100px) !important; /* margin-top + 20px */
+    margin-top: 64px !important;
+    width: 10px !important;
+    right: 5px !important;
+    z-index: 3;
+}
+
+.frameworkTrackGridView :global(.ScrollbarsCustom .ScrollbarsCustom-Track.ScrollbarsCustom-TrackX) {
+    width: calc(100% - var(--editor-track-head-width) - 20px) !important;
+    margin-left: var(--editor-track-head-width) !important;
+    height: 10px !important;
+    bottom: 5px !important;
+    z-index: 3;
+}
+
+.frameworkTrackGridView :global(.ScrollbarsCustom-Content) {
+    min-height:100% !important;
+    height: 100% !important;
+}
+
+.utilityFloatingBarTitle {
+    height: 20px;
+    width: 100%;
+    position: absolute;
+    left: 0;
+    font-weight: 500;
+    color: var(--color-neutral-100);
+    font-size: 14px;
+    align-items: center;
+    display: flex;
+    top: 0;
+    padding-left: 20px;
+}
+
+.utilityFloatingBar {
+    width: 100%;
+    display: block;
+    background-color: var(--color-neutral-850);
+    box-shadow: 0 4px 5px -6px black;
+    border: 0;
+    z-index: 12;
+    position: sticky;
+    top: 0;
+}
+
+.utilityFloatingBarWrapper {
+    min-width: 100%;
+    position: relative;
+}
+
+/* A finger's quick second tap on the grid, adding a block and then selecting it, is not a double-tap to zoom the
+   page; pinching still zooms. */
+.editorWrapper[data-input='coarse'] {
+    touch-action: manipulation;
+}
+
+/* A finger scrolls the grid by its lanes. The scrollbar a mouse drags, unseen until hovered, would only sit over
+   the right edge of the lanes, and over a selected block's right grip there, once the grid can scroll. */
+.editorWrapper[data-input='coarse'] .frameworkTrackGridView :global(.ScrollbarsCustom-Track) {
+    display: none;
+}
+
+/* With the transport docked along the bottom, the grid stops above it. */
+.editorWrapper[data-transport='dock'] {
+    padding-bottom: 65px;
+}
+
+/* A layout that cannot change the grid leaves it to be looked at and scrolled: nothing on it answers a press,
+   except the block, track or section title a tap selects, which takes the tap whole rather than by its handles. */
+.editorWrapper[data-grid-editing='off'] .frameworkTrackGrid * {
+    pointer-events: none;
+}
+
+.editorWrapper[data-grid-editing='off'] .frameworkTrackGrid [data-selectable] {
+    pointer-events: auto;
+}
+
+/* On its side, the grid stops short of the transport on the right instead, and rows narrow so more tracks fit. */
+@media (orientation: landscape) and (max-height: 500px) {
+    /* The inspector's panel, up beside the grid rather than over it (InspectorSheet.module.css): set on the page's
+       root, so the transport's New take message, which is not in the editor's root, can stand on it too. */
+    :global(html[data-phone]) {
+        --inspector-panel-width: min(360px, 50vw);
+    }
+
+    .editorWrapper[data-transport='dock'] {
+        padding-bottom: 0;
+        padding-right: 84px;
+    }
+
+    /* With the inspector up, the grid stops short of its panel too, at once, and the section in focus is fitted
+       to the lanes that are left (useFocusedSection) as the panel slides in over the room it leaves. Put down,
+       the grid has its width back under the panel as the panel slides away. */
+    .editorWrapper[data-transport='dock'][data-inspector-sheet='open'] {
+        padding-right: calc(84px + var(--inspector-panel-width));
+    }
+
+    .editorWrapper[data-transport='dock'] .frameworkEditorContainer {
+        --editor-row-height: 52px;
+    }
+}
+
+/* Asked for less motion, a phone's grid is there at once rather than fading in. */
+@media (prefers-reduced-motion: reduce) {
+    .editorWrapper[data-input='coarse'] {
+        transition: none;
+    }
+}

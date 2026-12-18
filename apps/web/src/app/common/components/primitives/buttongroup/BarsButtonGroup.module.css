@@ -1,0 +1,31 @@
+.barsButtonGroup {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.barsButtonGroup > button:first-of-type,
+.barsButtonGroup > button:first-of-type:disabled  {
+    border-top-left-radius: var(--large-border-radius);
+    border-bottom-left-radius: var(--large-border-radius);
+    border-top-right-radius: 0px;
+    border-bottom-right-radius: 0px;
+}
+
+.barsButtonGroup > button:not(:first-child),
+.barsButtonGroup > button:not(:first-child):disabled  {
+    border-top-right-radius: 0px;
+    border-bottom-right-radius: 0px;
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+    border-left: unset;
+}
+
+.barsButtonGroup > button:last-of-type,
+.barsButtonGroup > button:last-of-type:disabled  {
+    border-top-right-radius: var(--large-border-radius);
+    border-bottom-right-radius: var(--large-border-radius);
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+}

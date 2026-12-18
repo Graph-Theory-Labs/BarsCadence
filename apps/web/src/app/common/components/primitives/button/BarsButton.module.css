@@ -1,0 +1,241 @@
+@import '../../../styles/typography.module.css';
+
+.barsButton {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border-radius: var(--large-border-radius);
+    box-shadow: var(--small-box-shadow);
+    transition: all 0.2s ease;
+    outline: none;
+    overflow: hidden;
+    cursor: pointer;
+    width: fit-content;
+}
+
+.barsButton:disabled {
+    cursor: not-allowed;
+}
+
+/* Only for a pointer that hovers: a finger's tap leaves a touch screen's button hovered until something else is
+   tapped, lit as though it were still being pressed, or, for a toggle like Loop, half on. */
+@media (hover: hover) {
+    .barsButton:hover::after {
+        opacity: 1;
+    }
+}
+
+.barsButton:focus {
+    outline: none;
+}
+
+.barsButton::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.buttonContents {
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+}
+
+.buttonContents.horizontal {
+    flex-direction: row;
+}
+
+.buttonContents.vertical {
+    flex-direction: column;
+}
+
+.barsButton:focus-visible {
+    outline-offset: 2px;
+    outline-width: 1px;
+    outline-style: solid;
+    z-index: 1;
+}
+
+.buttonIcon {
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    width: 14px;
+    height: 14px;
+}
+
+/*
+ * An icon drawn with only a viewBox has no size of its own. Chrome scales such
+ * an svg to the flex box around it; WebKit gives it no size at all and the icon
+ * disappears, as the ellipsis did. The box is 14px square either way, and the
+ * icon keeps its own proportions inside it.
+ */
+.buttonIcon svg:not([width]):not([height]) {
+    width: 100%;
+    height: 100%;
+}
+
+.iconRight {
+    padding: 3.5px 0.5px;
+}
+
+.barsButton.small {
+    padding: 0px 8px;
+    height: 32px;
+    min-width: 32px;
+}
+
+.barsButton.medium {
+    padding: 0px 16px;
+    height: 40px;
+}
+
+.barsButton.primary {
+    color: var(--color-neutral-000);
+    background: var(--linear-primary-500);
+    border-top: 1px solid #F4AACD;
+    border-left: 1px solid #F06DB1;
+    border-right: 1px solid #F06DB1;
+    border-bottom: 1px solid var(--color-primary);
+}
+
+.barsButton.secondary {
+    color: var(--color-neutral-000);
+    background: linear-gradient(180deg, #2F2F2F 0%, #212121 100%);
+    border-top: 1px solid #878787;
+    border-left: 1px solid var(--color-neutral-675);
+    border-right: 1px solid var(--color-neutral-675);
+    border-bottom: 1px solid #1b1b1b;
+}
+
+.barsButton.danger {
+    color: var(--color-neutral-000);
+    background: var(--linear-red-500);
+    border-top: 1px solid #eac0c0;
+    border-left: 1px solid #dd9493;
+    border-right: 1px solid #dd9493;
+    border-bottom: 1px solid #d14949;
+}
+
+.barsButton.primary.depressed,
+.barsButton.primary::after {
+    background: var(--linear-primary-600);
+}
+
+.barsButton.primary:active::after,
+.barsButton.primary:active {
+    background: linear-gradient(240deg, #f1309b, #e82e95, #de2b8f, #d52989, #cc2783, #cc2783, #cc2783, #cc2783, #d52989, #de2b8f, #e82e95, #f1309b);
+}
+
+.barsButton.secondary.depressed,
+.barsButton.secondary.depressed::after {
+    background: linear-gradient(0deg, #212121 0%, #0F0F0F 75%);
+    transition: all 0s;
+}
+
+
+.barsButton.secondary::after {
+    background: linear-gradient(180deg, #272727 0%, #1C1C1C 100%);
+}
+
+.barsButton.secondary:active::after,
+.barsButton.secondary:active {
+    background: linear-gradient(180deg, #212121 0%, #0F0F0F 100%);
+}
+
+.barsButton.danger.depressed,
+.barsButton.danger::after {
+    background: var(--linear-red-600);
+}
+
+.barsButton.danger:active::after,
+.barsButton.danger:active {
+    background: linear-gradient(240deg, #ef4444, #e53d3c, #da3635, #d02f2d, #c62726, #c62726, #c62726, #c62726, #d02f2d, #da3635, #e53d3c, #ef4444);
+}
+
+.barsButton.primary:disabled {
+    color: var(--color-primary-100);
+    stroke: var(--color-primary-100);
+    background: var(--linear-primary-200);
+    border-top: 1px solid #e7b3ce;
+    border-left: 1px solid #e7b3ce;
+    border-right: 1px solid #e7b3ce;
+    border-bottom: 1px solid #e7b3ce;
+    opacity: 0.9;
+}
+
+.barsButton.primary:disabled::after {
+    background: var(--linear-primary-200);
+}
+
+.barsButton.secondary:disabled {
+    color: var(--color-neutral-500);
+    stroke: var(--color-neutral-500);
+    border-top: 1px solid #282828;
+    border-left: 1px solid #282828;
+    border-right: 1px solid #282828;
+    border-bottom: 1px solid #282828;
+    background: linear-gradient(180deg, #2F2F2F 0%, #212121 100%);
+}
+
+.barsButton.secondary:disabled::after {
+    color: var(--color-neutral-500);
+    stroke: var(--color-neutral-500);
+    background: linear-gradient(180deg, #2F2F2F 0%, #212121 100%);
+}
+
+.barsButton.danger:disabled {
+    opacity: 0.7;
+}
+
+.barsButton.danger:disabled::after {
+    opacity: 0.7;
+}
+
+.barsButton.primary:focus-visible {
+    outline-color: var(--color-primary);
+}
+
+.barsButton.secondary:focus-visible {
+    outline-color: #bcbcbc;
+}
+
+.barsButton.danger:focus-visible {
+    outline-color: #EF4444;
+}
+
+.barsButton.primary svg * {
+    stroke: var(--color-neutral-000);
+    fill: none;
+}
+
+.barsButton.secondary svg * {
+    stroke: var(--color-neutral-000);
+    fill: none;
+}
+
+.barsButton.danger svg * {
+    stroke: var(--color-neutral-000);
+    fill: none;
+}
+
+.barsButton.primary:disabled svg * {
+    stroke: var(--color-primary-100);
+}
+
+.barsButton.secondary:disabled svg * {
+    stroke: var(--color-neutral-500);
+    fill: none;
+}
+
+.barsButton.danger:disabled svg * {
+}

@@ -1,0 +1,40 @@
+.progressionList {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+}
+
+.modal {
+    position: absolute;
+    top: 25%;
+    transform: translate3d(0, 0, 0);;
+    width: 400px;
+    background: var(--color-neutral-850);
+    box-shadow: var(--medium-box-shadow);
+    border-radius: 20px;
+    padding: 24px 0px;
+    justify-content: center;
+    align-items: center;
+    border-top: 1px solid #3f3f3f;
+    border-left: 1px solid #383637;
+    border-right: 1px solid #383637;
+    border-bottom: 1px solid #323031;
+    color: var(--color-neutral-000);
+    display: flex;
+    flex-direction: column;
+}
+
+.modalBackdrop {
+    z-index: 1100;
+}
+
+.progressionCreatorModal {
+    max-width: 980px;
+    width: 980px;
+    max-height: 80vh;
+    min-height: 80vh;
+    height: 80vh;
+    top: 10vh;
+    overflow: hidden;
+    padding: 0px;
+}

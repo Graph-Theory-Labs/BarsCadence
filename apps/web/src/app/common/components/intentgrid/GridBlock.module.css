@@ -1,0 +1,334 @@
+@import "../../../common/styles/typography.module.css";
+
+body.dragging, body.dragging body, body.dragging div, body.dragging span, .dragging {
+    cursor: grabbing !important;
+}
+
+.blockElementDragging {
+    opacity: 0.5;
+    z-index: 1000;
+}
+
+.blockElementContainer {
+    min-height: calc(100% - 1px);
+    max-height: calc(100% - 1px);
+    position: relative;
+    overflow: hidden;
+    padding: 1px;
+    grid-area: row;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.intentContainer {
+    display: flex;
+    min-height: 100%;
+    flex-direction: row;
+    align-items: center;
+    border-radius: 4px;
+    overflow: hidden;
+    padding: 2px 1px;
+    justify-content: center;
+}
+
+/* in from the right edge, clear of the resize handle there: the dot's 26 px target, and its pulse at full
+   size, would otherwise sit over the top half of the handle and open the tour instead of resizing. Here it is
+   over the block's title, which paints above anything below it at z-index 1, so the dot goes one higher. */
+.tutorialDot {
+    top: -2px;
+    right: 12px;
+    position: absolute;
+    z-index: 2;
+}
+
+.handleElementContainer {
+    min-height: 100%;
+    flex: 1;
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2px;
+    cursor: ew-resize;
+    flex-grow: 0;
+    flex-shrink: 1;
+}
+
+.handleElement {
+    width: 2px;
+    height: 18px;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.75);
+}
+
+.intentContentsContainer {
+    display: flex;
+    align-self: stretch;
+    flex: 2;
+    flex-grow: 1;
+    flex-shrink: 0;
+    overflow: hidden;
+    align-items: flex-start;
+    position: relative;
+    border-radius: 4px;
+    background-color: var(--color-primary-625);
+    cursor: grab;
+}
+
+.errorAnimation {
+    /* Start the shake animation and make the animation last for 0.5 seconds */
+    animation: shake 0.25s;
+  
+    /* When the animation is finished, start again */
+    animation-iteration-count: 1;
+  }
+  
+  @keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg); }
+    20% { transform: translate(-3px, 0px) rotate(1deg); }
+    30% { transform: translate(3px, 2px) rotate(0deg); }
+    40% { transform: translate(1px, -1px) rotate(1deg); }
+    50% { transform: translate(-1px, 2px) rotate(-1deg); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    70% { transform: translate(3px, 1px) rotate(-1deg); }
+    80% { transform: translate(-1px, -1px) rotate(1deg); }
+    90% { transform: translate(1px, 2px) rotate(0deg); }
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+.intentTypeDisplayContainer {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    z-index: 1;
+    text-overflow: ellipsis;
+    font-size: var(--small-text-size);
+    font-weight: var(--medium-text-weight);
+    margin: 4px 6px;
+}
+
+.intentContainer.selected .handleElement {
+    background: rgba(255, 255, 255, 1);
+}
+
+.backgroundContainer {
+    position: absolute;
+    left: -7px;
+    top: 0;
+    width: calc(100% + 14px);
+    height: 100%;
+    overflow: hidden;
+    clip-path: inset(0 9px 0 9px);
+}
+
+.backgroundContainer svg {
+}
+
+
+
+
+.placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    transition: opacity 0.15s ease-in-out;
+}
+
+.placeholder svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.placeholder svg * {
+    fill: none;
+    stroke: var(--color-primary-325);
+}
+
+.intentContentsContainer.RHYTHM .placeholder svg * {
+    stroke: var(--color-contrast-500);
+}
+
+.intentContentsContainer.DRUM_KIT .placeholder svg * {
+    stroke: var(--color-secondary-500);
+}
+
+.background {
+    display: inline-flex;
+    position: absolute;
+    height: 100%;
+    align-items: center;
+    width: 100%;
+    content: '';
+    padding-top: 2px;
+    padding-bottom: 2px;
+    transition: opacity 0.15s ease-in-out;
+    
+}
+
+.intentContainer.LEAD {
+    background-color: var(--color-primary-450);
+}
+
+.intentContainer.RHYTHM {
+    background-color: var(--color-contrast-625);
+}
+
+
+.intentContainer.DRUM_KIT {
+    background-color: var(--color-secondary-625);
+}
+
+.intentContainer.LEAD.selected {
+    background-color: var(--color-primary-325);
+}
+
+.intentContainer.RHYTHM.selected {
+    background-color: var(--color-contrast-500);
+}
+
+
+.intentContainer.DRUM_KIT.selected {
+    background-color: var(--color-secondary-500);
+}
+
+.intentContentsContainer.LEAD {
+    background-color: var(--color-primary-625);
+}
+
+.intentContentsContainer.RHYTHM {
+    background-color: var(--color-contrast-725);
+}
+
+
+.intentContentsContainer.DRUM_KIT {
+    background-color: var(--color-secondary-725);
+}
+
+.intentContentsContainer.LEAD.selected {
+    background-color: var(--color-primary-500);
+}
+
+.intentContentsContainer.RHYTHM.selected {
+    background-color: var(--color-contrast-625);
+}
+
+
+.intentContentsContainer.DRUM_KIT.selected {
+    background-color: var(--color-secondary-625);
+}
+
+.intentContentsContainer.LEAD svg {
+    fill: var(--color-primary-450);
+}
+
+
+.intentContentsContainer.RHYTHM svg {
+    fill: var(--color-contrast-625);
+}
+
+
+
+
+.intentContentsContainer.DRUM_KIT svg {
+    fill: var(--color-secondary-500);
+}
+
+
+.intentContentsContainer.LEAD.selected svg {
+    fill: var(--color-primary-325);
+}
+
+.intentContentsContainer.RHYTHM.selected svg {
+    fill: var(--color-contrast-500);
+}
+
+
+.intentContentsContainer.DRUM_KIT.selected svg {
+    fill: var(--color-secondary-500);
+}
+/* A finger's handle, on the selected block only: a tall grip just inside each edge, above the preview. */
+.handleElementContainer.grip {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 17px;
+    height: 44px;
+    min-height: 0;
+    padding: 0;
+    z-index: 2;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.gripLeft {
+    left: 2px;
+}
+
+.gripRight {
+    right: 2px;
+}
+
+.grip .handleElement {
+    height: 16px;
+    background: rgba(0, 0, 0, 0.35);
+}
+
+/* What a finger can hit is wider than the grip that is drawn: 44 px, reaching out past the block's edge more
+   than in over the block, which is left to drag the block by. */
+.grip::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+}
+
+.gripLeft::before {
+    left: -20px;
+    right: -7px;
+}
+
+.gripRight::before {
+    left: -7px;
+    right: -20px;
+}
+
+/* On a block too narrow for its grips and something to hold between them, they hang outside its edges, so all
+   of it is there to drag. They overlap the lane, or a block, beside it, so the block that holds them, the only
+   one that does, draws above its neighbours, and lets them out. */
+.holdingGrips,
+.holdingGrips .intentContainer {
+    overflow: visible;
+}
+
+.holdingGrips {
+    z-index: 3;
+}
+
+.gripLeft.gripOutside {
+    left: -18px;
+}
+
+.gripRight.gripOutside {
+    right: -18px;
+}
+
+.gripLeft.gripOutside::before {
+    left: -24px;
+    right: -3px;
+}
+
+.gripRight.gripOutside::before {
+    left: -3px;
+    right: -24px;
+}
+
+/* With the left grip inside the block, the name starts clear of it. */
+.intentContainer.clearOfLeftGrip .intentTypeDisplayContainer {
+    margin-left: 24px;
+}

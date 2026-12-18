@@ -1,0 +1,22 @@
+.blockGrid {
+    display: grid;
+    grid-column-gap: 0px;
+    grid-template-rows: var(--editor-row-height);
+    grid-template-areas: 'row';
+    height: var(--editor-row-height);
+    width: 100%;
+    border-bottom: 0;
+    border-top: 0;
+    border-right: 0;
+    border-left: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.errorCover {
+    background-color: red;
+    min-height: calc(100% - 1px);
+    opacity: 0.3;
+    grid-area: row;
+    z-index: 2;
+    pointer-events: none;
+}

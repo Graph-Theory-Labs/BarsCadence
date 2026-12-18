@@ -1,0 +1,162 @@
+.sectionOrganizerContainer {
+    /* I could not find a better way to get this to float in the desired position without using a fixed width and a fixed position. */
+    /* it feels dirty tbh */
+    width: calc(100% - var(--editor-track-head-width) - var(--editor-inspector-width));
+    /* this seems so precise! well thats because it just looks better. This is so that the final element */
+    /* in the section list is barely clipped by the gradient when fully scrolled down. */
+    /* so much of this element feels hacky, but at least it works */
+    padding-right: 184px;
+    height: 65px;
+    position: fixed;
+    background: var(--color-neutral-850);
+    border-bottom: 1px solid var(--color-neutral-775);
+    left: var(--editor-track-head-width);
+    right: var(--editor-inspector-width);
+    z-index: 2;
+    top: 64px;
+    transition: all 0.2s ease-in-out;
+}
+
+.sectionOrganizerContainer.inactive {
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.sectionOrganizerContainer :global(.ScrollbarsCustom-Content) {
+    max-height: calc(100% - 24px) !important;
+    min-height: calc(100% - 24px) !important;
+}
+
+.sectionOrganizerContainer :global(.ScrollbarsCustom.trackXVisible .ScrollbarsCustom-Content) {
+    max-height: calc(100% - 10px) !important;
+    min-height: calc(100% - 10px) !important;
+}
+
+
+.sectionOrganizerContainer :global(.ScrollbarsCustom-Scroller) {
+    margin-bottom: -20px !important;
+}
+
+.sectionOrganizerContainer :global(.ScrollbarsCustom .ScrollbarsCustom-Track.ScrollbarsCustom-TrackX) {
+    width: 100% !important;
+    margin-left: 0px !important;
+    height: 6px !important;
+    bottom: 0px !important;
+    z-index: 3;
+}
+
+.sectionElementsContainer {
+    width: fit-content;
+    min-width: 100%;
+    height: 100%;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 8px;
+    overflow: hidden;
+}
+
+.sectionExitContainer {
+    width: 254px;
+    height: 100%;
+    display: flex;
+    position: absolute;
+    right: 0px;
+    top: 0px;
+    z-index: 99;
+    padding: 0px 16px 0px 0px;
+    justify-content: flex-end;
+    align-items: center;
+    background: linear-gradient(270deg, #212121 72.51%, rgba(33, 33, 33, 0.00) 100%);
+
+
+}
+/* The arrangement as a list taking the screen between the header and the transport. */
+.sectionOrganizerContainer.list {
+    top: 64px;
+    bottom: 65px;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: auto;
+    padding: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    border-bottom: 0;
+    /* It fades in and out; turned with the phone, it moves to its new place at once, as the grid under it does. */
+    transition: opacity 0.2s ease-in-out, visibility 0.2s ease-in-out;
+}
+
+.list .sectionElementsContainer {
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 12px 16px;
+}
+
+.list :global(.ScrollbarsCustom-Content) {
+    max-height: none !important;
+    min-height: 0 !important;
+}
+
+/* The strip's scroller runs on under its foot, to hide a scrollbar across it; the list has none, and scrolled to its end
+   it shows the whole of its last row, Add section, and the gutter below it, rather than leave them under the transport. */
+.sectionOrganizerContainer.list :global(.ScrollbarsCustom-Scroller) {
+    margin-bottom: 0 !important;
+}
+
+.listHeader {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    padding: 0 8px 0 20px;
+    border-bottom: 1px solid var(--color-neutral-775);
+}
+
+.listTitle {
+    font-family: 'Roobert';
+    font-size: var(--large-text-size);
+    font-weight: var(--medium-text-weight);
+    color: var(--color-neutral-000);
+}
+
+.doneButton {
+    height: 44px;
+    padding: 0 14px;
+    border: 0;
+    background: transparent;
+    font-family: 'Roobert';
+    font-size: var(--regular-text-size);
+    font-weight: var(--medium-text-weight);
+    color: var(--color-primary-325);
+    cursor: pointer;
+    transition: opacity 80ms ease-out;
+}
+
+/* Pressed, a button drawn as words alone dims under the finger at once. */
+.doneButton:active {
+    opacity: 0.6;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+    .sectionOrganizerContainer.list {
+        bottom: 0;
+        right: 84px;
+    }
+}
+
+/* Asked for less motion, the arrangement's list is there, and gone, at once. */
+@media (prefers-reduced-motion: reduce) {
+    .sectionOrganizerContainer.list {
+        transition: none;
+    }
+}

@@ -1,0 +1,145 @@
+@import '../../common/styles/typography.module.css';
+
+.contextPaneContainer {
+    background-color: var(--color-neutral-850);
+    max-height: 100%;
+    min-height: 100%;
+    border-left: 1px solid var(--color-neutral-775);
+    box-shadow: var(--medium-box-shadow);
+    min-width: var(--editor-inspector-width);
+    max-width: var(--editor-inspector-width);
+    flex: 2;
+    z-index: 18;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    word-break: break-all;
+}
+
+
+.contextPaneControls {
+    flex: 1;
+    width: 100%;
+    flex-shrink: 1;
+    flex-grow: 0;
+}
+
+.contextPaneHeader {
+    flex: 1;
+    width: 100%;
+    flex-shrink: 1;
+    flex-grow: 0;
+}
+
+.contextPaneBody {
+    flex: 9;
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    display: flex;
+    overflow: hidden;
+    flex-direction: column;
+}
+
+/* width */
+.contextPaneContainer ::-webkit-scrollbar {
+    width: 10px;
+}
+  
+/* Track */
+.contextPaneContainer ::-webkit-scrollbar-track {
+    background: var(--color-neutral-675);
+}
+
+/* Handle */
+.contextPaneContainer ::-webkit-scrollbar-thumb {
+    background-color: var(--color-neutral-450);
+    border-radius: 10px;
+}
+
+/* Handle on hover */
+.contextPaneContainer ::-webkit-scrollbar-thumb:hover {
+    background:var(--color-neutral-375);
+}
+
+.contextPaneContainer ::-webkit-scrollbar-corner {
+    background: var(--color-neutral-675);
+}
+
+.contextEditorTabs {
+    height: 64px;
+    max-height: 64px;
+    padding: 20px;
+    display: flex;
+    min-height: 64px;
+    align-items: center;
+    gap: 20px;
+    align-self: stretch;
+    border-bottom: 1px solid var(--Neutral-775, #2F2F2F);
+    position: relative;
+}
+
+.contextEditorTabsFlexContainer {
+    gap: 20px;
+}
+
+.contextEditorTabsIndicator {
+    display: none;
+}
+
+/* The tab not shown is dimmer than the one shown, but still as legible as any text: it is the one to tap. */
+.contextEditorTabsLabel {
+    color: var(--color-neutral-375);
+    font-size: var(--regular-text-size);
+    font-weight: var(--medium-text-weight);
+    text-transform: unset;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    padding-left: 0px;
+    padding-right: 0px;
+    min-width: auto;
+    max-width: fit-content;
+    min-height: auto;
+}
+@media (hover: hover) {
+    .contextEditorTabsLabel:hover {
+        color: var(--color-neutral-325);
+    }
+}
+
+.contextEditorTabsSelected {
+    color: var(--color-neutral-000) !important;
+    cursor: default;
+}
+
+.contextEditorTabPanelContainer {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.contextEditorTabPanel {
+    height: 100%;
+    display: flex;
+    padding-bottom: 80px;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.tutorialContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    position: absolute;
+    flex-grow: 1;
+    flex-shrink: 0;
+    top: 15px;
+    left: 95px;
+    z-index: 9999;
+}
+
+.tutorialDot {
+}

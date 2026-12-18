@@ -1,0 +1,161 @@
+.floaterWrapper {
+    display: flex;
+    position: relative;
+}
+.floaterRightStart, .floaterleftStart {
+    flex-direction: row;
+}
+
+.floaterRightStart {
+    top: -20px;
+}
+
+.floaterTop, .floaterBottom {
+    flex-direction: column;
+}
+
+.floaterBottom {
+    top: -20px;
+}
+
+.arrowContainer {
+    align-self: stretch;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 25px;
+    position: relative;
+    
+}
+
+.arrowRightStart {
+    left: 2px;
+}
+
+.arrowLeftStart {
+    right: 2px;
+}
+
+.arrowLeftStart svg {
+    transform: rotate(180deg);
+}
+
+.arrowTop {
+    bottom: -11px;
+    padding-top: 0px;
+}
+
+.arrowTop svg {
+    transform: rotate(90deg);
+}
+
+.arrowBottom {
+    top: 0;
+}
+
+.productTooltipContainer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: var(--color-accent-100);
+    max-width: 340px;
+    border-radius: 20px;
+    box-shadow: 0px 8px 16px 0px rgba(5, 242, 198, 0.08), 0px 16px 24px 0px rgba(5, 242, 198, 0.04), 0px 2px 4px 0px rgba(5, 242, 198, 0.08);
+    padding: 24px;
+}
+
+.tourHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tourTitle {
+    color: var(--color-accent-800);
+    font-size: var(--regular-text-size);
+    font-weight: var(--medium-text-weight);
+}
+
+.closeTour {
+    stroke: var(--color-accent-375);
+    cursor: pointer;
+}
+
+.closeTour:hover {
+    stroke: var(--color-accent-500);
+}
+
+.closeTour:active {
+    stroke: var(--color-accent-625);
+}
+
+.tourContent {
+    color: var(--color-accent-725);
+    font-weight: var(--regular-text-weight);
+    font-size: var(--regular-text-size);
+}
+
+.tourFooter {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tourPagination {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+
+.tourPageItem {
+    position: relative;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    content: '';
+    background: var(--color-accent-225);
+}
+
+.activeTourPageItem {
+    position: relative;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    content: '';
+    background: var(--color-accent-800);
+}
+
+.tourActions {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tourAction {
+    stroke: var(--color-accent-675);
+    color: var(--color-accent-675);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: var(--regular-text-size);
+    font-weight: var(--medium-text-weight);
+    text-align: center;
+    cursor: pointer;
+}
+
+.tourAction:hover {
+    stroke: var(--color-accent-800);
+    color: var(--color-accent-800);
+}
+
+.tourAction:active {
+    stroke: var(--color-accent-850);
+    color: var(--color-accent-850);
+}

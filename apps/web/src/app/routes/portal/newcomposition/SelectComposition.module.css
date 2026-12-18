@@ -1,0 +1,251 @@
+@import '../../../common/styles/typography.module.css';
+
+.selectCompositionContainer {
+    display: inline-flex;
+    max-width: calc(100vw - 32px);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 20px;
+    position: relative;
+    border-radius: 20px;
+    background: rgba(33, 33, 33, 0.80);
+    box-shadow: var(--medium-box-shadow);
+    backdrop-filter: blur(5px);
+    border-top: 1px solid #3f3f3f;
+    border-left: 1px solid #383637;
+    border-right: 1px solid #383637;
+    border-bottom: 1px solid #323031;
+}
+
+.selectCompositionInnerContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    /* The card is the same size whatever is found: the width does not follow the longest description,
+       and the list below keeps its height whether it holds one template or all of them. */
+    width: 420px;
+    max-width: 100%;
+}
+
+.selectCompositionHeading {
+    color: var(--color-neutral-000);
+    font-size: var(--large-text-size);
+    font-weight: var(--medium-text-weight);
+}
+
+.compositionTemplateTypes {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.compositionTemplateTypesRow {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.compositionTemplateTypesRowButton {
+    width: 88px;
+    padding: 16px !important;
+    /* Every button one line tall, so the rows stay even: "Cool Jazz" fits as "Electronic" does. */
+    white-space: nowrap;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border-radius: 10px;
+    box-shadow: var(--small-box-shadow);
+    height: unset !important;
+}
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.categoryButton {
+    border-radius: 999px;
+    box-shadow: var(--small-box-shadow);
+}
+
+/* The list scrolls rather than the card growing, so the search stays put as templates are added. */
+.templateList {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    width: 100%;
+    /* Fixed, so the card does not resize as the search narrows; short of a tall window it takes what there is,
+       which includes the room a launch button below it used to take. */
+    height: min(384px, 54vh);
+    flex: none;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.templateRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    background: rgba(255, 255, 255, 0.02);
+    /* A button, which brings its own font, colour and centring. */
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.templateRow:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.templateRow:active {
+    background: rgba(255, 255, 255, 0.10);
+}
+
+.templateRow:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* While one template opens the others wait, and only the one opening is marked. */
+.templateRow:disabled {
+    cursor: default;
+}
+
+.templateRowOpening {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: var(--color-primary);
+}
+
+.templateIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex: none;
+}
+
+/* The icons are drawn in strokes, as the buttons' are, so they need the line colour rather than a fill. */
+.templateIcon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.templateIcon svg * {
+    stroke: var(--color-neutral-000);
+    fill: none;
+}
+
+.templateRowOpening .templateIcon svg * {
+    stroke: var(--color-primary-275);
+}
+
+.templateText {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.templateName {
+    color: var(--color-neutral-000);
+    font-size: var(--regular-text-size);
+    font-weight: var(--medium-text-weight);
+}
+
+/* Whole, wrapping onto a second line on a narrow screen: a row is all there is to read before tapping it. */
+.templateDescription {
+    color: var(--color-neutral-375);
+    font-size: var(--small-text-size);
+}
+
+.templateMeta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    flex: none;
+}
+
+.templateMetaText {
+    color: var(--color-neutral-375);
+    font-size: var(--small-text-size);
+    white-space: nowrap;
+}
+
+.noTemplates {
+    color: var(--color-neutral-450);
+    font-size: var(--small-text-size);
+    padding: 12px;
+}
+
+.templateGroup {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+}
+
+/* The heading rides above its templates and stays put as the list scrolls under it. */
+.templateGroupHeading {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 6px 12px 4px;
+    color: var(--color-neutral-375);
+    font-size: var(--xsmall-text-size);
+    font-weight: var(--semi-bold-text-weight);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: #212121;
+}
+
+/* On a phone held upright, the card fills the screen under the header (64px and its border) and the portal's
+   margins, and the list takes whatever the search and categories leave. */
+@media (min-height: 500px) {
+    :global(html[data-phone]) .selectCompositionContainer {
+        box-sizing: border-box;
+        height: calc(100vh - 65px - 32px);
+        height: calc(100dvh - 65px - 32px);
+    }
+
+    :global(html[data-phone]) .selectCompositionInnerContainer {
+        flex: 1 1 auto;
+        min-height: 0;
+    }
+
+    :global(html[data-phone]) .templateList {
+        flex: 1 1 0;
+        height: auto;
+        min-height: 0;
+    }
+}
+
+/* One held sideways has no room for a list inside the card, so the list is as long as its templates and the
+   portal scrolls it all as one, rather than a strip of it scrolling inside a page that scrolls too. Its group
+   headings scroll with it, since held at the top of the portal they would leave rows showing above them. */
+@media (max-height: 499.98px) {
+    :global(html[data-phone]) .templateList {
+        height: auto;
+        overflow-y: visible;
+    }
+
+    :global(html[data-phone]) .templateGroupHeading {
+        position: static;
+    }
+}

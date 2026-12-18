@@ -1,0 +1,51 @@
+@import '../../../../common/styles/typography.module.css';
+
+.configSectionContainer {
+    height: fit-content;
+    min-width: 100%;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+    align-self: stretch;
+    border-bottom: 1px solid var(--color-neutral-775);
+}
+
+.configSectionHeaderContainer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    align-self: stretch;
+    gap: 10px;
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 20px;
+}
+
+.configSectionHeader {
+    font-size: var(--regular-text-size);
+    font-weight: var(--regular-text-weight);
+    color: var(--color-neutral-375);
+}
+
+.configSectionBody {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.configSectionBody.column {
+    flex-direction: column;
+}
+
+.configSectionBody.row {
+    flex-direction: row;
+}
+
+.actionContainer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}

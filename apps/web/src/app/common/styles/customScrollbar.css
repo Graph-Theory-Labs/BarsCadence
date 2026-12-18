@@ -1,0 +1,35 @@
+.ScrollbarsCustom-Wrapper {
+    inset: 0px !important;
+}
+
+.ScrollbarsCustom.trackXVisible {
+    overflow: hidden !important;
+}
+
+.ScrollbarsCustom.trackXVisible .ScrollbarsCustom-Wrapper {
+    inset: 0px 0px -6px !important;
+}
+
+.ScrollbarsCustom.trackXVisible:hover .ScrollbarsCustom-Track.ScrollbarsCustom-TrackX,
+.ScrollbarsCustom.trackYVisible:hover .ScrollbarsCustom-Track.ScrollbarsCustom-TrackY {
+    opacity: 1;
+}
+
+.ScrollbarsCustom .ScrollbarsCustom-Track.ScrollbarsCustom-TrackX {
+    height: 7px !important;
+    transition: all 0.2s ease-in-out;
+    opacity: 0;
+}
+
+.ScrollbarsCustom .ScrollbarsCustom-Track.ScrollbarsCustom-TrackY {
+    transition: all 0.2s ease-in-out;
+    opacity: 0;
+    width: 7px !important;
+}
+
+.ScrollbarsCustom-Thumb.ScrollbarsCustom-ThumbX,
+.ScrollbarsCustom-Thumb.ScrollbarsCustom-ThumbY {
+    background: var(--color-neutral-775) !important;
+    z-index: 5000;
+    position: relative;
+}

@@ -1,0 +1,113 @@
+@import '../../common/styles/typography.module.css';
+
+.radioContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    width: 416px;
+    max-width: calc(100vw - 32px);
+    padding: 20px;
+    position: relative;
+    border-radius: 20px;
+    background: rgba(33, 33, 33, 0.80);
+    box-shadow: var(--medium-box-shadow);
+    backdrop-filter: blur(5px);
+    border-top: 1px solid #3f3f3f;
+    border-left: 1px solid #383637;
+    border-right: 1px solid #383637;
+    border-bottom: 1px solid #323031;
+}
+
+.modes {
+    display: flex;
+    align-self: stretch;
+}
+
+.nowPlaying {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.cover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 100px;
+}
+
+.cover > svg {
+    stroke: var(--color-neutral-000);
+    width: 100px;
+    height: 100px;
+}
+
+/* a slow breath while a song plays; still under Reduce Motion */
+.coverPlaying > svg {
+    animation: breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .coverPlaying > svg {
+        animation: none;
+    }
+}
+
+.textSection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    text-align: center;
+    color: var(--color-neutral-000);
+}
+
+.details {
+    color: var(--color-neutral-375);
+}
+
+.progressRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.time {
+    color: var(--color-neutral-375);
+    font-variant-numeric: tabular-nums;
+    min-width: 30px;
+    text-align: center;
+}
+
+.progressTrack {
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    overflow: hidden;
+    background: var(--color-neutral-725);
+}
+
+.progressFill {
+    width: 100%;
+    height: 100%;
+    background: var(--linear-primary-500);
+    transform-origin: left center;
+}
+
+.transport {
+    display: flex;
+    gap: 10px;
+}
+
+.transport svg {
+    stroke: currentColor;
+}
