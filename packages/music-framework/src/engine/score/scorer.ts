@@ -8,8 +8,6 @@ export interface LineScoreParams {
     timeline: Timeline;
     occupancy: Occupancy;
     instrumentId: string;
-    /** The share of notes on strong positions that should be chord tones. */
-    chordToneTarget: number;
     /** The mean interval, in semitones, the line is meant to have. */
     meanIntervalTarget: number;
     /** A line this one answers, for a counter melody: its pitch at a tick. Moving the same way as it costs a little. */
@@ -19,29 +17,30 @@ export interface LineScoreParams {
 export interface LineScore {
     total: number;
     clashes: number;
-    chordToneRatio: number;
     meanInterval: number;
 }
 
 /**
  * How well a candidate line does what a line should: it stays out of
  * semitone clashes with what is already playing on the strong beats, it
- * lands on chord tones there, it moves about as much as asked, it does not
- * sit on one note, and it does not leap wildly. Lower is better.
+ * moves about as much as asked, it does not sit on one note, and it does
+ * not leap wildly. Lower is better.
  *
  * It is also judged as a phrase is: a leap turns back by step rather than
- * running on or leaping again; a note off the chord on a strong beat
- * resolves by step to one; each phrase of six notes or more climbs to one
- * peak, about three fifths of the way through, and does not strike it
+ * running on or leaping again; each phrase of six notes or more climbs to
+ * one peak, about three fifths of the way through, and does not strike it
  * over and over. A counter melody is also judged by how often it moves
- * the same way as the melody it answers. (A phrase's landing is a chord tone already, chosen so
- * when the line was realized; its last note may be a pickup into the
- * next phrase, which is rightly not.)
+ * the same way as the melody it answers.
+ *
+ * Whether the notes on strong beats are chord tones is not judged: the
+ * line was realized with every note on a strong beat or a chord's start
+ * taken from the chord (realize.ts, selectStructural), and nothing after
+ * moves one. The scorer once charged for missing chord tones there and for
+ * a note off the chord that did not resolve by step; over every line of
+ * every template, neither ever charged anything.
  */
 export function scoreLine(events: NoteEvent[], params: LineScoreParams): LineScore {
     let clashes = 0;
-    let strong = 0;
-    let strongChordTones = 0;
     let intervalTotal = 0;
     let leaps = 0;
     let longestRun = 0;
@@ -53,10 +52,6 @@ export function scoreLine(events: NoteEvent[], params: LineScoreParams): LineSco
         const isStrong = step !== undefined && step.metricWeight >= 0.5;
 
         if (isStrong) {
-            strong++;
-            if (step.harmony.chord.pitchClasses.includes(((event.pitch % 12) + 12) % 12)) {
-                strongChordTones++;
-            }
             for (const other of params.occupancy.soundingAt(event.tick, params.instrumentId)) {
                 const interval = ((event.pitch - other) % 12 + 12) % 12;
                 if (interval === 1 || interval === 11) {
@@ -78,7 +73,6 @@ export function scoreLine(events: NoteEvent[], params: LineScoreParams): LineSco
         }
     }
 
-    const chordToneRatio = strong > 0 ? strongChordTones / strong : 1;
     const meanInterval = events.length > 1 ? intervalTotal / (events.length - 1) : 0;
     const pitches = events.map((event) => event.pitch);
     const spread = events.length > 0 ? Math.max(...pitches) - Math.min(...pitches) : 0;
@@ -88,7 +82,6 @@ export function scoreLine(events: NoteEvent[], params: LineScoreParams): LineSco
     if (params.against) {
         total += PARALLEL_MOTION * parallelMoves(events, params.against, params.timeline);
     }
-    total += Math.max(0, params.chordToneTarget - chordToneRatio) * 10;
     total += Math.abs(meanInterval - params.meanIntervalTarget);
     total += leaps;
     total += Math.max(0, longestRun - 2);
@@ -96,16 +89,15 @@ export function scoreLine(events: NoteEvent[], params: LineScoreParams): LineSco
         total += 2;
     }
 
-    return { total, clashes, chordToneRatio, meanInterval };
+    return { total, clashes, meanInterval };
 }
 
-/** What the line's phrasing costs: unrecovered leaps, unresolved tension, a misplaced or hammered peak. */
+/** What the line's phrasing costs: unrecovered leaps, a misplaced or hammered peak. */
 function phraseCost(events: NoteEvent[], timeline: Timeline): number {
     // Notes starting together (a doubling) are one note of the line: its top.
     const line = [...new Map(events.map((event) => [event.tick, event])).values()]
         .map((event) => events.filter((other) => other.tick === event.tick).reduce((top, other) => (other.pitch > top.pitch ? other : top)))
         .sort((a, b) => a.tick - b.tick);
-    const inChord = (event: NoteEvent) => timeline.harmonyAt(event.tick).chord.pitchClasses.includes(((event.pitch % 12) + 12) % 12);
     let cost = 0;
 
     line.forEach((event, i) => {
@@ -117,10 +109,6 @@ function phraseCost(events: NoteEvent[], timeline: Timeline): number {
         const after = next.pitch - event.pitch;
         if (Math.abs(leap) >= LEAP && (Math.sign(after) === Math.sign(leap) || Math.abs(after) >= LEAP)) {
             cost += UNRECOVERED_LEAP;
-        }
-        const step = timeline.stepAt(event.tick);
-        if (step && step.metricWeight >= 0.5 && !inChord(event) && (Math.abs(after) > 2 || !inChord(next))) {
-            cost += UNRESOLVED_TENSION;
         }
     });
 
@@ -170,7 +158,6 @@ const PEAK_MIN_NOTES = 6;
 
 /** What each fault of phrasing costs, in the units of the scorer's other terms (a clash costs 3). */
 const UNRECOVERED_LEAP = 1.2;
-const UNRESOLVED_TENSION = 1;
 const PEAK_PLACEMENT = 3;
 const HAMMERED_PEAK = 0.5;
 

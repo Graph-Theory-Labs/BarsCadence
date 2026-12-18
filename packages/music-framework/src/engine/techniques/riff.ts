@@ -41,7 +41,6 @@ export const riff: Technique = {
                 return 0.5;
             },
             chromaticChance: 0.1 + 0.06 * grit,
-            chordToneTarget: 0.7,
             candidates: 4,
         }), options.double, context.gamut!);
     },

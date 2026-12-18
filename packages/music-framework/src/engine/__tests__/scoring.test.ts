@@ -23,7 +23,7 @@ describe("scorer", () => {
         const timeline = verseTimeline();
         const occupancy = new Occupancy();
         occupancy.add("other", MusicIntent.RHYTHM, [note(0, 64)]); // an E under the first beat
-        const params = { timeline, occupancy, instrumentId: "me", chordToneTarget: 0.8, meanIntervalTarget: 3 };
+        const params = { timeline, occupancy, instrumentId: "me", meanIntervalTarget: 3 };
         const clashing = scoreLine([note(0, 65), note(PPQ, 67), note(2 * PPQ, 64)], params);   // F over E
         const consonant = scoreLine([note(0, 67), note(PPQ, 69), note(2 * PPQ, 67)], params);  // G over E
         expect(clashing.clashes).toBe(1);
@@ -31,17 +31,12 @@ describe("scorer", () => {
         expect(clashing.total).toBeGreaterThan(consonant.total);
     });
 
-    test("non chord tones on strong beats and static lines cost", () => {
+    test("a static line costs", () => {
         const timeline = verseTimeline();
-        const params = { timeline, occupancy: new Occupancy(), instrumentId: "me", chordToneTarget: 0.8, meanIntervalTarget: 3 };
-        const onChord = scoreLine([note(0, 60), note(PPQ, 64), note(2 * PPQ, 67), note(3 * PPQ, 64), note(4 * PPQ, 69)], params);
-        const offChord = scoreLine([note(0, 62), note(PPQ, 65), note(2 * PPQ, 69), note(3 * PPQ, 62), note(4 * PPQ, 71)], params);
-        expect(onChord.chordToneRatio).toBe(1);
-        expect(offChord.chordToneRatio).toBeLessThan(0.5);
-        expect(offChord.total).toBeGreaterThan(onChord.total);
-
+        const params = { timeline, occupancy: new Occupancy(), instrumentId: "me", meanIntervalTarget: 3 };
+        const moving = scoreLine([note(0, 60), note(PPQ, 64), note(2 * PPQ, 67), note(3 * PPQ, 64), note(4 * PPQ, 69)], params);
         const stuck = scoreLine([0, 1, 2, 3, 4, 5].map((beat) => note(beat * PPQ, 60)), params);
-        expect(stuck.total).toBeGreaterThan(onChord.total);
+        expect(stuck.total).toBeGreaterThan(moving.total);
     });
 
     describe("as a phrase", () => {
@@ -49,10 +44,10 @@ describe("scorer", () => {
         const offbeats = (pitches: number[]) => pitches.map((pitch, k) => note(k * 2 * PPQ + PPQ / 2, pitch));
         const score = (pitches: number[], meanIntervalTarget: number, against?: (tick: number) => number | null) =>
             scoreLine(offbeats(pitches), { timeline: verseTimeline(), occupancy: new Occupancy(), instrumentId: "me",
-                chordToneTarget: 0.8, meanIntervalTarget, against }).total;
+                meanIntervalTarget, against }).total;
         const onBeats = (pitches: number[], meanIntervalTarget: number) =>
             scoreLine(pitches.map((pitch, k) => note(k * PPQ, pitch)), { timeline: verseTimeline(), occupancy: new Occupancy(),
-                instrumentId: "me", chordToneTarget: 0.8, meanIntervalTarget }).total;
+                instrumentId: "me", meanIntervalTarget }).total;
 
         test("a leap that turns back by step costs less than one that runs on", () => {
             // Over C: C, G, then E (back) or C above (on); both chord tones, the same distance from the mean asked for.
@@ -77,7 +72,7 @@ describe("scorer", () => {
 
         function onBeatsAgainst(pitches: number[], against: (tick: number) => number | null): number {
             return scoreLine(pitches.map((pitch, k) => note(k * PPQ, pitch)), { timeline: verseTimeline(), occupancy: new Occupancy(),
-                instrumentId: "me", chordToneTarget: 0, meanIntervalTarget: 2, against }).total;
+                instrumentId: "me", meanIntervalTarget: 2, against }).total;
         }
     });
 
@@ -115,6 +110,38 @@ describe("melody with scoring", () => {
         }
         expect(strong).toBeGreaterThan(100);
         expect(clashes / strong).toBeLessThan(0.08);
+    });
+});
+
+describe("chord tones on the beats", () => {
+    // The scorer doesn't judge whether a line's notes on strong beats are chord tones: realizing a line takes every one
+    // of them from the chord there, and nothing before the pick moves one. This holds that up for each scored technique.
+    test("every note a melody, counter melody or riff picks on a strong beat is a tone of the chord there", () => {
+        let checked = 0;
+        for (const idiom of ["diatonic", "pentatonic", "blues", "bebop", "spanish"]) {
+            for (let seed = 1; seed <= 4; seed++) {
+                const model = soloComposition([
+                    { instrumentId: LEAD_ID, intent: intent(MusicIntent.LEAD, MelodyTechnique.MELODY, 0, 32, seed, "melody", { idiom, complexity: 9, speed: 8 }) },
+                    { instrumentId: "lead2", intent: intent(MusicIntent.LEAD, MelodyTechnique.COUNTER_MELODY, 0, 32, seed + 50, "counter", { idiom, complexity: 9, speed: 8 }) },
+                    { instrumentId: "lead3", intent: intent(MusicIntent.LEAD, MelodyTechnique.RIFF, 0, 32, seed + 90, "riff", { grit: 10 }) },
+                ]);
+                model.instruments = model.instruments.concat(
+                    { ...model.instruments[1], instrumentId: "lead2", instrumentShortName: "Lead 2" },
+                    { ...model.instruments[1], instrumentId: "lead3", instrumentShortName: "Lead 3" });
+                const timeline = Timeline.forSection(model.songBlocks[0],
+                    new Map(model.chordProgressions.map((p) => [p.chordProgressionId, p])), model.songFramework.songFrameworkMetadata);
+                for (const result of buildScore(model).sections[0].intents) {
+                    for (const event of result.events) {
+                        const step = timeline.stepAt(event.tick);
+                        if (step && step.metricWeight >= 0.5) {
+                            expect(step.harmony.chord.pitchClasses).toContain(event.pitch % 12);
+                            checked++;
+                        }
+                    }
+                }
+            }
+        }
+        expect(checked).toBeGreaterThan(500);
     });
 });
 

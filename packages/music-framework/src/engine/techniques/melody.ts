@@ -29,7 +29,6 @@ export const melody: Technique = {
             complexity: options.complexity as number,
             legato: options.legato,
             dynamics: options.dynamics,
-            chordToneTarget: 0.8,
             candidates: 10,
             publishPhrases: true,
             theme: context.theme,

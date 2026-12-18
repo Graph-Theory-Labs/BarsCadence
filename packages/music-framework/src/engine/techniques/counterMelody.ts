@@ -67,7 +67,6 @@ export const counterMelody: Technique = {
             against: target.length > 0 ? { pitchAt, strength: independence } : undefined,
             // A counter melody never takes up a theme; it only develops with its section.
             theme: context.theme ? { take: context.theme.take, soar: context.theme.soar } : null,
-            chordToneTarget: 0.75,
             candidates: 12,
             includeChordStarts: !answers,
             followPhrases: true,

@@ -36,7 +36,6 @@ export interface LineConfig {
     structuralBias?: RealizeParams["structuralBias"];
     against?: RealizeParams["against"];
     chromaticChance?: number;
-    chordToneTarget: number;
     /** How many realizations to try; the best by score is kept. */
     candidates: number;
     /** Whether a note always sounds where the chord changes. Default true. */
@@ -172,7 +171,6 @@ export function buildLine(context: BuildContext, rng: Rng, config: LineConfig): 
         timeline,
         occupancy: context.occupancy,
         instrumentId: context.instrument.instrumentId,
-        chordToneTarget: config.chordToneTarget,
         meanIntervalTarget: 1.5 + 0.3 * complexity,
         against: config.against?.pitchAt,
     }).total - reach(events));
