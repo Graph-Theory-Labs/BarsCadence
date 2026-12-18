@@ -5,7 +5,7 @@ import { DESKTOP_LAYOUT } from '../layout/EditorLayout';
 
 export interface GridSizeContext {
     beatWidthInPixels : number;
-    /** How far from the left of the page the lanes start: pointer positions over the grid are measured from here. */
+    /** The width of the track heads, the column beside the lanes. */
     trackHeadWidthInPixels : number;
 };
 

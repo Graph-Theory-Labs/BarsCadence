@@ -33,19 +33,20 @@ export interface DragLimits {
 export interface PointerGeometry {
     /** The pointer's viewport x. */
     clientX : number;
-    /** Where the lanes start in the viewport: the width of the track heads beside them. */
-    laneOriginX : number;
-    /** How far the grid is scrolled sideways. */
-    scrollLeft : number;
-    /** Where this section starts along the lanes, in pixels. */
-    sectionOffset : number;
+    /**
+     * The viewport x of the lane's first column, as the browser laid it out (its getBoundingClientRect().left).
+     * The scroll, the track heads and every section before this one are already in it. Worked out instead, from
+     * the track heads' width and the bars before the section, it missed the spacer beside the track heads, the
+     * lanes' border and a pixel for each section before, and a block dragged in a beat's last few pixels landed
+     * a beat to the right.
+     */
+    laneLeft : number;
     beatWidthInPixels : number;
 }
 
 /** The column under the pointer, counted from the start of the section. */
 export function pointerColumn(geometry : PointerGeometry) : number {
-    const offsetInSection = geometry.clientX - geometry.laneOriginX + geometry.scrollLeft - geometry.sectionOffset;
-    return Math.floor(offsetInSection / geometry.beatWidthInPixels);
+    return Math.floor((geometry.clientX - geometry.laneLeft) / geometry.beatWidthInPixels);
 }
 
 /** The column within the block that the pointer took hold of, so a move keeps it under the pointer. */

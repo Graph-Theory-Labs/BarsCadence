@@ -10,8 +10,6 @@ import { useContextMenu } from 'react-contexify';
 import { ActionContextMenu } from '../actions/ActionContextMenu';
 import { useEditorStore } from '../../../routes/editor/state/EditorState';
 import { useStateRef } from '../../../routes/contexteditor/common/UseStateRef';
-import Scrollbar from 'react-scrollbars-custom';
-import { ScrollState } from 'react-scrollbars-custom/dist/types/types';
 import ArrowReloadHorizontal2 from '../../../../assets/icons/ArrowReloadHorizontal2.svg';
 import { IntentDraggingContext } from '../../../routes/editor/blockeditor/IntentDraggingContext';
 import { TutorialContext } from '../../../tutorials/TutorialContext';
@@ -48,9 +46,9 @@ export interface GridBlockProps {
     /** The section's length in columns: no block reaches past its end. */
     sectionLengthInColumns : number;
     multiplier : number;
-    startingSectionMeasure : number;
     attemptUpdateIntentBlock : (updatedIntentBlock : BaseIntentBlockModel) => void;
-    scrollerRef : RefObject<Scrollbar>;
+    /** The grid row the block is laid out in: a drag measures the pointer from its left edge. */
+    laneRef : RefObject<HTMLDivElement>;
     restrictedBoundaries : number[][];
     isTutorialEligible : boolean;
     index : number;
@@ -86,7 +84,7 @@ export const GridBlock = (props : GridBlockProps) => {
 
     const intentActions = useIntentBlockActions(props.songBlockModelId, props.intentBlockModelId);
 
-    const { beatWidthInPixels, trackHeadWidthInPixels } = useContext(GridSizeContext);
+    const { beatWidthInPixels } = useContext(GridSizeContext);
     const beatWidthInPixelsRef = useRef<number>(beatWidthInPixels);
 
     const dragAnchorPointRef = useRef<number>(0);
@@ -314,19 +312,21 @@ export const GridBlock = (props : GridBlockProps) => {
     }), [props.multiplier, props.sectionLengthInColumns, props.restrictedBoundaries, props.index, snapUnit]);
 
     /**
-     * The column under the pointer, counted from the start of this block's section
+     * The column under the pointer, counted from the start of this block's section: measured from where the
+     * browser put the lane, which no sum of the editor's sizes has to keep up with
      */
     const columnAt = useCallback((event : PointerEvent) : number => {
-        const scrollState = props.scrollerRef?.current?.getScrollState() as ScrollState;
+        const lane = props.laneRef.current;
+        if (!lane) {
+            return -1;
+        }
 
         return pointerColumn({
             clientX: event.clientX,
-            laneOriginX: trackHeadWidthInPixels,
-            scrollLeft: scrollState.scrollLeft,
-            sectionOffset: beatsPerMeasure * props.startingSectionMeasure * beatWidthInPixelsRef.current,
+            laneLeft: lane.getBoundingClientRect().left,
             beatWidthInPixels: beatWidthInPixelsRef.current,
         });
-    }, [props.scrollerRef, trackHeadWidthInPixels, beatsPerMeasure, props.startingSectionMeasure]);
+    }, [props.laneRef]);
 
     /**
      * Handles the dragging of the left side of the intent block

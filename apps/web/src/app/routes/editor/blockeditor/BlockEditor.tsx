@@ -2,7 +2,7 @@
 
 import styles from './BlockEditor.module.css';
 
-import React, { RefObject, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { GridRow } from '../../../common/components/intentgrid/GridRow';
 import { GridRuler } from '../../../common/components/ruler/GridRuler';
 import { useEditorStore } from '../state/EditorState';
@@ -11,7 +11,6 @@ import { BreadcrumbsContext } from '../../../common/components/breadcrumbs/Bread
 import { ProgressionSkeletonBar } from './progressionskeletonbar/ProgressionSkeletonBar';
 import { GridSizeContext } from '../frameworkeditor/GridSizeContext';
 import { FrameworkSelectionContext } from '../frameworkeditor/FrameworkSelectionContext';
-import Scrollbar from 'react-scrollbars-custom';
 import { Typography } from '@mui/material';
 import LeftChevronSymbol from '../../../../assets/icons/LeftChevronSymbol.svg';
 import RightChevronSymbol from '../../../../assets/icons/RightChevronSymbol.svg';
@@ -37,7 +36,6 @@ export interface BlockEditorProps {
     beatsPerMeasure : number;
     beatNoteType : string;
     index: number;
-    scrollerRef : RefObject<Scrollbar>;
     /** Whether this is the one section a focused layout shows; never, where every section is shown. */
     isFocused : boolean;
 }
@@ -395,7 +393,6 @@ export const BlockEditor = React.memo(function BlockEditor(props : BlockEditorPr
                             songBlockModelId={ songBlockModel.songBlockId }
                             instrumentModelId={ instrumentModel.instrumentId }
                             rowIndex={ index }
-                            scrollerRef={ props.scrollerRef }
                             isFocused={ props.isFocused }
                         />);
                     }))}

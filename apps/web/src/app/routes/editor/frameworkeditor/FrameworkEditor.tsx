@@ -407,7 +407,6 @@ export const FrameworkEditor = React.memo(function FrameworkEditor() {
                                         totalBeatsInProgressions={accumulatedMeasureCounts[index][0]}
                                         numberOfMeasuresInProgressions={accumulatedMeasureCounts[index][1]}
                                         beatNoteType={beatNoteType}
-                                        scrollerRef={ scrollbarRef }
                                         isFocused={ layout.sections === 'focused' && index === focusedSection.focusedIndex }
                                         beatsPerMeasure={beatsPerMeasure} />
                                     )

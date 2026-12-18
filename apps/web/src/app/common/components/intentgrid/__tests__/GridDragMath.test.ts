@@ -6,15 +6,28 @@ function limits(restrictedBoundaries : number[][], index : number) : DragLimits 
 }
 
 describe('pointerColumn', () => {
-    it('counts columns from the start of the section, past the track heads and the scroll', () => {
-        // 280 of track heads, scrolled 100, section starting 400 in, 20 a beat: 300 into the lanes is 5 columns in
-        expect(pointerColumn({ clientX: 480, laneOriginX: 280, scrollLeft: 100, sectionOffset: 0, beatWidthInPixels: 20 })).toBe(15);
-        expect(pointerColumn({ clientX: 480, laneOriginX: 280, scrollLeft: 100, sectionOffset: 200, beatWidthInPixels: 20 })).toBe(5);
+    it('counts columns from the lane\'s left edge', () => {
+        // the lane laid out 285 in, 20 a beat: 195 into it is 9 columns in
+        expect(pointerColumn({ clientX: 480, laneLeft: 285, beatWidthInPixels: 20 })).toBe(9);
+    });
+
+    it('takes the pointer\'s beat right to the end of it, in any section', () => {
+        // the last Chorus of the Latin template, as the desktop lays it out: 2529 in, past the spacer beside the
+        // track heads, the lanes' border and a pixel of border for each of the four sections before it
+        for (let px = 0; px < 20; px++) {
+            expect(pointerColumn({ clientX: 2529 + 60 + px + 0.5, laneLeft: 2529, beatWidthInPixels: 20 })).toBe(3);
+        }
     });
 
     it('rounds down, so the pointer is in the column it is over', () => {
-        expect(pointerColumn({ clientX: 299, laneOriginX: 280, scrollLeft: 0, sectionOffset: 0, beatWidthInPixels: 20 })).toBe(0);
-        expect(pointerColumn({ clientX: 279, laneOriginX: 280, scrollLeft: 0, sectionOffset: 0, beatWidthInPixels: 20 })).toBe(-1);
+        expect(pointerColumn({ clientX: 299, laneLeft: 280, beatWidthInPixels: 20 })).toBe(0);
+        expect(pointerColumn({ clientX: 279, laneLeft: 280, beatWidthInPixels: 20 })).toBe(-1);
+    });
+
+    it('takes a fitted beat\'s fraction of a pixel as it is', () => {
+        // a phone's Intro, 16 beats fitted to 293px
+        expect(pointerColumn({ clientX: 96 + 18.3125 * 5 - 0.01, laneLeft: 96, beatWidthInPixels: 18.3125 })).toBe(4);
+        expect(pointerColumn({ clientX: 96 + 18.3125 * 5, laneLeft: 96, beatWidthInPixels: 18.3125 })).toBe(5);
     });
 });
 

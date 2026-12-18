@@ -2,14 +2,13 @@
 
 import styles from './GridRow.module.css';
 
-import React, { useContext, useState, useRef, useEffect, useCallback, RefObject, useMemo } from 'react';
+import React, { useContext, useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { GridBlock } from './GridBlock';
 import * as UUID from 'uuid';
 import { SongBlockModel, BaseInstrumentModel, BaseIntentBlockModel, MusicIntent, DurationUtils, InstrumentType, defaultIntentOptions, defaultTechniqueFor, newIntentSeed } from '@barscadence/barsdatamodels';
 import { useEditorStore } from '../../../routes/editor/state/EditorState';
 import { BaseDuration } from '@barscadence/barsdatamodels';
 import { GridSizeContext } from '../../../routes/editor/frameworkeditor/GridSizeContext';
-import { Scrollbar } from 'react-scrollbars-custom';
 import { FrameworkSelectionContext } from '../../../routes/editor/frameworkeditor/FrameworkSelectionContext';
 import { PlaceholderGridBlock } from './PlaceholderGridBlock';
 import { InstrumentTrackContext } from '../../../routes/editor/blockeditor/BlockEditorContext';
@@ -26,7 +25,6 @@ export interface GridRowProps {
     totalBeatsInProgressions : number;
     totalBeatsInSongBlock : number;
     rowIndex : number;
-    scrollerRef : RefObject<Scrollbar>;
     startingMeasure : number;
     /** Whether this row is in the one section a focused layout shows. */
     isFocused : boolean;
@@ -451,12 +449,11 @@ export const GridRow = (props : GridRowProps) => {
             return (<GridBlock
                 key={ intentBlockModel.intentBlockId }
                 timeSignature={ timeSignature }
-                startingSectionMeasure={ props.startingMeasure }
                 songBlockModelId={ props.songBlockModelId }
                 multiplier={ multiplier }
                 sectionLengthInColumns={ props.totalBeatsInProgressions }
                 intentBlockModelId={ intentBlockModel.intentBlockId }
-                scrollerRef={ props.scrollerRef }
+                laneRef={ gridRowElementRef }
                 index={ index }
                 isTutorialEligible={ (index === 0 && props.startingMeasure === 0 && props.rowIndex === 0) }
                 restrictedBoundaries={ restrictedBoundaries }
