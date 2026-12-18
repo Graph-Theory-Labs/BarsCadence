@@ -19,8 +19,10 @@ export const FLAM_TICKS = 25;
 
 /**
  * A fill made for its bar, not taken from the library: one fragment per
- * pulse of its end, each on the next drum down the kit (snare, the rack
- * toms, the floor tom; a jazz or electronic fill stays on the snare), each
+ * pulse of its end, travelling down the kit from the snare to the floor
+ * tom, spread evenly over the fragments (a single fragment on the snare or
+ * the floor tom, by the seed; a jazz or electronic fill stays on the
+ * snare), each
  * busier than the one before it, eighths to sixteenths, and louder, soft
  * to accented, ending on an accent.
  *
