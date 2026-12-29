@@ -59,7 +59,7 @@ Any workspace script can be run directly with `-w`, for example `npm test -w pac
 2. On play, the client calls `renderComposition` from `music-framework` (`apps/web/src/app/clients/engine/BarsEngine.ts`), which runs each intent block's technique and returns a MIDI file plus a preview per block. The engine is its own chunk, loaded the first time it is asked for something. Rendering is deterministic: every intent carries a seed.
 3. The client plays the MIDI through Tone.js with sampled instruments. On export the engine renders the requested part afresh, which is the piece that was heard. See `docs/engine.md`.
 
-Hosted, the app lives at `https://graphtheorylabs.com/bars/`. The client is all it needs: the static build `npm run build:web` makes. Hosting and deploys are not part of this repository.
+Hosted, the app lives at [graphtheorylabs.com/bars](https://graphtheorylabs.com/bars/). The client is all it needs: the static build `npm run build:web` makes. Hosting and deploys are not part of this repository.
 
 ## Intents and techniques
 
@@ -76,6 +76,8 @@ Each technique's controls (sliders and selects) are declared once in `data-model
 The portal's templates (Latin, Rock, Pop, Metal, Rap, Classical, Jazz) are short songs generated from scripts under `apps/web/tools/templates/`, one per genre, by `npm run templates -w apps/web`. Sections carry a type (intro, verse, chorus, bridge, breakdown, outro) that reaches every technique.
 
 The engine ran only in a server-side API until December 2026, to keep the generation logic off the client. It now ships to the browser as part of the client, which is what lets the radio write songs without a round trip each, and the API is gone. Its calls keep the request and response shapes the API had: render returns MIDI, a track map, a preview per block, and the engine version; export renders the model again and emits the part asked for.
+
+Bars Cadence is a [Graph Theory Labs](https://graphtheorylabs.com) project. Write-ups on how it was built are at [graphtheorylabs.com/lab/bars](https://graphtheorylabs.com/lab/bars/).
 
 ## License
 
